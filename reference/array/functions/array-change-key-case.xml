@@ -82,6 +82,7 @@
        treated as <constant>CASE_UPPER</constant>.
       </entry>
      </row>
+     &strings.changelog.ascii-case-conversion;
     </tbody>
    </tgroup>
   </informaltable>
