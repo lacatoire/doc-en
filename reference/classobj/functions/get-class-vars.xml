@@ -35,7 +35,7 @@
   <simpara>
    Returns an associative array of declared properties visible from the
    current scope, with their default value.
-   The resulting array elements are in the form of 
+   The resulting array elements are in the form of
    <literal>varname =&gt; value</literal>.
   </simpara>
  </refsect1>
@@ -171,6 +171,7 @@ a
   &reftitle.seealso;
   <para>
    <simplelist>
+    <member><function>get_class</function></member>
     <member><function>get_class_methods</function></member>
     <member><function>get_object_vars</function></member>
    </simplelist>
