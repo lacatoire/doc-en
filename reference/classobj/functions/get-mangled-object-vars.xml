@@ -123,6 +123,7 @@ array(2) {
    <simplelist>
     <member><function>get_class_vars</function></member>
     <member><function>get_object_vars</function></member>
+    <member><function>get_class</function></member>
    </simplelist>
   </para>
  </refsect1>
