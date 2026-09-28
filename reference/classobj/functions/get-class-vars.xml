@@ -74,10 +74,9 @@
 
  <refsect1 role="examples">
   &reftitle.examples;
-  <para>
-   <example>
-    <title><function>get_class_vars</function> example</title>
-    <programlisting role="php">
+  <example>
+   <title><function>get_class_vars</function> example</title>
+   <programlisting role="php">
 <![CDATA[
 <?php
 
@@ -107,21 +106,19 @@ foreach ($class_vars as $name => $value) {
 
 ?>
 ]]>
-    </programlisting>
-    &example.outputs;
-    <screen>
+   </programlisting>
+   &example.outputs;
+   <screen>
 <![CDATA[
 var1: NULL
 var2: 'xyz'
 var3: 100
 ]]>
-    </screen>
-   </example>
-  </para>
-  <para>
-   <example>
-    <title><function>get_class_vars</function> and scoping behaviour</title>
-    <programlisting role="php">
+   </screen>
+  </example>
+  <example>
+   <title><function>get_class_vars</function> and scoping behaviour</title>
+   <programlisting role="php">
 <![CDATA[
 <?php
 
@@ -147,9 +144,9 @@ echo format(get_class_vars('TestCase'));
 
 ?>
 ]]>
-    </programlisting>
-    &example.outputs;
-    <screen>
+   </programlisting>
+   &example.outputs;
+   <screen>
 <![CDATA[
 // 5.0.0
 a| * b| TestCase c
@@ -163,14 +160,14 @@ a|b|c
 a|b|c
 a
 ]]>
-    </screen>
-   </example>
-  </para>
+   </screen>
+  </example>
  </refsect1>
  <refsect1 role="seealso">
   &reftitle.seealso;
   <para>
    <simplelist>
+    <member><function>get_class</function></member>
     <member><function>get_class_methods</function></member>
     <member><function>get_object_vars</function></member>
    </simplelist>
