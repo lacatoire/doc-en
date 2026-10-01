@@ -66,6 +66,13 @@
         </listitem>
        </itemizedlist>
       </para>
+      <note>
+       <simpara>
+        <literal>"long"</literal> and <literal>"entity"</literal> only apply
+        to valid characters that do not exist in the output encoding.
+        Invalid input bytes are replaced by <literal>?</literal> in these modes.
+       </simpara>
+      </note>
      </listitem>
     </varlistentry>
    </variablelist>
@@ -74,12 +81,23 @@
 
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <para>
-   If <parameter>substitute_character</parameter> is set, it returns &true; for success,
-   otherwise returns &false;. 
+  <simpara>
+   If <parameter>substitute_character</parameter> is set, it returns &true; for success.
    If <parameter>substitute_character</parameter> is not set, it returns the current
    setting.
-  </para>
+  </simpara>
+ </refsect1>
+
+ <refsect1 role="errors">
+  &reftitle.errors;
+  <simpara>
+   A <exceptionname>ValueError</exceptionname> is thrown if
+   <parameter>substitute_character</parameter> is a <type>string</type>
+   other than <literal>"none"</literal>, <literal>"long"</literal> or
+   <literal>"entity"</literal> (including a numeric string such as
+   <literal>"63"</literal>), or if it is an <type>int</type> that is not a valid
+   Unicode code point.
+  </simpara>
  </refsect1>
 
  <refsect1 role="changelog">
