@@ -24,7 +24,7 @@
   <literal>UTF-8</literal> can encode characters composed by a
   variable number of bits (up to 21) in one to four bytes.  The
   default source encoding used by PHP is
-  <literal>ISO-8859-1</literal>.
+  <literal>UTF-8</literal>.
  </para>
  <para>
   Target encoding is done when PHP passes data to XML handler
@@ -34,9 +34,11 @@
   data as well as tag names and processing instruction targets.
  </para>
  <para>
-  If the XML parser encounters characters outside the range that
-  its source encoding is capable of representing, it will return
-  an error.  
+  With the expat backend, if the XML parser encounters characters
+  outside the range that its source encoding is capable of
+  representing, it will return an error. With the libxml backend
+  (the default), the source encoding only sets the encoding of the
+  data passed to the handlers, and such characters are not rejected.
  </para>
  <para>
   If PHP encounters characters in the parsed XML document that can
