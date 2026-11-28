@@ -22,7 +22,7 @@
    source <link linkend="xml.encoding">character encodings</link>
    also provided by PHP: <literal>US-ASCII</literal>,
    <literal>ISO-8859-1</literal> and <literal>UTF-8</literal>.
-   <literal>UTF-16</literal> is not supported.
+   <literal>UTF-16</literal> cannot be given as source encoding.
   </para>
   <para>
    This extension lets you <link
