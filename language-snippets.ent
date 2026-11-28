@@ -4585,7 +4585,7 @@ xmlns="http://docbook.org/ns/docbook"><simpara>This function has been
 <!ENTITY xml.handler.errors '<refsect1 role="errors" xmlns="http://docbook.org/ns/docbook">
  &reftitle.errors;
  <simpara>
-  Throws an <classname>Error</classname> if it is called while the parser is
+  Throws an <exceptionname>Error</exceptionname> if it is called while the parser is
   parsing, for example from one of its own handlers.
  </simpara>
 </refsect1>'>
@@ -4593,7 +4593,7 @@ xmlns="http://docbook.org/ns/docbook"><simpara>This function has been
 <!ENTITY xml.changelog.handler-parsing '<row xmlns="http://docbook.org/ns/docbook">
  <entry>8.5.12, 8.4.27</entry>
  <entry>
-  An <classname>Error</classname> is now thrown if the function is called
+  An <exceptionname>Error</exceptionname> is now thrown if the function is called
   while the parser is parsing.
  </entry>
 </row>'>

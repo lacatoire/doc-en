@@ -13,13 +13,13 @@
    <methodparam><type>XMLParser</type><parameter>parser</parameter></methodparam>
    <methodparam><type class="union"><type>callable</type><type>string</type><type>null</type></type><parameter>handler</parameter></methodparam>
   </methodsynopsis>
-  <para>
+  <simpara>
    Set a handler to be called when leaving the scope of a namespace
    declaration. This will be called, for each namespace declaration, after
    the handler for the end tag of the element in which the namespace was
    declared. The handler is only called for a parser created with
    <function>xml_parser_create_ns</function>.
-  </para>
+  </simpara>
   <caution>
    <para>
     This event is not supported under libXML, so a registered handler wouldn't
