@@ -22,8 +22,9 @@
    following format:    
    <programlisting role="xml">
 <![CDATA[
-<!NOTATION <parameter>name</parameter>
-{ <parameter>systemId</parameter> | <parameter>publicId</parameter>?>
+<!NOTATION name SYSTEM "systemId">
+<!NOTATION name PUBLIC "publicId">
+<!NOTATION name PUBLIC "publicId" "systemId">
 ]]>
    </programlisting>
    See <link xlink:href="&url.rec-xml;#Notations">section 4.7 of the XML 1.0
@@ -76,7 +77,8 @@
          <term><parameter>system_id</parameter></term>
          <listitem>
           <simpara>
-           System identifier of the external notation declaration.
+           System identifier of the external notation declaration, or &false;
+           if only a public identifier was specified.
           </simpara>
          </listitem>
         </varlistentry>
@@ -105,6 +107,8 @@
   </para>
  </refsect1>
 
+ &xml.handler.errors;
+
  <refsect1 role="changelog">
   &reftitle.changelog;
   <informaltable>
@@ -116,6 +120,7 @@
      </row>
     </thead>
     <tbody>
+     &xml.changelog.handler-parsing;
      &xml.changelog.handler-param;
      &xml.changelog.parser-param;
     </tbody>

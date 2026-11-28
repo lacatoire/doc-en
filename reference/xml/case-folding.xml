@@ -8,7 +8,9 @@
   as "a process applied to a sequence of
   characters, in which those identified as non-uppercase are
   replaced by their uppercase equivalents".  In other words, when
-  it comes to XML, case-folding simply means uppercasing.
+  it comes to XML, case-folding simply means uppercasing, but only the
+  ASCII letters <literal>a</literal> to <literal>z</literal> are
+  uppercased; other characters are left as they are.
  </para>
  <para>
   By default, all the element names that are passed to the handler

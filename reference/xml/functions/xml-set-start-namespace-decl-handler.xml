@@ -21,6 +21,10 @@
    handler is called before the start tag handler for each namespace declared
    in that start tag.
   </para>
+  <para>
+   The handler is only called for a parser created with
+   <function>xml_parser_create_ns</function>.
+  </para>
  </refsect1>
 
  <refsect1 role="parameters">
@@ -73,6 +77,8 @@
   </para>
  </refsect1>
 
+ &xml.handler.errors;
+
  <refsect1 role="changelog">
   &reftitle.changelog;
   <informaltable>
@@ -84,6 +90,7 @@
      </row>
     </thead>
     <tbody>
+     &xml.changelog.handler-parsing;
      &xml.changelog.handler-param;
      &xml.changelog.parser-param;
     </tbody>
@@ -96,6 +103,7 @@
   <para>
    <simplelist>
     <member><function>xml_set_end_namespace_decl_handler</function></member>
+    <member><function>xml_parser_create_ns</function></member>
    </simplelist>
   </para>
  </refsect1>
