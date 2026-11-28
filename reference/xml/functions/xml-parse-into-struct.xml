@@ -70,6 +70,11 @@
    success. This is not the same as &false; and &true;, be careful with
    operators such as ===.
   </para>
+  <para>
+   Returns &false; and emits an <constant>E_WARNING</constant> if it is called
+   while the parser is already parsing, for example from one of its own
+   handlers.
+  </para>
  </refsect1>
 
  <refsect1 role="changelog">
