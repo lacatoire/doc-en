@@ -51,11 +51,11 @@
  </refsect1>
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <simpara>
+  <para>
    Returns an array containing all the values of <parameter>array</parameter>
-   that are not present in any of the other arguments. Note that keys are
-   preserved.
-  </simpara>
+   that are not present in any of the other arguments.
+   Keys in the <parameter>array</parameter> array are preserved.
+  </para>
  </refsect1>
  <refsect1 role="examples">
   &reftitle.examples;
