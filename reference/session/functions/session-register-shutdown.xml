@@ -31,9 +31,13 @@
    already closed.
   </simpara>
   <simpara>
-   <function>session_set_save_handler</function> calls this function
-   by default, unless its <parameter>register_shutdown</parameter> parameter is
-   &false;.
+   When <function>session_set_save_handler</function> is called with an
+   object and its <parameter>register_shutdown</parameter> parameter is
+   &true; (the default), it registers this function itself as a shutdown
+   function. <function>session_write_close</function> is then registered
+   only when that shutdown function runs, so the session stays active in
+   every shutdown function registered during the script, even those
+   registered after <function>session_set_save_handler</function>.
   </simpara>
  </refsect1>
 
