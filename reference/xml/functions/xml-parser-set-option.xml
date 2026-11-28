@@ -124,12 +124,12 @@
 
  <refsect1 role="errors">
   &reftitle.errors;
-  <para>
+  <simpara>
    Throws a <classname>ValueError</classname> when an invalid value is passed
    to <parameter>option</parameter>, or when <parameter>value</parameter> is
    not a supported target encoding for
    <constant>XML_OPTION_TARGET_ENCODING</constant>.
-  </para>
+  </simpara>
   <simpara>
    Prior to PHP 8.0.0, passing an invalid value to
    <parameter>option</parameter>, or an unsupported target encoding, generated
