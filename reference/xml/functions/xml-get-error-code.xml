@@ -40,6 +40,13 @@
    codes listed in the <link linkend="xml.error-codes">error codes
    section</link>.
   </para>
+  <note>
+   <simpara>
+    With the libxml backend (the default, see <constant>XML_SAX_IMPL</constant>),
+    the returned code is a libxml error code, which does not match the
+    <literal>XML_ERROR_*</literal> constants.
+   </simpara>
+  </note>
  </refsect1>
 
  <refsect1 role="changelog">
