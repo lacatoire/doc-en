@@ -39,11 +39,13 @@
     <varlistentry>
      <term><parameter>separator</parameter></term>
      <listitem>
-      <para>
+      <simpara>
        With a namespace aware parser tag parameters passed to the various
        handler functions will consist of namespace and tag name separated by
-       the string specified in <parameter>separator</parameter>.
-      </para>
+       the character specified in <parameter>separator</parameter>.
+       Only the first byte of <parameter>separator</parameter> is used. If it
+       is an empty string, no separator is inserted.
+      </simpara>
      </listitem>
     </varlistentry>
    </variablelist>
@@ -57,6 +59,14 @@
   </para>
  </refsect1>
 
+ <refsect1 role="errors">
+  &reftitle.errors;
+  <simpara>
+   Throws a <exceptionname>ValueError</exceptionname> if <parameter>encoding</parameter>
+   is not a supported source encoding.
+  </simpara>
+ </refsect1>
+
  <refsect1 role="changelog">
   &reftitle.changelog;
   <informaltable>
@@ -68,6 +78,14 @@
      </row>
     </thead>
     <tbody>
+     <row>
+      <entry>8.0.0</entry>
+      <entry>
+       A <exceptionname>ValueError</exceptionname> is now thrown if
+       <parameter>encoding</parameter> is not a supported source encoding;
+       previously, an <constant>E_WARNING</constant> was emitted and &false; was returned.
+      </entry>
+     </row>
      <row>
       <entry>8.0.0</entry>
       <entry>
