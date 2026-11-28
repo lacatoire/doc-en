@@ -80,7 +80,7 @@
  <refsect1 role="errors">
   &reftitle.errors;
   <simpara>
-   Throws an <classname>Error</classname> if the parser is already parsing,
+   Throws an <exceptionname>Error</exceptionname> if the parser is already parsing,
    for example when <function>xml_parse</function> is called on it from one of
    its own handlers.
   </simpara>
@@ -100,7 +100,7 @@
      <row>
       <entry>8.0.11</entry>
       <entry>
-       An <classname>Error</classname> is now thrown if the parser is called
+       An <exceptionname>Error</exceptionname> is now thrown if the parser is called
        recursively.
       </entry>
      </row>
