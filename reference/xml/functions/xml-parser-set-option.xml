@@ -63,7 +63,9 @@
            <entry><constant>XML_OPTION_PARSE_HUGE</constant></entry>
            <entry>bool</entry>
            <entry>
-            Allows parsing documents larger than 10 MB.
+            Lifts the libxml2 limits on the size of the data passed in a single
+            <function>xml_parse</function> call and on single items such as
+            tag names and attribute values.
             This option should only be enabled when the document size is
             bounded because this could otherwise lead to a DoS.
             This option is only available when using libxml2.
@@ -73,8 +75,8 @@
            <entry><constant>XML_OPTION_SKIP_TAGSTART</constant></entry>
            <entry>integer</entry> 
            <entry>
-            Specify how many characters should be skipped in the beginning of a
-            tag name.
+            Specify how many bytes should be skipped in the beginning of a
+            tag name, counted in the target encoding.
            </entry>
           </row>
           <row>
@@ -122,14 +124,16 @@
 
  <refsect1 role="errors">
   &reftitle.errors;
-  <para>
+  <simpara>
    Throws a <classname>ValueError</classname> when an invalid value is passed
-   to <parameter>option</parameter>.
-  </para>
+   to <parameter>option</parameter>, or when <parameter>value</parameter> is
+   not a supported target encoding for
+   <constant>XML_OPTION_TARGET_ENCODING</constant>.
+  </simpara>
   <simpara>
    Prior to PHP 8.0.0, passing an invalid value to
-   <parameter>option</parameter> generated an <constant>E_WARNING</constant>
-   and made the function return &false;.
+   <parameter>option</parameter>, or an unsupported target encoding, generated
+   an <constant>E_WARNING</constant> and made the function return &false;.
   </simpara>
  </refsect1>
 
@@ -163,7 +167,8 @@
       <entry>8.0.0</entry>
       <entry>
        A <classname>ValueError</classname> is now thrown if
-       <parameter>option</parameter> is invalid.
+       <parameter>option</parameter> is invalid, or if
+       <parameter>value</parameter> is not a supported target encoding.
       </entry>
      </row>
     </tbody>
