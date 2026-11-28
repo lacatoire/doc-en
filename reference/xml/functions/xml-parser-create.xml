@@ -52,7 +52,7 @@
  <refsect1 role="errors">
   &reftitle.errors;
   <simpara>
-   Throws a <classname>ValueError</classname> if <parameter>encoding</parameter>
+   Throws a <exceptionname>ValueError</exceptionname> if <parameter>encoding</parameter>
    is not a supported source encoding.
   </simpara>
  </refsect1>
@@ -71,7 +71,7 @@
      <row>
       <entry>8.0.0</entry>
       <entry>
-       A <classname>ValueError</classname> is now thrown if
+       A <exceptionname>ValueError</exceptionname> is now thrown if
        <parameter>encoding</parameter> is not a supported source encoding;
        previously, an <constant>E_WARNING</constant> was emitted and &false; was returned.
       </entry>
