@@ -4,7 +4,7 @@
  <title>Error Codes</title>
  <para>
   The following constants are defined for XML error codes (as
-  returned by <function>xml_parse</function>):
+  returned by <function>xml_get_error_code</function> with the expat backend):
   <simplelist>
    <member><constant>XML_ERROR_NONE</constant></member>
    <member><constant>XML_ERROR_NO_MEMORY</constant></member>
