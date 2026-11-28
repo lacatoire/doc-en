@@ -15,7 +15,7 @@
    related technologies can be found at <link
    xlink:href="&url.xml;">&url.xml;</link>.
   </para>
-  <para>
+  <simpara>
    This PHP extension implements support for James Clark's
    <productname>expat</productname> in PHP.  This toolkit lets you
    parse, but not validate, XML documents.  It supports three
@@ -23,7 +23,7 @@
    also provided by PHP: <literal>US-ASCII</literal>,
    <literal>ISO-8859-1</literal> and <literal>UTF-8</literal>.
    <literal>UTF-16</literal> cannot be given as source encoding.
-  </para>
+  </simpara>
   <para>
    This extension lets you <link
    linkend="function.xml-parser-create">create XML parsers</link>

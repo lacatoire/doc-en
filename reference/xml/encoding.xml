@@ -11,7 +11,7 @@
   PHP's internal representation of the document is always encoded
   with <literal>UTF-8</literal>.
  </para>
- <para>
+ <simpara>
   Source encoding is done when an XML document is <link
   linkend="function.xml-parse">parsed</link>.  Upon <link
   linkend="function.xml-parser-create">creating an XML
@@ -25,7 +25,7 @@
   variable number of bits (up to 21) in one to four bytes.  The
   default source encoding used by PHP is
   <literal>UTF-8</literal>.
- </para>
+ </simpara>
  <para>
   Target encoding is done when PHP passes data to XML handler
   functions.  When an XML parser is created, the target encoding
@@ -33,13 +33,13 @@
   changed at any point.  The target encoding will affect character
   data as well as tag names and processing instruction targets.
  </para>
- <para>
+ <simpara>
   With the expat backend, if the XML parser encounters characters
   outside the range that its source encoding is capable of
   representing, it will return an error. With the libxml backend
   (the default), the source encoding only sets the encoding of the
   data passed to the handlers, and such characters are not rejected.
- </para>
+ </simpara>
  <para>
   If PHP encounters characters in the parsed XML document that can
   not be represented in the chosen target encoding, the problem
