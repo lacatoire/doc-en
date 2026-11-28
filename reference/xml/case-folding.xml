@@ -2,7 +2,7 @@
 <!-- $Revision$ -->
 <article xml:id="xml.case-folding" xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink">
  <title>Case Folding</title>
- <para>
+ <simpara>
   The element handler functions may get their element names
   <glossterm>case-folded</glossterm>.  Case-folding is defined 
   as "a process applied to a sequence of
@@ -11,7 +11,7 @@
   it comes to XML, case-folding simply means uppercasing, but only the
   ASCII letters <literal>a</literal> to <literal>z</literal> are
   uppercased; other characters are left as they are.
- </para>
+ </simpara>
  <para>
   By default, all the element names that are passed to the handler
   functions are case-folded.  This behaviour can be queried and
