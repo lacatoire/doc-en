@@ -78,6 +78,12 @@
     </thead>
     <tbody>
      <row>
+      <entry>8.4.0</entry>
+      <entry>
+       Added the option <constant>XML_OPTION_PARSE_HUGE</constant>.
+      </entry>
+     </row>
+     <row>
       <entry>8.3.0</entry>
       <entry>
        The function now returns a boolean for boolean options.
