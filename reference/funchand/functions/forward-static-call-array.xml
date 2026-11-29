@@ -69,9 +69,9 @@
 
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <para>
-   Returns the function result, or &false; on error.
-  </para>
+  <simpara>
+   Returns the function result.
+  </simpara>
  </refsect1>
 
  <refsect1 role="examples">
@@ -88,7 +88,7 @@ class A
     const NAME = 'A';
     public static function test() {
         $args = func_get_args();
-        echo static::NAME, " ".join(',', $args)." \n";
+        echo static::NAME, " ".implode(',', $args)." \n";
     }
 }
 
@@ -107,7 +107,7 @@ B::test('foo');
 
 function test() {
         $args = func_get_args();
-        echo "C ".join(',', $args)." \n";
+        echo "C ".implode(',', $args)." \n";
     }
 
 ?>
