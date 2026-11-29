@@ -66,7 +66,7 @@
     <para>
      This option also accepts integer values instead of boolean
      "On"/"Off", using this you can set the output buffer size
-     (default is 4KB).
+     (default is 16KB).
     </para>
     <note>
      <para>
