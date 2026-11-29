@@ -61,18 +61,9 @@
  <refsect1 role="errors">
   &reftitle.errors;
   <simpara>
-   A <exceptionname>ValueError</exceptionname> is thrown if
-   <parameter>module</parameter> is <literal>"user"</literal>
-   (case insensitive).
-  </simpara>
- </refsect1>
-
- <refsect1 role="errors">
-  &reftitle.errors;
-  <simpara>
    Throws a <exceptionname>ValueError</exceptionname> if
    <parameter>module</parameter> is <literal>"user"</literal>
-   or contains NUL bytes.
+   (case insensitive) or contains NUL bytes.
   </simpara>
  </refsect1>
 
@@ -101,13 +92,6 @@
        A <exceptionname>ValueError</exceptionname> is now thrown if
        <parameter>module</parameter> is <literal>"user"</literal>;
        formerly, a recoverable fatal error was raised.
-      </entry>
-     </row>
-     <row>
-      <entry>8.0.0</entry>
-      <entry>
-       A <exceptionname>ValueError</exceptionname> is now thrown if
-       <parameter>module</parameter> is <literal>"user"</literal>.
       </entry>
      </row>
      <row>
