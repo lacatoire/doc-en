@@ -50,8 +50,9 @@
        <literal>secure</literal>, <literal>httponly</literal>, <literal>partitioned</literal>
        and <literal>samesite</literal>.
        The values have the same meaning as described for the parameters with the
-       same name. The value of the <literal>samesite</literal> element should be
-       either <literal>Lax</literal> or <literal>Strict</literal>.
+       same name. The value of the <literal>samesite</literal> element must be
+       <literal>Lax</literal>, <literal>Strict</literal>, <literal>None</literal>,
+       or an empty string.
        A key which is not given leaves the current value unchanged, including
        <literal>samesite</literal>. A key given with the value &null; resets
        its field to the empty or &false; value.
@@ -123,10 +124,14 @@
   &reftitle.errors;
   <simpara>
    Throws a <exceptionname>ValueError</exceptionname> if
-   <parameter>lifetime_or_options</parameter> is an &array; and
+   <parameter>lifetime_or_options</parameter> is an &array; and any of
    <parameter>path</parameter>, <parameter>domain</parameter>,
-   <parameter>secure</parameter> or <parameter>httponly</parameter> is not &null;,
-   or if the array has no valid key.
+   <parameter>secure</parameter> or <parameter>httponly</parameter> is not &null;.
+  </simpara>
+  <simpara>
+   Throws a <exceptionname>ValueError</exceptionname> if
+   <parameter>lifetime_or_options</parameter> is an &array; that does not
+   contain any valid key.
   </simpara>
  </refsect1>
 
@@ -142,6 +147,14 @@
       </row>
      </thead>
      <tbody>
+      <row>
+       <entry>8.6.0</entry>
+       <entry>
+        Passing a <literal>samesite</literal> value other than <literal>Lax</literal>,
+        <literal>Strict</literal>, <literal>None</literal> or an empty string
+        now emits an <constant>E_WARNING</constant> and the function returns &false;.
+       </entry>
+      </row>
       <row>
        <entry>8.5.0</entry>
        <entry>
@@ -161,10 +174,11 @@
       <row>
        <entry>8.0.0</entry>
        <entry>
-        A <exceptionname>ValueError</exceptionname> is now thrown instead of
-        emitting an <constant>E_WARNING</constant> and returning &false;
-        when <parameter>lifetime_or_options</parameter> is an &array; and
-        another argument is not &null;, or when the array has no valid key.
+        Now throws a <exceptionname>ValueError</exceptionname> if
+        <parameter>lifetime_or_options</parameter> is an &array; and other
+        arguments are not &null;, or if the &array; contains no valid key.
+        Previously, an <constant>E_WARNING</constant> was emitted and &false;
+        was returned.
        </entry>
       </row>
       <row>
