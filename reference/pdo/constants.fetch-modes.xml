@@ -910,7 +910,7 @@ class TestEntity implements Serializable
 
     public function serialize()
     {
-        return join(
+        return implode(
             "|",
             [$this->userid, $this->name, $this->country, $this->referred_by_userid]
         );
@@ -1015,7 +1015,7 @@ $stmt->bindColumn('country', $country);
 $stmt->bindColumn(4, $referrerName);
 
 while ($stmt->fetch(\PDO::FETCH_BOUND)) {
-    print join("\t", [$userId, $name, $country, ($referrerName ?? 'NULL')]) . "\n";
+    print implode("\t", [$userId, $name, $country, ($referrerName ?? 'NULL')]) . "\n";
 }
 ]]>
   </programlisting>
