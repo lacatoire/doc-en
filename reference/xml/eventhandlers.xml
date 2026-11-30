@@ -51,8 +51,8 @@
       <entry><function>xml_set_default_handler</function></entry>
       <entry>
        What goes not to another handler goes to the default
-       handler.  You will get things like the XML and document
-       type declarations in the default handler.
+       handler.  With the libxml backend, the XML and document
+       type declarations are not passed to the default handler.
       </entry>
      </row>
      <row>

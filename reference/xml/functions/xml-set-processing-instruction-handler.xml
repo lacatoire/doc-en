@@ -93,6 +93,8 @@ data
   </para>
  </refsect1>
 
+ &xml.handler.errors;
+
  <refsect1 role="changelog">
   &reftitle.changelog;
   <informaltable>
@@ -104,6 +106,7 @@ data
      </row>
     </thead>
     <tbody>
+     &xml.changelog.handler-parsing;
      &xml.changelog.handler-param;
      &xml.changelog.parser-param;
     </tbody>

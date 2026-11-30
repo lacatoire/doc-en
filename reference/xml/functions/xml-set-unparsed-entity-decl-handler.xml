@@ -25,8 +25,8 @@
    the following:
    <programlisting role="xml">
 <![CDATA[
-<!ENTITY <parameter>name</parameter> {<parameter>publicId</parameter> | <parameter>systemId</parameter>}
-        NDATA <parameter>notationName</parameter>
+<!ENTITY name SYSTEM "systemId" NDATA notationName>
+<!ENTITY name PUBLIC "publicId" "systemId" NDATA notationName>
 ]]>
    </programlisting>
   </para>
@@ -116,6 +116,8 @@
   </para>
  </refsect1>
 
+ &xml.handler.errors;
+
  <refsect1 role="changelog">
   &reftitle.changelog;
   <informaltable>
@@ -127,6 +129,7 @@
      </row>
     </thead>
     <tbody>
+     &xml.changelog.handler-parsing;
      &xml.changelog.handler-param;
      &xml.changelog.parser-param;
     </tbody>

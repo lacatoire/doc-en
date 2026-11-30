@@ -44,8 +44,15 @@
          <listitem>
           <simpara>
            <parameter>data</parameter> contains the character data.
-           This may be the XML declaration, document type declaration,
-           entities or other data for which no other handler exists.
+           This may be entities or other data for which no other handler
+           exists. With the libxml backend, the XML declaration and the
+           document type declaration are not passed to the handler.
+          </simpara>
+          <simpara>
+           Setting a default handler stops the expansion of internal
+           entities: the entity reference (such as <literal>&amp;e;</literal>)
+           is passed to the default handler instead of its replacement text
+           reaching the character data handler.
           </simpara>
          </listitem>
         </varlistentry>
@@ -64,6 +71,8 @@
   </para>
  </refsect1>
 
+ &xml.handler.errors;
+
  <refsect1 role="changelog">
   &reftitle.changelog;
   <informaltable>
@@ -75,6 +84,7 @@
      </row>
     </thead>
     <tbody>
+     &xml.changelog.handler-parsing;
      &xml.changelog.handler-param;
      &xml.changelog.parser-param;
     </tbody>
