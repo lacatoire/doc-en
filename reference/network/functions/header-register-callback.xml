@@ -10,7 +10,7 @@
  <refsect1 role="description">
   &reftitle.description;
   <methodsynopsis>
-   <type>bool</type><methodname>header_register_callback</methodname>
+   <type>true</type><methodname>header_register_callback</methodname>
    <methodparam><type>callable</type><parameter>callback</parameter></methodparam>
   </methodsynopsis>
   <para>
@@ -65,6 +65,13 @@
     </thead>
     <tbody>
      <row>
+      <entry>8.6.0</entry>
+      <entry>
+       Now has a return type of <type>true</type> instead of
+       <type>bool</type>.
+      </entry>
+     </row>
+     <row>
       <entry>8.0.0</entry>
       <entry>
        Passing an invalid <parameter>callback</parameter> now throws a
@@ -75,7 +82,7 @@
    </tgroup>
   </informaltable>
  </refsect1>
-
+ 
  <refsect1 role="examples">
   &reftitle.examples;
   <example xml:id="header-register-callback.example.basic">
