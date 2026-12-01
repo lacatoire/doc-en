@@ -43,6 +43,24 @@
  <refsect1 role="errors">
   &reftitle.errors;
   &fs.emits.warning.on.failure;
+  &ext.filesystem.errors.filename-null-bytes;
+ </refsect1>
+
+ <refsect1 role="changelog">
+  &reftitle.changelog;
+  <informaltable>
+   <tgroup cols="2">
+    <thead>
+     <row>
+      <entry>&Version;</entry>
+      <entry>&Description;</entry>
+     </row>
+    </thead>
+    <tbody>
+     &ext.filesystem.changelog.filename-null-bytes;
+    </tbody>
+   </tgroup>
+  </informaltable>
  </refsect1>
 
  <refsect1 role="examples">
@@ -67,6 +85,16 @@ if (getmyinode() == fileinode($filename)) {
  <refsect1 role="notes">
   &reftitle.notes;
   &note.clearstatcache;
+  <note>
+   <simpara>
+    An inode number is only guaranteed to be unique on a single filesystem.
+    Two files on different filesystems, such as separate mounts, can have the
+    same inode number, so comparing inode numbers alone is not a reliable way
+    to check whether two paths refer to the same file. Compare the
+    <literal>dev</literal> and <literal>ino</literal> values returned by
+    <function>stat</function> instead.
+   </simpara>
+  </note>
   &tip.fopen-wrapper.stat;
  </refsect1>
 
