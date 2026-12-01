@@ -34,9 +34,10 @@
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
   <simpara>
-   Returns &true; if <parameter>socket</parameter> is at the out-of-band mark, and &false; if
-   it is not. &false; is also returned, with an <constant>E_WARNING</constant>, when the check fails,
-   for example on a socket that does not support out-of-band data, such as a datagram socket.
+   Returns &true; if <parameter>socket</parameter> is at the out-of-band
+   mark, or &false; if it is not at the mark or on failure. On failure an
+   <constant>E_WARNING</constant> is raised and the error code can be
+   retrieved with <function>socket_last_error</function>.
   </simpara>
  </refsect1>
 
