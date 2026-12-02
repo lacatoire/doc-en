@@ -63,11 +63,11 @@
      the output.
      In runtime, it can be set only before sending any output.
     </para>
-    <para>
+    <simpara>
      This option also accepts integer values instead of boolean
      "On"/"Off", using this you can set the output buffer size
-     (default is 4KB).
-    </para>
+     (default is 16KB).
+    </simpara>
     <note>
      <para>
       <link linkend="ini.output-handler">output_handler</link> must be 
