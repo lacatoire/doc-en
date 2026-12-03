@@ -80,6 +80,29 @@
   </para>
  </refsect1>
 
+ <refsect1 role="errors">
+  &reftitle.errors;
+  <simpara>
+   As of PHP 7.1.0, an <exceptionname>ArgumentCountError</exceptionname> will be
+   thrown if the <parameter>callback</parameter> function requires more
+   than 2 parameters (the value and key of the array member), or more than
+   3 parameters if the <parameter>arg</parameter> is also passed. Previously,
+   in this case an error of level
+   <link linkend="errorfunc.constants">E_WARNING</link> would be generated
+   each time <function>array_walk_recursive</function> calls
+   <parameter>callback</parameter>.
+  </simpara>
+  <simpara>
+   Throws an <exceptionname>Error</exceptionname> if a recursive array is
+   encountered.
+  </simpara>
+  <simpara>
+   Throws a <exceptionname>TypeError</exceptionname> if
+   <parameter>callback</parameter> replaces the array or object currently
+   being iterated with a value that is neither an array nor an object.
+  </simpara>
+ </refsect1>
+
  <refsect1 role="changelog">
   &reftitle.changelog;
   <para>
@@ -93,6 +116,14 @@
      </thead>
      <tbody>
       &return.type.true;
+      <row>
+       <entry>8.0.0</entry>
+       <entry>
+        Now throws an <exceptionname>Error</exceptionname> if a recursive
+        array is encountered.
+        Previously, an <constant>E_WARNING</constant> was raised.
+       </entry>
+      </row>
      </tbody>
     </tgroup>
    </informaltable>
