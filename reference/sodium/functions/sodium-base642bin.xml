@@ -84,12 +84,15 @@
   <itemizedlist>
    <listitem>
     <simpara>
-     If <parameter>id</parameter> is not one of the <constant>SODIUM_BASE64_VARIANT_*</constant> constants, a <exceptionname>SodiumException</exceptionname> will be thrown.
+     Throws a <exceptionname>SodiumException</exceptionname> if
+     <parameter>id</parameter> is not a valid base64 variant identifier.
     </simpara>
    </listitem>
    <listitem>
     <simpara>
-     If <parameter>string</parameter> is not a valid base64 string for the variant, a <exceptionname>SodiumException</exceptionname> will be thrown instead of returning &false; as <function>base64_decode</function> does.
+     Throws a <exceptionname>SodiumException</exceptionname> if
+     <parameter>string</parameter> is not a valid base64 string for the given
+     variant.
     </simpara>
    </listitem>
   </itemizedlist>

@@ -66,13 +66,10 @@
 
  <refsect1 role="errors">
   &reftitle.errors;
-  <itemizedlist>
-   <listitem>
-    <simpara>
-     If <parameter>id</parameter> is not one of the <constant>SODIUM_BASE64_VARIANT_*</constant> constants, a <exceptionname>SodiumException</exceptionname> will be thrown.
-    </simpara>
-   </listitem>
-  </itemizedlist>
+  <simpara>
+   Throws a <exceptionname>SodiumException</exceptionname> if
+   <parameter>id</parameter> is not a valid base64 variant identifier.
+  </simpara>
  </refsect1>
 
  <refsect1 role="examples">
