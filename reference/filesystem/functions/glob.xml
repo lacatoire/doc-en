@@ -104,8 +104,8 @@
    <itemizedlist>
     <listitem>
      <simpara>
-      <parameter>pattern</parameter> is longer than the maximum path length
-      of the platform (for example 4096 bytes on Linux): an
+      <parameter>pattern</parameter> reaches the maximum path length of the
+      platform (4096 bytes on Linux) or exceeds it: an
       <constant>E_WARNING</constant> level error is emitted.
      </simpara>
     </listitem>
