@@ -56,12 +56,15 @@
   <itemizedlist>
    <listitem>
     <simpara>
-     If <parameter>string1</parameter> is not a string, a <exceptionname>SodiumException</exceptionname> will be thrown.
+     Throws a <exceptionname>SodiumException</exceptionname> if
+     <parameter>string1</parameter> is not a string.
     </simpara>
    </listitem>
    <listitem>
     <simpara>
-     If <parameter>string1</parameter> and <parameter>string2</parameter> do not have the same length, a <exceptionname>SodiumException</exceptionname> will be thrown and <parameter>string1</parameter> is left unchanged.
+     Throws a <exceptionname>SodiumException</exceptionname> if
+     <parameter>string1</parameter> and <parameter>string2</parameter> do not
+     have the same length.
     </simpara>
    </listitem>
   </itemizedlist>

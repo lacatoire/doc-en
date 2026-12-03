@@ -42,13 +42,10 @@
 
  <refsect1 role="errors">
   &reftitle.errors;
-  <itemizedlist>
-   <listitem>
-    <simpara>
-     If <parameter>string</parameter> is not a string, a <exceptionname>SodiumException</exceptionname> will be thrown.
-    </simpara>
-   </listitem>
-  </itemizedlist>
+  <simpara>
+   Throws a <exceptionname>SodiumException</exceptionname> if
+   <parameter>string</parameter> is not a string.
+  </simpara>
  </refsect1>
 
 

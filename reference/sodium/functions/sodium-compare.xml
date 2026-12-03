@@ -56,13 +56,11 @@
 
  <refsect1 role="errors">
   &reftitle.errors;
-  <itemizedlist>
-   <listitem>
-    <simpara>
-     If <parameter>string1</parameter> and <parameter>string2</parameter> do not have the same length, a <exceptionname>SodiumException</exceptionname> will be thrown.
-    </simpara>
-   </listitem>
-  </itemizedlist>
+  <simpara>
+   Throws a <exceptionname>SodiumException</exceptionname> if
+   <parameter>string1</parameter> and <parameter>string2</parameter> do not
+   have the same length.
+  </simpara>
  </refsect1>
 
 
