@@ -63,6 +63,11 @@
    (Procedural style only)
    Returns an <classname>finfo</classname> instance on success,&return.falseforfailure;.
   </simpara>
+  <simpara>
+   When using the object-oriented style, the <classname>finfo</classname>
+   constructor throws an <exceptionname>Exception</exceptionname> on failure
+   instead of returning &false;.
+  </simpara>
  </refsect1>
 
  <refsect1 role="changelog">
@@ -126,9 +131,6 @@ if (!$finfo) {
 /* get mime-type for a specific file */
 $filename = "/usr/local/something.txt";
 echo finfo_file($finfo, $filename);
-
-/* close connection */
-finfo_close($finfo);
 ?>
 ]]>
    </programlisting>
