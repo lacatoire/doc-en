@@ -64,7 +64,9 @@
  <refsect1 role="errors">
   &reftitle.errors;
   <simpara>
-   <function>fwrite</function> raises <constant>E_NOTICE</constant> on failure.
+   <function>fwrite</function> may emit an <constant>E_NOTICE</constant> on
+   failure, for example when the file is not open for writing or the disk
+   is full.
   </simpara>
  </refsect1>
 
