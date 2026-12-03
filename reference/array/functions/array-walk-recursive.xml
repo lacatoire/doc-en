@@ -93,11 +93,8 @@
    <parameter>callback</parameter>.
   </simpara>
   <simpara>
-   Throws an <exceptionname>Error</exceptionname> with the message "Recursion
-   detected" if <parameter>array</parameter> contains a reference cycle,
-   i.e. a sub-array that (directly or indirectly) contains a reference to
-   itself. This is specific to the recursive descent of this function;
-   <function>array_walk</function> does not detect or reject such a cycle.
+   Throws an <exceptionname>Error</exceptionname> if a recursive array is
+   encountered.
   </simpara>
   <simpara>
    Throws a <exceptionname>TypeError</exceptionname> if
@@ -119,6 +116,14 @@
      </thead>
      <tbody>
       &return.type.true;
+      <row>
+       <entry>8.0.0</entry>
+       <entry>
+        Now throws an <exceptionname>Error</exceptionname> if a recursive
+        array is encountered.
+        Previously, an <constant>E_WARNING</constant> was raised.
+       </entry>
+      </row>
      </tbody>
     </tgroup>
    </informaltable>
