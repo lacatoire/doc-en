@@ -182,7 +182,8 @@
   <simpara>
    An <constant>E_WARNING</constant> is emitted, and &false; is returned,
    if <parameter>pattern</parameter> or <parameter>filename</parameter>
-   is 4096 bytes or longer.
+   reaches the maximum path length of the platform (4096 bytes on Linux) or
+   exceeds it.
   </simpara>
  </refsect1>
 
