@@ -37,18 +37,18 @@
     <listitem>
      <simplelist>
       <member>
-       <constant>SODIUM_BASE64_VARIANT_ORIGINAL</constant> for standard (<literal>A-Za-z0-9/\+</literal>)
+       <constant>SODIUM_BASE64_VARIANT_ORIGINAL</constant> for standard (<literal>A-Za-z0-9+/</literal>)
        Base64 encoding.
       </member>
       <member>
-       <constant>SODIUM_BASE64_VARIANT_ORIGINAL_NO_PADDING</constant> for standard (<literal>A-Za-z0-9/\+</literal>)
+       <constant>SODIUM_BASE64_VARIANT_ORIGINAL_NO_PADDING</constant> for standard (<literal>A-Za-z0-9+/</literal>)
        Base64 encoding, without <literal>=</literal> padding characters.
       </member>
       <member>
-       <constant>SODIUM_BASE64_VARIANT_URLSAFE</constant> for URL-safe (<literal>A-Za-z0-9\-_</literal>) Base64 encoding.
+       <constant>SODIUM_BASE64_VARIANT_URLSAFE</constant> for URL-safe (<literal>A-Za-z0-9-_</literal>) Base64 encoding.
       </member>
       <member>
-       <constant>SODIUM_BASE64_VARIANT_URLSAFE_NO_PADDING</constant> for URL-safe (<literal>A-Za-z0-9\-_</literal>)
+       <constant>SODIUM_BASE64_VARIANT_URLSAFE_NO_PADDING</constant> for URL-safe (<literal>A-Za-z0-9-_</literal>)
        Base64 encoding, without <literal>=</literal> padding characters.
       </member>
      </simplelist>
@@ -61,6 +61,14 @@
   &reftitle.returnvalues;
   <simpara>
    Base64-encoded string.
+  </simpara>
+ </refsect1>
+
+ <refsect1 role="errors">
+  &reftitle.errors;
+  <simpara>
+   Throws a <exceptionname>SodiumException</exceptionname> if
+   <parameter>id</parameter> is not a valid base64 variant identifier.
   </simpara>
  </refsect1>
 
