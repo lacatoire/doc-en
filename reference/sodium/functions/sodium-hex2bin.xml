@@ -18,7 +18,7 @@
   </simpara>
   <simpara>
    Like <function>sodium_bin2hex</function>, <function>sodium_hex2bin</function>
-   is resistant to side-channel attacks while <function>hex2bin</function> is not.
+   is resistant to side-channel attacks.
   </simpara>
 
  </refsect1>
@@ -49,6 +49,14 @@
   &reftitle.returnvalues;
   <simpara>
    Returns the binary representation of the given <parameter>string</parameter> data.
+  </simpara>
+ </refsect1>
+
+ <refsect1 role="errors">
+  &reftitle.errors;
+  <simpara>
+   Throws a <exceptionname>SodiumException</exceptionname> if
+   <parameter>string</parameter> is not a valid hexadecimal string.
   </simpara>
  </refsect1>
 
