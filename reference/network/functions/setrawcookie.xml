@@ -11,10 +11,10 @@
   <methodsynopsis>
    <type>bool</type><methodname>setrawcookie</methodname>
    <methodparam><type>string</type><parameter>name</parameter></methodparam>
-   <methodparam choice="opt"><type>string</type><parameter>value</parameter></methodparam>
+   <methodparam choice="opt"><type>string</type><parameter>value</parameter><initializer>""</initializer></methodparam>
    <methodparam choice="opt"><type>int</type><parameter>expires_or_options</parameter><initializer>0</initializer></methodparam>
-   <methodparam choice="opt"><type>string</type><parameter>path</parameter></methodparam>
-   <methodparam choice="opt"><type>string</type><parameter>domain</parameter></methodparam>
+   <methodparam choice="opt"><type>string</type><parameter>path</parameter><initializer>""</initializer></methodparam>
+   <methodparam choice="opt"><type>string</type><parameter>domain</parameter><initializer>""</initializer></methodparam>
    <methodparam choice="opt"><type>bool</type><parameter>secure</parameter><initializer>&false;</initializer></methodparam>
    <methodparam choice="opt"><type>bool</type><parameter>httponly</parameter><initializer>&false;</initializer></methodparam>
   </methodsynopsis>
@@ -22,14 +22,17 @@
   <methodsynopsis>
    <type>bool</type><methodname>setrawcookie</methodname>
    <methodparam><type>string</type><parameter>name</parameter></methodparam>
-   <methodparam choice="opt"><type>string</type><parameter>value</parameter></methodparam>
+   <methodparam choice="opt"><type>string</type><parameter>value</parameter><initializer>""</initializer></methodparam>
    <methodparam choice="opt"><type>array</type><parameter>options</parameter><initializer>[]</initializer></methodparam>
   </methodsynopsis>
-  <para>
+  <simpara>
    <function>setrawcookie</function> is exactly the same as
    <function>setcookie</function> except that the cookie value will not be
-   automatically urlencoded when sent to the browser.
-  </para>
+   automatically urlencoded when sent to the browser. For this reason, a
+   <parameter>value</parameter> containing <literal>,</literal>, <literal>;</literal>,
+   a space, a tab or a line break is refused, whereas <function>setcookie</function>
+   accepts it because it urlencodes it.
+  </simpara>
  </refsect1>
 
  <refsect1 role="parameters">
@@ -45,8 +48,32 @@
   <para>
    &return.success;
   </para>
+  <simpara>
+   If output exists prior to calling this function, an
+   <constant>E_WARNING</constant> is emitted and &false; is returned.
+  </simpara>
  </refsect1>
 
+ <refsect1 role="errors">
+  &reftitle.errors;
+  <simpara>
+   Throws a <exceptionname>ValueError</exceptionname> if
+   <parameter>value</parameter> contains a comma, a semicolon, or a
+   whitespace character.
+  </simpara>
+  &ext.network.cookie-errors;
+ </refsect1>
+
+ <refsect1 role="errors">
+  &reftitle.errors;
+  <simpara>
+   Throws a <exceptionname>ValueError</exceptionname> if <parameter>value</parameter> contains
+   <literal>,</literal>, <literal>;</literal>, a space, <literal>\t</literal>, <literal>\r</literal>,
+   <literal>\n</literal>, <literal>\013</literal> or <literal>\014</literal>. The other
+   <exceptionname>ValueError</exceptionname> and <exceptionname>ArgumentCountError</exceptionname>
+   cases are those of <function>setcookie</function>.
+  </simpara>
+ </refsect1>
  <refsect1 role="changelog">
   &reftitle.changelog;
   <informaltable>
@@ -58,11 +85,23 @@
       </row>
      </thead>
      <tbody>
+      &ext.network.changelog.cookie-samesite-valueerror;
       <row>
        <entry>8.5.0</entry>
        <entry>
         The "partitioned" entry was added in the <parameter>options</parameter> array.
         If set to <literal>true</literal>, the cookie will be marked as Partitioned (CHIPS).
+       </entry>
+      </row>
+      &ext.network.changelog.cookie-expires-empty-value;
+      &ext.network.changelog.cookie-errors;
+      &ext.network.changelog.cookie-options-valueerror;
+      <row>
+       <entry>8.0.0</entry>
+       <entry>
+        A <parameter>value</parameter> containing one of the characters above now throws a
+        <exceptionname>ValueError</exceptionname>; previously an <constant>E_WARNING</constant> was
+        emitted and &false; was returned.
        </entry>
       </row>
       <row>
@@ -80,11 +119,10 @@
 
  <refsect1 role="seealso">
   &reftitle.seealso;
-  <para>
-   <simplelist>
-    <member><function>setcookie</function></member>
-   </simplelist>
-  </para>
+  <simplelist>
+   <member><function>setcookie</function></member>
+   <member><function>header</function></member>
+  </simplelist>
  </refsect1>
 
 </refentry>
