@@ -95,6 +95,12 @@
    Unless <literal>GLOB_NOSORT</literal> was used, the names will
    be sorted alphanumerically.
   </para>
+  <simpara>
+   &false; is returned, and an <constant>E_WARNING</constant> is emitted, if
+   <parameter>pattern</parameter> is <constant>PHP_MAXPATHLEN</constant>
+   bytes or longer, or if <parameter>flags</parameter> contains a flag that
+   is invalid or not supported on the platform.
+  </simpara>
  </refsect1>
 
  <refsect1 role="examples">
@@ -156,6 +162,15 @@ path/Zend/README.md
   <note>
    <simpara>
     This function isn't available on some systems (e.g. old Sun OS).
+   </simpara>
+  </note>
+  <note>
+   <simpara>
+    The pattern syntax of <function>glob</function> is not identical to that of
+    <function>fnmatch</function>. In particular, brace expansion
+    (<literal>{a,b}</literal>, enabled by the <constant>GLOB_BRACE</constant>
+    flag) is not supported by <function>fnmatch</function>, which matches
+    braces literally.
    </simpara>
   </note>
  </refsect1>
