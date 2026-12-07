@@ -26,27 +26,25 @@
 
  <refsect1 role="parameters">
   &reftitle.parameters;
-  <para>
-   <variablelist>
-    <varlistentry>
-     <term><parameter>name</parameter></term>
-     <listitem>
-      <para>
-       The variable name as a &string; or &null;.
-      </para>
-     </listitem>
-    </varlistentry>
-    <varlistentry>
-     <term><parameter>local_only</parameter></term>
-     <listitem>
-      <para>
-       When set to &true;, only local environment variables are returned, set by the operating system or putenv. It only has
-       an effect when <parameter>name</parameter> is a &string;.
-      </para>
-     </listitem>
-    </varlistentry>
-   </variablelist>
-  </para>
+  <variablelist>
+   <varlistentry>
+    <term><parameter>name</parameter></term>
+    <listitem>
+     <simpara>
+      The variable name as a &string; or &null;.
+     </simpara>
+    </listitem>
+   </varlistentry>
+   <varlistentry>
+    <term><parameter>local_only</parameter></term>
+    <listitem>
+     <simpara>
+      When set to &true;, only local environment variables are returned, set by the operating system or putenv. It only has
+      an effect when <parameter>name</parameter> is a &string;.
+     </simpara>
+    </listitem>
+   </varlistentry>
+  </variablelist>
  </refsect1>
 
  <refsect1 role="returnvalues">
@@ -60,6 +58,14 @@
   </para>
  </refsect1>
 
+ <refsect1 role="errors">
+  &reftitle.errors;
+  <simpara>
+   Throws a <exceptionname>ValueError</exceptionname> if
+   <parameter>name</parameter> contains a null byte.
+  </simpara>
+ </refsect1>
+
  <refsect1 role="changelog">
   &reftitle.changelog;
   <informaltable>
@@ -71,6 +77,13 @@
      </row>
     </thead>
     <tbody>
+     <row>
+      <entry>8.6.0</entry>
+      <entry>
+       A <exceptionname>ValueError</exceptionname> is now thrown when
+       <parameter>name</parameter> contains a null byte.
+      </entry>
+     </row>
      <row>
       <entry>8.0.0</entry>
       <entry>
@@ -97,10 +110,9 @@
 
  <refsect1 role="examples">
   &reftitle.examples;
-  <para>
-   <example>
-    <title><function>getenv</function> Example</title>
-    <programlisting role="php">
+  <example>
+   <title><function>getenv</function> Example</title>
+   <programlisting role="php">
 <![CDATA[
 <?php
 // Example use of getenv()
@@ -114,9 +126,8 @@ $ip = $_SERVER['REMOTE_ADDR'];
 $ip = getenv('REMOTE_ADDR', true) ?: getenv('REMOTE_ADDR')
 ?>
 ]]>
-    </programlisting>
-   </example>
-  </para>
+   </programlisting>
+  </example>
  </refsect1>
 
  <refsect1 role="notes">
@@ -134,13 +145,11 @@ $ip = getenv('REMOTE_ADDR', true) ?: getenv('REMOTE_ADDR')
 
  <refsect1 role="seealso">
   &reftitle.seealso;
-  <para>
-   <simplelist>
-    <member><function>putenv</function></member>
-    <member><function>apache_getenv</function></member>
-    <member><link linkend="language.variables.superglobals">Superglobals</link></member>
-   </simplelist>
-  </para>
+  <simplelist>
+   <member><function>putenv</function></member>
+   <member><function>apache_getenv</function></member>
+   <member><link linkend="language.variables.superglobals">Superglobals</link></member>
+  </simplelist>
  </refsect1>
 
 </refentry>
