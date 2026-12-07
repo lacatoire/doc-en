@@ -16,6 +16,15 @@
   <simpara>
    Unpad a padded string. Timing-safe.
   </simpara>
+  <simpara>
+   Only the last <parameter>block_size</parameter> bytes of
+   <parameter>string</parameter> are inspected, and the length of
+   <parameter>string</parameter> is not required to be a multiple of
+   <parameter>block_size</parameter>. A string that
+   <function>sodium_pad</function> could not have produced may therefore be
+   accepted, and <parameter>block_size</parameter> only limits how many
+   trailing zero bytes can be skipped.
+  </simpara>
 
  </refsect1>
 
@@ -46,6 +55,32 @@
   <simpara>
    Unpadded string.
   </simpara>
+ </refsect1>
+
+ <refsect1 role="errors">
+  &reftitle.errors;
+  <itemizedlist>
+   <listitem>
+    <simpara>
+     Throws a <exceptionname>SodiumException</exceptionname> if
+     <parameter>block_size</parameter> is less than or equal to
+     <literal>0</literal>.
+    </simpara>
+   </listitem>
+   <listitem>
+    <simpara>
+     Throws a <exceptionname>SodiumException</exceptionname> if
+     <parameter>string</parameter> is shorter than
+     <parameter>block_size</parameter>.
+    </simpara>
+   </listitem>
+   <listitem>
+    <simpara>
+     Throws a <exceptionname>SodiumException</exceptionname> if
+     <parameter>string</parameter> is not correctly padded.
+    </simpara>
+   </listitem>
+  </itemizedlist>
  </refsect1>
 
 
