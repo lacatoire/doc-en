@@ -59,11 +59,28 @@
 
  <refsect1 role="errors">
   &reftitle.errors;
-  <simpara>
-   Throws a <exceptionname>SodiumException</exceptionname> if <parameter>block_size</parameter>
-   is less than 1, if <parameter>string</parameter> is shorter than
-   <parameter>block_size</parameter>, or if the padding is invalid.
-  </simpara>
+  <itemizedlist>
+   <listitem>
+    <simpara>
+     Throws a <exceptionname>SodiumException</exceptionname> if
+     <parameter>block_size</parameter> is less than or equal to
+     <literal>0</literal>.
+    </simpara>
+   </listitem>
+   <listitem>
+    <simpara>
+     Throws a <exceptionname>SodiumException</exceptionname> if
+     <parameter>string</parameter> is shorter than
+     <parameter>block_size</parameter>.
+    </simpara>
+   </listitem>
+   <listitem>
+    <simpara>
+     Throws a <exceptionname>SodiumException</exceptionname> if
+     <parameter>string</parameter> is not correctly padded.
+    </simpara>
+   </listitem>
+  </itemizedlist>
  </refsect1>
 
 
