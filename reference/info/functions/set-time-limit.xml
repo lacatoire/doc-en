@@ -12,12 +12,12 @@
    <type>bool</type><methodname>set_time_limit</methodname>
    <methodparam><type>int</type><parameter>seconds</parameter></methodparam>
   </methodsynopsis>
-  <para>
+  <simpara>
    Set the number of seconds a script is allowed to run. If this is reached,
    the script returns a fatal error. The default limit is 30 seconds or, if
    it exists, the <literal>max_execution_time</literal> value defined in the
-   &php.ini;.
-  </para>
+   &php.ini;. The default of the CLI SAPI is <literal>0</literal>: no limit.
+  </simpara>
   <para>
    When called, <function>set_time_limit</function> restarts the timeout
    counter from zero. In other words, if the timeout is the default 30
@@ -29,19 +29,20 @@
 
  <refsect1 role="parameters">
   &reftitle.parameters;
-  <para>
-   <variablelist>
-    <varlistentry>
-     <term><parameter>seconds</parameter></term>
-     <listitem>
-      <para>
-       The maximum execution time, in seconds. If set to zero, no time limit
-       is imposed.
-      </para>
-     </listitem>
-    </varlistentry>
-   </variablelist>
-  </para>
+  <variablelist>
+   <varlistentry>
+    <term><parameter>seconds</parameter></term>
+    <listitem>
+     <simpara>
+      The maximum execution time, in seconds. If set to zero, no time limit
+      is imposed. A negative value, or a value above <literal>999999999</literal>, also means
+      no limit on most platforms, while <function>ini_get</function> reports the value given.
+      A <type>float</type> with a fractional part is truncated, with an
+      <constant>E_DEPRECATED</constant> as of PHP 8.1.0.
+     </simpara>
+    </listitem>
+   </varlistentry>
+  </variablelist>
  </refsect1>
 
  <refsect1 role="returnvalues">
@@ -54,27 +55,30 @@
  <refsect1 role="notes">
   &reftitle.notes;
   <note>
-   <para>
+   <simpara>
     The <function>set_time_limit</function> function and the configuration 
     directive <link linkend="ini.max-execution-time">max_execution_time</link>
-    only affect the execution time of the script itself.  Any time spent on
-    activity that happens outside the execution of the script such as system
-    calls using <function>system</function>, stream operations, database
-    queries, etc. is not included when determining the maximum time that the
-    script has been running.
-    This is not true on Windows where the measured time is real.
-   </para>
+    measure the CPU time consumed by the PHP process, not the elapsed time.
+    Time spent waiting does not count, such as <function>sleep</function>,
+    a blocked <function>flock</function> call, or waiting for data on a
+    stream. The CPU time of a program run by <function>system</function>
+    does not count either. CPU-bound work counts, including stream
+    operations that consume CPU.
+    This is not true on Windows, on some other platforms such as Apple Silicon macOS,
+    nor when PHP uses
+    <link linkend="configure.enable-zend-max-execution-timers">--enable-zend-max-execution-timers</link>
+    (the default for ZTS builds on Linux since PHP 8.3.0, and on FreeBSD since PHP 8.4.0),
+    where the measured time is real.
+   </simpara>
   </note>
  </refsect1>
 
  <refsect1 role="seealso">
   &reftitle.seealso;
-  <para>
-   <simplelist>
-    <member><link linkend="ini.max-execution-time">max_execution_time</link></member>
-    <member><link linkend="ini.max-input-time">max_input_time</link></member>
-   </simplelist>
-  </para>
+  <simplelist>
+   <member><link linkend="ini.max-execution-time">max_execution_time</link></member>
+   <member><link linkend="ini.max-input-time">max_input_time</link></member>
+  </simplelist>
  </refsect1>
 
 </refentry>
