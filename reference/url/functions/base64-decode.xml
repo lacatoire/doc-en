@@ -42,6 +42,10 @@
        invalid. Otherwise, invalid characters are silently discarded and
        none of these other conditions are checked.
       </simpara>
+      <simpara>
+       Even in strict mode, spaces, tabs, line feeds and carriage returns are
+       skipped, and the padding may be omitted entirely.
+      </simpara>
      </listitem>
     </varlistentry>
    </variablelist>
