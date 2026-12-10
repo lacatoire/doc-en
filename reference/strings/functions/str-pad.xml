@@ -148,6 +148,7 @@ echo str_pad($input,  3, "*"), PHP_EOL;                 // produces "Alien"
   <para>
    <simplelist>
     <member><function>mb_str_pad</function></member>
+    <member><function>grapheme_str_pad</function></member>
     <member><function>strlen</function></member>
     <member><function>mb_strlen</function></member>
     <member><function>sprintf</function></member>
