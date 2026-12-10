@@ -239,7 +239,10 @@
   </simplelist>
   <simpara>
    If none of the conditions are true <function>assert</function> will return &true; if
-   <parameter>assertion</parameter> is truthy and &false; otherwise.
+   <parameter>assertion</parameter> is truthy. Otherwise an exception is thrown by
+   default, and &false; is only returned if
+   <link linkend="ini.assert.exception">assert.exception</link> is disabled and
+   <parameter>description</parameter> is not a <exceptionname>Throwable</exceptionname>.
   </simpara>
  </refsect1>
 
