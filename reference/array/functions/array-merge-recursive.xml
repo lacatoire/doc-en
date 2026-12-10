@@ -24,6 +24,9 @@
    function will merge it with a corresponding entry in another array
    too. If, however, the arrays have the same numeric key, the later
    value will not overwrite the original value, but will be appended.
+   The numeric keys of the returned array are renumbered starting from zero,
+   even if only one array is passed. Nested arrays keep their numeric keys,
+   unless they are merged with another array.
   </para>
  </refsect1>
 
