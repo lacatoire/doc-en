@@ -47,9 +47,10 @@
 
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <para>
-   &return.success;
-  </para>
+  <simpara>
+   Returns &true; if the <parameter>key</parameter> is set in the array,
+   &false; otherwise.
+  </simpara>
   <note>
    <para>
     <function>array_key_exists</function> will search for the keys in the first dimension only.
