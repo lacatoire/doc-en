@@ -57,7 +57,8 @@
   &reftitle.returnvalues;
   <para>
    Returns an array containing all the values of
-   <parameter>array</parameter> that are present in all the arguments.
+   <parameter>array</parameter> that are present under a matching key in all the
+   arguments. Keys are preserved.
   </para>
  </refsect1>
  <refsect1 role="examples">

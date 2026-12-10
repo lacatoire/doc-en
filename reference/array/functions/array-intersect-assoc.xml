@@ -49,7 +49,8 @@
   &reftitle.returnvalues;
   <para>
    Returns an associative array containing all the values in 
-   <parameter>array</parameter> that are present in all of the arguments.
+   <parameter>array</parameter> that are present under the same key in all of
+   the arguments. Keys are preserved.
   </para>
  </refsect1>
 

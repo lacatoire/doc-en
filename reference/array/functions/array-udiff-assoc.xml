@@ -59,8 +59,9 @@
   &reftitle.returnvalues;
   <para>
    <function>array_udiff_assoc</function> returns an <type>array</type>
-   containing all the values from <parameter>array</parameter>
-   that are not present in any of the other arguments.
+   containing all the entries from <parameter>array</parameter>
+   whose key and value pair is not present in any of the other arrays.
+   Keys are preserved.
    Note that the keys are used in the comparison unlike
    <function>array_diff</function> and <function>array_udiff</function>.
    The comparison of arrays' data is performed by using an user-supplied
