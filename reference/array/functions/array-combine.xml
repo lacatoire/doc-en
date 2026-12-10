@@ -28,11 +28,11 @@
     <varlistentry>
      <term><parameter>keys</parameter></term>
      <listitem>
-      <para>
+      <simpara>
        Array of keys to be used. Values that are not of type
        <type>int</type> are converted to <type>string</type> before being used
        as keys.
-      </para>
+      </simpara>
      </listitem>
     </varlistentry>
 
