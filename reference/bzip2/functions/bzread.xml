@@ -50,6 +50,14 @@
    Returns the uncompressed data, or &false; on error.
   </simpara>
  </refsect1>
+ <refsect1 role="errors">
+  &reftitle.errors;
+  <simpara>
+   Throws a <exceptionname>ValueError</exceptionname> if <parameter>length</parameter>
+   is negative.
+  </simpara>
+ </refsect1>
+
  <refsect1 role="examples">
   &reftitle.examples;
   <example>
