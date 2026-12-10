@@ -47,11 +47,11 @@
 
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <para>
+  <simpara>
    Returns an associative array containing all the values in 
    <parameter>array</parameter> that are present under the same key in all of
    the arguments. Keys are preserved.
-  </para>
+  </simpara>
  </refsect1>
 
  <refsect1 role="changelog">

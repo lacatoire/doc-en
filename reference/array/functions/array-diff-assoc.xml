@@ -49,11 +49,11 @@
 
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <para>
+  <simpara>
    Returns an <type>array</type> containing all the entries from
    <parameter>array</parameter> whose key and value pair is not present in any
    of the other arrays. Keys are preserved.
-  </para>
+  </simpara>
  </refsect1>
 
  <refsect1 role="changelog">
