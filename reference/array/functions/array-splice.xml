@@ -238,7 +238,7 @@ array_splice($input, 0, 0, array($x, $y));
 
 // replace the value in $input at index $x
 $input[$x] = $y; // for arrays where key equals offset
-array_splice($input, $x, 1, $y);
+array_splice($input, $x, 1, array($y));
 
 ?>
 ]]>
