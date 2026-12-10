@@ -105,13 +105,6 @@
      <row>
       <entry>8.0.0</entry>
       <entry>
-       Now throws a <exceptionname>ValueError</exceptionname> if <parameter>offset</parameter>
-       is out of range. Previously, an <constant>E_WARNING</constant> was raised and &false; was returned.
-      </entry>
-     </row>
-     <row>
-      <entry>8.0.0</entry>
-      <entry>
        Passing the <parameter>encoding</parameter> as the third argument 
        instead of an <parameter>offset</parameter> has been removed.
       </entry>
