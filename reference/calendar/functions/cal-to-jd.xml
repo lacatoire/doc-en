@@ -84,9 +84,12 @@
   &reftitle.errors;
   <simpara>
    Throws a <exceptionname>ValueError</exceptionname> if <parameter>calendar</parameter>
-   is not a valid calendar ID, if <parameter>month</parameter> is less than <literal>1</literal>,
-   or if <parameter>month</parameter>, <parameter>day</parameter> or <parameter>year</parameter>
-   exceeds the supported 32-bit range. Other invalid dates return <literal>0</literal>.
+   is not a valid calendar ID, if <parameter>month</parameter> is less than <literal>1</literal>
+   or too large, if <parameter>day</parameter> does not fit in a signed 32-bit integer,
+   or if <parameter>year</parameter> is too large. Other invalid dates usually return
+   <literal>0</literal>, but some are accepted: for example, with
+   <constant>CAL_GREGORIAN</constant> and <constant>CAL_JULIAN</constant>, a day past the
+   end of a month rolls over into the following month.
   </simpara>
  </refsect1>
 
