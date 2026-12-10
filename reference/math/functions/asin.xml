@@ -28,7 +28,7 @@
      <term><parameter>num</parameter></term>
      <listitem>
       <para>
-       The argument to process
+       The argument to process, in the range <literal>-1</literal> to <literal>1</literal>
       </para>
      </listitem>
     </varlistentry>
@@ -38,7 +38,9 @@
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
   <para>
-   The arc sine of <parameter>num</parameter> in radians
+   The arc sine of <parameter>num</parameter> in radians, or
+   <constant>NAN</constant> if <parameter>num</parameter> is outside the range
+   <literal>-1</literal> to <literal>1</literal>
   </para>
  </refsect1>
  <refsect1 role="seealso">
