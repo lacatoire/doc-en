@@ -64,10 +64,10 @@
  <refsect1 role="errors">
   &reftitle.errors;
   <simpara>
-   If the object or <parameter>interval</parameter> has not been correctly
-   initialized (for example, by a class extending <classname>DateTime</classname>
-   or <classname>DateInterval</classname> without calling the parent
-   constructor), a <exceptionname>DateObjectError</exceptionname> is thrown.
+   Throws a <exceptionname>DateObjectError</exceptionname> if the object or
+   <parameter>interval</parameter> has not been correctly initialized, for
+   example when the constructor of a child class does not call the parent
+   constructor.
   </simpara>
  </refsect1>
 
@@ -85,9 +85,10 @@
      <row>
       <entry>8.3.0</entry>
       <entry>
-       A <exceptionname>DateObjectError</exceptionname> is now thrown for an
-       object that has not been correctly initialized. Previously, an
-       <exceptionname>Error</exceptionname> was thrown.
+       A <exceptionname>DateObjectError</exceptionname> is now thrown if the
+       object or <parameter>interval</parameter> has not been correctly
+       initialized; previously, an <exceptionname>Error</exceptionname> was
+       thrown.
       </entry>
      </row>
     </tbody>
