@@ -162,9 +162,10 @@ fclose($fp);
     an associative array.  If <parameter>line-length</parameter> is given, the
     base64 output will be split into chunks of <parameter>line-length</parameter>
     characters each.  If <parameter>line-break-chars</parameter> is given, each
-    chunk will be delimited by the characters given.  These parameters give the
-    same effect as using <function>base64_encode</function> with
-    <function>chunk_split</function>.
+    chunk will be delimited by the characters given.  Unlike with
+    <function>chunk_split</function>, <parameter>line-length</parameter> is rounded
+    down to a multiple of <literal>4</literal>, values below <literal>4</literal>
+    disable the splitting, and no line break is added after the last line.
    </simpara>
    <example>
     <title>
