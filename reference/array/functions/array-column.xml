@@ -25,8 +25,9 @@
    <parameter>array</parameter> is treated as a list of rows, each of which is
    itself an array or an object; a column is the entry or property that
    <parameter>column_key</parameter> names in every row.
-   Rows that are neither an array nor an object, and rows in which that entry
-   or property is absent, are skipped without a diagnostic.
+   If <parameter>column_key</parameter> is not &null;, rows that are neither an
+   array nor an object, and rows in which that entry or property is absent, are
+   skipped without a diagnostic.
    The keys of <parameter>array</parameter> are never preserved.
   </simpara>
  </refsect1>
