@@ -17,14 +17,17 @@
    one or more arrays together so that the values of one are appended
    to the end of the previous one.  It returns the resulting array.
   </para>
-  <para>
+  <simpara>
    If the input arrays have the same string keys, then the values for
    these keys are merged together into an array, and this is done
    recursively, so that if one of the values is an array itself, the
    function will merge it with a corresponding entry in another array
    too. If, however, the arrays have the same numeric key, the later
    value will not overwrite the original value, but will be appended.
-  </para>
+   The numeric keys of the returned array are renumbered starting from zero,
+   even if only one array is passed. Nested arrays keep their numeric keys,
+   unless they are merged with another array.
+  </simpara>
  </refsect1>
 
  <refsect1 role="parameters">
