@@ -77,6 +77,17 @@
           strings, based on the current locale.
          </simpara>
         </listitem>
+        <listitem>
+         <simpara><constant>SORT_NATURAL</constant> - compare items as strings
+          using "natural ordering"
+         </simpara>
+        </listitem>
+        <listitem>
+         <simpara><constant>SORT_FLAG_CASE</constant> - can be combined (bitwise OR)
+          with <constant>SORT_STRING</constant> or <constant>SORT_NATURAL</constant>
+          to compare strings case-insensitively
+         </simpara>
+        </listitem>
        </itemizedlist>
       </para>
      </listitem>
