@@ -242,7 +242,7 @@
    <parameter>assertion</parameter> is truthy. Otherwise an exception is thrown by
    default, and &false; is only returned if
    <link linkend="ini.assert.exception">assert.exception</link> is disabled and
-   <parameter>description</parameter> is not a <classname>Throwable</classname>.
+   <parameter>description</parameter> is not a <exceptionname>Throwable</exceptionname>.
   </simpara>
  </refsect1>
 
