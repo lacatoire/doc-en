@@ -19,12 +19,13 @@
     <member>single quote (<literal>'</literal>)</member>
     <member>double quote (<literal>"</literal>)</member>
     <member>backslash (<literal>\</literal>)</member>
-    <member>NUL (the NUL byte)</member>
+    <member>NUL (the NUL byte), replaced by <literal>\0</literal> (a backslash followed by the digit zero)</member>
    </simplelist>
   </para>
   <para>
-   A use case of <function>addslashes</function> is escaping the aforementioned
-   characters in a string that is to be evaluated by PHP:
+   A use case of <function>addslashes</function> is escaping single quotes and
+   backslashes in a string that is to be placed inside a single-quoted
+   <type>string</type> literal evaluated by PHP:
    <example>
     <title>Escaping Characters</title>
     <programlisting role="php">
