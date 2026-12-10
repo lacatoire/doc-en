@@ -104,13 +104,6 @@
     </thead>
     <tbody>
      &mbstring.changelog.needle-empty;
-     <row>
-      <entry>8.0.0</entry>
-      <entry>
-       Now throws a <exceptionname>ValueError</exceptionname> if <parameter>offset</parameter>
-       is out of range. Previously, an <constant>E_WARNING</constant> was raised and &false; was returned.
-      </entry>
-     </row>
      &mbstring.changelog.encoding-nullable;
      &mbstring.changelog.encoding-invalid;
      <row>
