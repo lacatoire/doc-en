@@ -50,10 +50,10 @@
  </refsect1>
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <para>
+  <simpara>
    The angle, in radians, between the positive x axis and the ray from the origin
    to the point (<parameter>x</parameter>, <parameter>y</parameter>).
-  </para>
+  </simpara>
  </refsect1>
  <refsect1 role="seealso">
   &reftitle.seealso;
