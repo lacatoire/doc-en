@@ -3,7 +3,7 @@
 <refentry xml:id="function.spl-autoload" xmlns="http://docbook.org/ns/docbook">
  <refnamediv>
   <refname>spl_autoload</refname>
-  <refpurpose>Default implementation for __autoload()</refpurpose>
+  <refpurpose>Default implementation for autoloading</refpurpose>
  </refnamediv>
  <refsect1 role="description">
   &reftitle.description;
@@ -13,49 +13,45 @@
    <methodparam choice="opt"><type class="union"><type>string</type><type>null</type></type><parameter>file_extensions</parameter><initializer>&null;</initializer></methodparam>
   </methodsynopsis>
   <simpara>
-   This function is intended to be used as a default implementation for
-   <function>__autoload</function>. If nothing else is specified and
-   <function>spl_autoload_register</function> is
-   called without any parameters then <function>spl_autoload</function> will be used for any
-   later call to <function>__autoload</function>.
+   This function is intended to be used as a default autoloader. If nothing
+   else is specified and <function>spl_autoload_register</function> is
+   called without any parameters then <function>spl_autoload</function> will be
+   registered as an autoloader.
   </simpara>
  </refsect1>
 
  <refsect1 role="parameters">
   &reftitle.parameters;
-  <para>
-   <variablelist>
-    <varlistentry>
-     <term><parameter>class</parameter></term>
-     <listitem>
-      <simpara>
-       The name of the class being instantiated.
-       When calling the function, the name of the class with the namespace is passed to the parameter.
-       The <parameter>class</parameter> will not contain the leading backslash of a fully-qualified identifier.
-      </simpara>
-     </listitem>
-    </varlistentry>
-    <varlistentry>
-     <term><parameter>file_extensions</parameter></term>
-     <listitem>
-      <simpara>
-       By default it checks all <link linkend="ini.include-path">include_path</link>s to
-       contain filenames built up by the lowercase class name appended by the
-       filename extensions <literal>.inc</literal> and <literal>.php</literal>.
-      </simpara>
-     </listitem>
-    </varlistentry>
-   </variablelist>
-  </para>
+  <variablelist>
+   <varlistentry>
+    <term><parameter>class</parameter></term>
+    <listitem>
+     <simpara>
+      The name of the class being instantiated.
+      When calling the function, the name of the class with the namespace is passed to the parameter.
+      The <parameter>class</parameter> will not contain the leading backslash of a fully-qualified identifier.
+     </simpara>
+    </listitem>
+   </varlistentry>
+   <varlistentry>
+    <term><parameter>file_extensions</parameter></term>
+    <listitem>
+     <simpara>
+      By default it checks all <link linkend="ini.include-path">include_path</link>s to
+      contain filenames built up by the lowercase class name appended by the
+      filename extensions <literal>.inc</literal> and <literal>.php</literal>.
+     </simpara>
+    </listitem>
+   </varlistentry>
+  </variablelist>
  </refsect1>
 
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <simpara>
+  <para>
    &return.void;
-  </simpara>
+  </para>
  </refsect1>
-
 
  <refsect1 role="changelog">
   &reftitle.changelog;
@@ -80,7 +76,7 @@
    </informaltable>
   </para>
  </refsect1>
-
+ 
 </refentry>
 <!-- Keep this comment at the end of the file
 Local variables:
