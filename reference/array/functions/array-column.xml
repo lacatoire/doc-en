@@ -86,6 +86,14 @@
    are returned.
   </simpara>
  </refsect1>
+ <refsect1 role="errors">
+  &reftitle.errors;
+  <simpara>
+   Throws a <exceptionname>TypeError</exceptionname> if a value of the
+   <parameter>index_key</parameter> column is an <type>array</type> or an
+   <type>object</type>, including an enum case.
+  </simpara>
+ </refsect1>
  <refsect1 role="changelog">
   &reftitle.changelog;
   <para>
