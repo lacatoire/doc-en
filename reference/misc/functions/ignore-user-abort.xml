@@ -91,6 +91,10 @@ echo 'Testing connection handling in PHP';
 // page or click the "Stop" button.
 while(1)
 {
+    // The abort is only detected when data is sent to the client
+    echo ' ';
+    flush();
+
     // Did the connection fail?
     if(connection_status() != CONNECTION_NORMAL)
     {
