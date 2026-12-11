@@ -17,6 +17,8 @@
   <para>
    Makes a copy of the file <parameter>from</parameter> to
    <parameter>to</parameter>.
+   It also returns &false;, without any diagnostic, when
+   <parameter>from</parameter> and <parameter>to</parameter> are the same file.
   </para>
   <para>
    If you wish to move a file, use the <function>rename</function> function.
@@ -39,7 +41,9 @@
      <term><parameter>to</parameter></term>
      <listitem>
       <para>
-       The destination path. If <parameter>to</parameter> is a URL, the
+       The destination file path, not a directory: copying into a directory
+       emits an <constant>E_WARNING</constant> and returns &false;. If
+       <parameter>to</parameter> is a URL, the
        copy operation may fail if the wrapper does not support overwriting of
        existing files.
       </para>
