@@ -30,6 +30,10 @@
        <link xlink:href="&url.icu.uca;">UCA</link> rules will be used.
       </para>
       <para>
+       An unknown locale is not an error: the <literal>"root"</literal> rules
+       are used.
+      </para>
+      <para>
        The <parameter>locale</parameter> attribute is typically the most important attribute for
        correct sorting and matching, according to the user expectations in
        different countries and regions. The default
@@ -68,10 +72,8 @@
  <refsect1 role="errors">
   &reftitle.errors;
   <para>
-   Returns an "empty" object on error. 
-   Use <function>intl_get_error_code</function>
-   and/or <function>intl_get_error_message</function>
-   to know what happened.
+   Throws an <exceptionname>IntlException</exceptionname> if the collator
+   cannot be created.
   </para>
  </refsect1>
 
