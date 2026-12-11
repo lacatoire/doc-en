@@ -94,7 +94,7 @@ if (ord($str) == 10) {
 <?php
 $str = "🐘";
 for ( $pos=0; $pos < strlen($str); $pos ++ ) {
- $byte = substr($str, $pos);
+ $byte = $str[$pos];
  echo 'Byte ' . $pos . ' of $str has value ' . ord($byte) . PHP_EOL;
 }
 ?>
