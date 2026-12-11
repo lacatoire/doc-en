@@ -17,8 +17,6 @@
   <para>
    Makes a copy of the file <parameter>from</parameter> to
    <parameter>to</parameter>.
-   It also returns &false;, without any diagnostic, when
-   <parameter>from</parameter> and <parameter>to</parameter> are the same file.
   </para>
   <para>
    If you wish to move a file, use the <function>rename</function> function.
