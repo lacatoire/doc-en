@@ -38,7 +38,7 @@
        Note that <parameter>permissions</parameter> is not automatically
        assumed to be an octal value, so to ensure the expected operation,
        you need to prefix <parameter>permissions</parameter> with a zero (0). 
-       A string such as "g+w" is not accepted: a <classname>TypeError</classname>
+       A string such as "g+w" is not accepted: a <exceptionname>TypeError</exceptionname>
        is thrown.
       </para>
       <para>
