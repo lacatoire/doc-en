@@ -175,6 +175,14 @@ echo (clone $dateTime)->format('Y');
     modified copy.
    </simpara>
 
+   <simpara>
+    The values are assigned in coercive typing mode, even from a file that
+    declares <literal>strict_types=1</literal>: <literal>clone($object, ['int' => '5'])</literal>
+    stores <literal>5</literal> in an <type>int</type> property, whereas
+    <literal>$object->int = '5'</literal> throws a
+    <exceptionname>TypeError</exceptionname>.
+   </simpara>
+
    <example>
     <title>Cloning an object with property overrides</title>
     <programlisting role="php">
