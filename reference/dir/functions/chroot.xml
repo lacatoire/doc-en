@@ -20,7 +20,9 @@
   </para>
   <simpara>
    This function is only available to GNU and BSD systems, and
-   only when using the CLI, CGI, phpdbg or Embed SAPI. Also, this function
+   only when PHP was built with the Embed SAPI, or with no SAPI other than
+   CLI, CGI and phpdbg: a build that also includes another SAPI, such as FPM,
+   does not define it, even in the CLI. Also, this function
    requires root privileges.
   </simpara>
   <para>
