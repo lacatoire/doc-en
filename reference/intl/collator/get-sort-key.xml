@@ -24,13 +24,13 @@
    <methodparam><type>Collator</type><parameter>object</parameter></methodparam>
    <methodparam><type>string</type><parameter>string</parameter></methodparam>
   </methodsynopsis>
-  <para>
+  <simpara>
    Return collation key for a string.
    Collation keys can be compared directly instead of strings, byte by byte
    (for example with <function>strcmp</function>), though are implementation
    specific and may change between ICU library versions. Sort keys are generally only
    useful in databases or other circumstances where function calls are extremely expensive.
-  </para>
+  </simpara>
  </refsect1>
 
  <refsect1 role="parameters">
