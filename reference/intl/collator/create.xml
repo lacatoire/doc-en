@@ -39,10 +39,10 @@
        default locale collation rules will be used. If
        <literal>"root"</literal> is passed, <link xlink:href="&url.icu.uca;">UCA</link> rules will be used.
       </para>
-      <para>
+      <simpara>
        An unknown locale is not an error: the <literal>"root"</literal> rules
        are used.
-      </para>
+      </simpara>
      </listitem>
     </varlistentry>
    </variablelist>
