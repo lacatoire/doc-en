@@ -35,10 +35,10 @@
     <varlistentry>
      <term><parameter>user</parameter></term>
      <listitem>
-      <para>
+      <simpara>
        A user name or number. A <type>string</type> is always looked up as
        a name, even if it is numeric: pass an <type>int</type> for a number.
-      </para>
+      </simpara>
      </listitem>
     </varlistentry>
    </variablelist>
