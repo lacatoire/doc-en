@@ -33,9 +33,7 @@
   </para>
   <simpara>
    The hash type is triggered by the salt argument.
-   If no salt is provided, PHP will
-   auto-generate either a standard two character (DES) or a twelve
-   character (MD5) salt, depending on the availability of MD5 crypt().  PHP sets a
+   PHP sets a
    constant named <constant>CRYPT_SALT_LENGTH</constant> which indicates the
    longest valid salt allowed by the available hashes.
   </simpara>
@@ -91,7 +89,8 @@
      <constant>CRYPT_BLOWFISH</constant> - Blowfish hashing with a salt as
      follows: "$2a$", "$2x$" or "$2y$", a two digit cost parameter, "$", and
      22 characters from the alphabet "./0-9A-Za-z". Using characters outside of
-     this range in the salt will cause crypt() to return a zero-length string.
+     this range in the salt will cause crypt() to return the failure string
+     <literal>*0</literal>.
      The two digit cost parameter is the base-2 logarithm of the iteration
      count for the underlying Blowfish-based hashing algorithm and must be
      in range 04-31, values outside this range will cause crypt() to fail.
@@ -105,8 +104,8 @@
      prefixed with $5$. If the salt string starts with 'rounds=&lt;N&gt;$', the numeric value of N
      is used to indicate how many times the hashing loop should be executed, much like the cost
      parameter on Blowfish. The default number of rounds is 5000, there is a minimum of
-     1000 and a maximum of 999,999,999. Any selection of N outside this range will be truncated to
-     the nearest limit.
+     1000 and a maximum of 999,999,999. Any selection of N outside this range will make
+     crypt() return the failure string <literal>*0</literal>.
     </simpara>
    </listitem>
    <listitem>
@@ -115,8 +114,8 @@
      prefixed with $6$. If the salt string starts with 'rounds=&lt;N&gt;$', the numeric value of N
      is used to indicate how many times the hashing loop should be executed, much like the cost
      parameter on Blowfish. The default number of rounds is 5000, there is a minimum of
-     1000 and a maximum of 999,999,999. Any selection of N outside this range will be truncated to
-     the nearest limit.
+     1000 and a maximum of 999,999,999. Any selection of N outside this range will make
+     crypt() return the failure string <literal>*0</literal>.
     </simpara>
    </listitem>
   </itemizedlist>
@@ -145,9 +144,7 @@
      <term><parameter>salt</parameter></term>
      <listitem>
       <para>
-       A salt string to base the hashing on. If not provided, the
-       behaviour is defined by the algorithm implementation and can lead to
-       unexpected results.
+       A salt string to base the hashing on.
       </para>
      </listitem>
     </varlistentry>
