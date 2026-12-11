@@ -246,7 +246,7 @@
      <type>int</type>
     </term>
     <listitem>
-     <para>
+     <simpara>
       Compatibility with JIS x 4061 requires the introduction of an additional
       level to distinguish Hiragana and Katakana characters. If compatibility
       with that standard is required, the strength should be set to
@@ -254,7 +254,7 @@
       since ICU 50, and <function>Collator::getAttribute</function> keeps
       returning <constant>Collator::OFF</constant>. A Quaternary strength
       affects sort key length and string comparison performance.
-     </para>
+     </simpara>
      <para>
       Possible values are:
       <simplelist>
