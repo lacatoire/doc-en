@@ -59,10 +59,10 @@
 
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <para>
+  <simpara>
    Real locale name from which the collation data comes, or &false; if an
    error occurred.
-  </para>
+  </simpara>
  </refsect1>
 
  <refsect1 role="examples">
