@@ -315,13 +315,13 @@ function getConfig(): array
     </simplelist>
    </para>
 
-   <para>
+   <simpara>
     <methodname>Collator::sort</methodname> and
     <methodname>Collator::asort</methodname> compare numeric strings as
     numbers by default: pass <constant>Collator::SORT_STRING</constant> as
     the flags argument to compare them as strings, as
     <constant>SORT_LOCALE_STRING</constant> did.
-   </para>
+   </simpara>
 
   </sect3>
 
