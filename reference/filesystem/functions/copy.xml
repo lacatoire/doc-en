@@ -38,13 +38,13 @@
     <varlistentry>
      <term><parameter>to</parameter></term>
      <listitem>
-      <para>
+      <simpara>
        The destination file path, not a directory: copying into a directory
        emits an <constant>E_WARNING</constant> and returns &false;. If
        <parameter>to</parameter> is a URL, the
        copy operation may fail if the wrapper does not support overwriting of
        existing files.
-      </para>
+      </simpara>
       <warning>
        <para>
         If the destination file already exists, it will be overwritten.
