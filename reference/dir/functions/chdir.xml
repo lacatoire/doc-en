@@ -83,16 +83,19 @@ echo getcwd() . "\n";
  <refsect1 role="notes">
   &reftitle.notes;
   <caution>
-   <para>
+   <simpara>
     If the PHP interpreter has been built with ZTS (Zend Thread Safety) enabled,
     any changes to the current directory made through <function>chdir</function>
-    will be invisible to the operating system. All built-in PHP functions will
-    still respect the change in current directory; but external library
+    will be invisible to the operating system. Built-in PHP functions will
+    still respect the change in current directory, except
+    <function>proc_open</function> without its <parameter>cwd</parameter>
+    parameter, which starts the child process in the working directory of the
+    process; and external library
     functions called using <link linkend="book.ffi">FFI</link> will not. You
     can tell whether your copy of PHP was built with ZTS enabled using
     <command>php -i</command> or the built-in constant
     <constant>PHP_ZTS</constant>.
-   </para>
+   </simpara>
   </caution>
  </refsect1>
 
