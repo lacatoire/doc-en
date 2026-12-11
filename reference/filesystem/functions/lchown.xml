@@ -38,7 +38,8 @@
      <term><parameter>user</parameter></term>
      <listitem>
       <para>
-       User name or number.
+       User name or number. A <type>string</type> is always looked up as
+       a name, even if it is numeric: pass an <type>int</type> for a number.
       </para>
      </listitem>
     </varlistentry>
