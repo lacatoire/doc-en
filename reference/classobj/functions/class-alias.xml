@@ -79,6 +79,20 @@
     </thead>
     <tbody>
      <row>
+      <entry>8.6.0</entry>
+      <entry>
+       Using <literal>"is"</literal> or <literal>"let"</literal> as an alias
+       name is now deprecated.
+      </entry>
+     </row>
+     <row>
+      <entry>8.5.0</entry>
+      <entry>
+       <literal>"array"</literal> and <literal>"callable"</literal> can no
+       longer be used as an alias name.
+      </entry>
+     </row>
+     <row>
       <entry>8.3.0</entry>
       <entry>
        <function>class_alias</function> now supports creating an alias of an internal class.
