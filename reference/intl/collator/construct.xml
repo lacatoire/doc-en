@@ -29,6 +29,10 @@
        default locale's collation rules will be used. If <literal>"root"</literal> is passed,
        <link xlink:href="&url.icu.uca;">UCA</link> rules will be used.
       </para>
+      <simpara>
+       An unknown locale is not an error: the <literal>"root"</literal> rules
+       are used.
+      </simpara>
       <para>
        The <parameter>locale</parameter> attribute is typically the most important attribute for
        correct sorting and matching, according to the user expectations in
@@ -67,12 +71,10 @@
 
  <refsect1 role="errors">
   &reftitle.errors;
-  <para>
-   Returns an "empty" object on error. 
-   Use <function>intl_get_error_code</function>
-   and/or <function>intl_get_error_message</function>
-   to know what happened.
-  </para>
+  <simpara>
+   Throws an <exceptionname>IntlException</exceptionname> if the collator
+   cannot be created.
+  </simpara>
  </refsect1>
 
  <refsect1 role="examples">
