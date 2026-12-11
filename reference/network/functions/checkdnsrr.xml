@@ -3,7 +3,7 @@
 <refentry xml:id="function.checkdnsrr" xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink">
  <refnamediv>
   <refname>checkdnsrr</refname>
-  <refpurpose>Check DNS records corresponding to a given Internet host name or IP address</refpurpose>
+  <refpurpose>Check DNS records corresponding to a given Internet host name</refpurpose>
  </refnamediv>
  
  <refsect1 role="description">
@@ -27,8 +27,9 @@
      <term><parameter>hostname</parameter></term>
      <listitem>
       <para>
-       <parameter>hostname</parameter> may either be the IP address in
-       dotted-quad notation or the host name.
+       The host name. An IP address is not converted to its reverse lookup
+       name: to check a <literal>PTR</literal> record, pass the reverse lookup
+       name, for example <literal>8.8.8.8.in-addr.arpa</literal>.
       </para>
      </listitem>
     </varlistentry>
@@ -50,6 +51,15 @@
   <para>
    Returns &true; if any records are found; returns &false; if no records
    were found or if an error occurred.
+  </para>
+ </refsect1>
+
+ <refsect1 role="errors">
+  &reftitle.errors;
+  <para>
+   Throws a <exceptionname>ValueError</exceptionname> if
+   <parameter>hostname</parameter> is empty or if <parameter>type</parameter>
+   is not a valid DNS record type.
   </para>
  </refsect1>
 
