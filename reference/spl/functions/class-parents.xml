@@ -47,9 +47,10 @@
 
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <para>
-   An array on success, or &false; when the given class doesn't exist.
-  </para>
+  <simpara>
+   An array on success, or &false; when the given class doesn't exist. In
+   that case, an <constant>E_WARNING</constant> is also emitted.
+  </simpara>
  </refsect1>
 
  <refsect1 role="examples">
