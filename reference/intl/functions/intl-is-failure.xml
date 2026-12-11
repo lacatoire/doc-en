@@ -81,7 +81,7 @@ true
    <simplelist>
     <member><function>intl_get_error_code</function></member>
     <member><function>collator_get_error_code</function></member>
-    <member><function>Collator-getErrorCode</function></member>
+    <member><function>Collator::getErrorCode</function></member>
    </simplelist>
   </para>
  </refsect1>
