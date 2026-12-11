@@ -2549,6 +2549,11 @@ to be references, then they must be references in the passed argument list.'>
   Simply list all characters that need to be stripped.
   With <literal>..</literal> it is possible to specify an incrementing range of characters.
  </simpara>
+ <simpara xmlns="http://docbook.org/ns/docbook">
+  The list is read byte by byte: a multibyte character in it strips each of
+  its bytes separately, which can leave an invalid string. Use
+  <function>mb_trim</function> for multibyte strings.
+ </simpara>
 '>
 
 <!ENTITY strings.parameter.unicode.optional '
