@@ -47,8 +47,7 @@
       <simpara>
        <function>count</function> can detect recursion to avoid an infinite
        loop, but will emit an <constant>E_WARNING</constant> every time it
-       does (in case the array contains itself more than once) and return a
-       count higher than may be expected.
+       does (in case the array contains itself more than once).
       </simpara>
      </caution>
     </listitem>
@@ -164,7 +163,7 @@ var_dump(count(false));
 <![CDATA[
 int(3)
 
-Fatal error: Uncaught TypeError: count(): Argument #1 ($var) must be of type Countable .. on line 12
+Fatal error: Uncaught TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given in ...:7
 ]]>
    </screen>
   </example>
