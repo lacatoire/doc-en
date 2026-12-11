@@ -32,7 +32,9 @@
    create the file, it will return &true; even if you then delete the file.
    However, a successful call to <function>unlink</function>,
    <function>rename</function>, or <function>rmdir</function> clears the
-   cache automatically.
+   cache automatically for local files only: with a user stream wrapper, the
+   cached information is kept until <function>clearstatcache</function> is
+   called.
   </simpara>
   <note>
    <para>
@@ -90,7 +92,10 @@
        Clear the realpath cache for a specific filename only; only
        used if <parameter>clear_realpath_cache</parameter> is &true;.
        Only the entry for this exact path is removed: the entries for its
-       parent directories and for the paths below it are kept.
+       parent directories and for the paths below it are kept. The path must
+       be the absolute path under which the entry is cached: a relative path
+       or an empty string removes no entry, and only omitting
+       <parameter>filename</parameter> clears the whole cache.
       </simpara>
      </listitem>
     </varlistentry>
