@@ -17,8 +17,10 @@
   </para>
   <note>
    <simpara>
-    <function>convert_uudecode</function> neither accepts the <literal>begin</literal>
-    nor the <literal>end</literal> line, which are part of uuencoded <emphasis>files</emphasis>.
+    <function>convert_uudecode</function> does not accept the <literal>begin</literal>
+    line of uuencoded <emphasis>files</emphasis>: it is not rejected, but silently
+    decoded as data, so the result is wrong. Remove it first. A trailing
+    <literal>end</literal> line is ignored.
    </simpara>
   </note>
  </refsect1>
