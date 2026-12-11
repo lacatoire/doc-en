@@ -671,11 +671,11 @@ Hard memory limit of 201326592 bytes exhausted
      </tgroup>
     </table>
     <note>
-     <para>
+     <simpara>
       Setting <link linkend="ini.open-basedir">open_basedir</link> at startup
       will <emphasis>disable</emphasis> the realpath cache. Setting it later
       with <function>ini_set</function> does not.
-     </para>
+     </simpara>
     </note>
    </para>
    &ini.descriptions.title;
