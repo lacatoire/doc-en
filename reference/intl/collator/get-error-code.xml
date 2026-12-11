@@ -63,7 +63,7 @@
 <?php
 $coll = collator_create( 'en_US' );
 if( collator_get_attribute( $coll, Collator::FRENCH_COLLATION ) === false )
-        handle_error( collator_get_error_code() );
+        handle_error( collator_get_error_code( $coll ) );
 ?>
 ]]>
     </programlisting>
