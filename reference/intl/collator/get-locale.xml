@@ -60,8 +60,8 @@
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
   <para>
-   Real locale name from which the collation data comes. If the collator was
-   instantiated from rules or an error occurred, returns &false;.
+   Real locale name from which the collation data comes, or &false; if an
+   error occurred.
   </para>
  </refsect1>
 
@@ -84,9 +84,8 @@ printf( "Valid locale name: %s\nActual locale name: %s\n",
     &example.outputs;
     <screen>
 <![CDATA[
-Requested locale name: en_US_California
 Valid locale name: en_US
-Actual locale name: en
+Actual locale name: root
 ]]>
     </screen>
    </example>
