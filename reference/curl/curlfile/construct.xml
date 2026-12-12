@@ -145,8 +145,10 @@ curl_exec($ch);
 <![CDATA[
 array(1) {
   ["test_file"]=>
-  array(5) {
+  array(6) {
     ["name"]=>
+    string(9) "test_name"
+    ["full_path"]=>
     string(9) "test_name"
     ["type"]=>
     string(10) "image/jpeg"
