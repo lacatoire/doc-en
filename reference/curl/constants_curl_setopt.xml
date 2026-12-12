@@ -754,7 +754,7 @@
      The signature of the callback should be:
      <methodsynopsis>
       <type>int</type><methodname><replaceable>callback</replaceable></methodname>
-      <methodparam><type>resource</type><parameter>curlHandle</parameter></methodparam>
+      <methodparam><type>CurlHandle</type><parameter>curlHandle</parameter></methodparam>
       <methodparam><type>string</type><parameter>pattern</parameter></methodparam>
       <methodparam><type>string</type><parameter>string</parameter></methodparam>
      </methodsynopsis>
@@ -1139,7 +1139,7 @@
      A <type>callable</type> with the following signature:
      <methodsynopsis>
       <type>int</type><methodname><replaceable>callback</replaceable></methodname>
-      <methodparam><type>resource</type><parameter>curlHandle</parameter></methodparam>
+      <methodparam><type>CurlHandle</type><parameter>curlHandle</parameter></methodparam>
       <methodparam><type>string</type><parameter>headerData</parameter></methodparam>
      </methodsynopsis>
      <variablelist role="function_parameters">
@@ -1985,7 +1985,7 @@
      A <type>callable</type> with the following signature:
      <methodsynopsis>
       <type>string</type><methodname><replaceable>callback</replaceable></methodname>
-      <methodparam><type>resource</type><parameter>curlHandle</parameter></methodparam>
+      <methodparam><type>CurlHandle</type><parameter>curlHandle</parameter></methodparam>
       <methodparam><type>string</type><parameter>passwordPrompt</parameter></methodparam>
       <methodparam><type>int</type><parameter>maximumPasswordLength</parameter></methodparam>
      </methodsynopsis>
@@ -2220,7 +2220,7 @@
      A <type>callable</type> with the following signature:
      <methodsynopsis>
       <type>int</type><methodname><replaceable>callback</replaceable></methodname>
-      <methodparam><type>resource</type><parameter>curlHandle</parameter></methodparam>
+      <methodparam><type>CurlHandle</type><parameter>curlHandle</parameter></methodparam>
       <methodparam><type>int</type><parameter>bytesToDownload</parameter></methodparam>
       <methodparam><type>int</type><parameter>bytesDownloaded</parameter></methodparam>
       <methodparam><type>int</type><parameter>bytesToUpload</parameter></methodparam>
@@ -2940,7 +2940,7 @@
      A <type>callable</type> with the following signature:
      <methodsynopsis>
       <type>string</type><methodname><replaceable>callback</replaceable></methodname>
-      <methodparam><type>resource</type><parameter>curlHandle</parameter></methodparam>
+      <methodparam><type>CurlHandle</type><parameter>curlHandle</parameter></methodparam>
       <methodparam><type>resource</type><parameter>streamResource</parameter></methodparam>
       <methodparam><type>int</type><parameter>maxAmountOfDataToRead</parameter></methodparam>
      </methodsynopsis>
@@ -3226,13 +3226,14 @@
     (<type>int</type>)
    </term>
    <listitem>
-    <para>
+    <simpara>
      Always &true;, what disables support for the <literal>@</literal> prefix for
      uploading files in <constant>CURLOPT_POSTFIELDS</constant>, which
      means that values starting with <literal>@</literal> can be safely
      passed as fields. <classname>CURLFile</classname> may be used for
      uploads instead.
-    </para>
+     Setting this option to &false; throws a <exceptionname>ValueError</exceptionname>.
+    </simpara>
    </listitem>
   </varlistentry>
   <varlistentry xml:id="constant.curlopt-sasl-authzid">
@@ -3382,7 +3383,7 @@
      The callback must have the following signature:
      <methodsynopsis>
       <type>int</type><methodname><replaceable>callback</replaceable></methodname>
-      <methodparam><type>resource</type><parameter>curlHandle</parameter></methodparam>
+      <methodparam><type>CurlHandle</type><parameter>curlHandle</parameter></methodparam>
       <methodparam><type>int</type><parameter>keyType</parameter></methodparam>
       <methodparam><type>string</type><parameter>key</parameter></methodparam>
       <methodparam><type>int</type><parameter>keyLength</parameter></methodparam>
@@ -4212,15 +4213,15 @@
     (<type>int</type>)
    </term>
    <listitem>
-    <para>
+    <simpara>
      Some protocols have "connection upkeep" mechanisms. These mechanisms usually send some traffic
      on existing connections in order to keep them alive. This option defines the connection upkeep interval.
      Currently, the only protocol with a connection upkeep mechanism is HTTP/2. When the connection upkeep
-     interval is exceeded, an HTTP/2 PING frame is sent on the connection.
-     Defaults to <constant>CURL_UPKEEP_INTERVAL_DEFAULT</constant>
-     which is currently <literal>60</literal> seconds.
+     interval is exceeded, an HTTP/2 PING frame is sent on the connection the next time
+     <function>curl_upkeep</function> is called; nothing is sent otherwise.
+     Defaults to <literal>60000</literal> milliseconds.
      Available as of PHP 8.2.0 and cURL 7.62.0.
-    </para>
+    </simpara>
    </listitem>
   </varlistentry>
   <varlistentry xml:id="constant.curlopt-upload">
@@ -4361,7 +4362,7 @@
      A <type>callable</type> with the following signature:
      <methodsynopsis>
       <type>int</type><methodname><replaceable>callback</replaceable></methodname>
-      <methodparam><type>resource</type><parameter>curlHandle</parameter></methodparam>
+      <methodparam><type>CurlHandle</type><parameter>curlHandle</parameter></methodparam>
       <methodparam><type>string</type><parameter>data</parameter></methodparam>
      </methodsynopsis>
      <variablelist role="function_parameters">
@@ -4425,7 +4426,7 @@
      A <type>callable</type> with the following signature:
      <methodsynopsis>
       <type>int</type><methodname><replaceable>callback</replaceable></methodname>
-      <methodparam><type>resource</type><parameter>curlHandle</parameter></methodparam>
+      <methodparam><type>CurlHandle</type><parameter>curlHandle</parameter></methodparam>
       <methodparam><type>int</type><parameter>bytesToDownload</parameter></methodparam>
       <methodparam><type>int</type><parameter>bytesDownloaded</parameter></methodparam>
       <methodparam><type>int</type><parameter>bytesToUpload</parameter></methodparam>
