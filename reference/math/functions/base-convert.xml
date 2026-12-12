@@ -114,9 +114,6 @@
       <entry>
        Passing invalid characters will now generate a deprecation notice.
        The result will still be computed as if the invalid characters did not exist.
-       Leading and trailing whitespace, and a base-matching
-       <literal>0x</literal>/<literal>0o</literal>/<literal>0b</literal>
-       prefix, are now also trimmed before conversion.
       </entry>
      </row>
     </tbody>
