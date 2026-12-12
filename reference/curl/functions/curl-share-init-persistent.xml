@@ -18,6 +18,11 @@
    PHP request. If a persistent share handle with the same set of
    <parameter>share_options</parameter> is found, it will be reused.
   </simpara>
+  <simpara>
+   The shared data, such as DNS cache entries (including those added with
+   <constant>CURLOPT_RESOLVE</constant>) and open connections, therefore remains
+   visible to later requests served by the same process.
+  </simpara>
  </refsect1>
 
  <refsect1 role="parameters">

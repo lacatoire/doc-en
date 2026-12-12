@@ -14,9 +14,15 @@
    <methodparam><type>int</type><parameter>option</parameter></methodparam>
    <methodparam><type>mixed</type><parameter>value</parameter></methodparam>
   </methodsynopsis>
-  <para>
+  <simpara>
    Sets an option on the given cURL share handle.
-  </para>
+  </simpara>
+  <simpara>
+   All options must be set before the share handle is first attached to a cURL
+   handle with <constant>CURLOPT_SHARE</constant>. While a cURL handle uses it,
+   this function returns &false; and <function>curl_share_errno</function>
+   reports that the share is in use.
+  </simpara>
 
  </refsect1>
 

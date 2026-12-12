@@ -14,7 +14,10 @@
     <function>curl_share_init_persistent</function>.
     Unlike <classname>CurlShareHandle</classname> (created with
     <function>curl_share_init</function>), this handle persists across requests.
-    Use <function>curl_share_setopt</function> to configure what data is shared.
+    The shared data is chosen when the handle is created and is exposed by the
+    readonly <literal>options</literal> property. The handle can only be used
+    with <function>curl_setopt</function> and the
+    <constant>CURLOPT_SHARE</constant> option.
    </simpara>
   </section>
   <!-- }}} -->
