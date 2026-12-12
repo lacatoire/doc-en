@@ -3226,14 +3226,14 @@
     (<type>int</type>)
    </term>
    <listitem>
-    <para>
+    <simpara>
      Always &true;, what disables support for the <literal>@</literal> prefix for
      uploading files in <constant>CURLOPT_POSTFIELDS</constant>, which
      means that values starting with <literal>@</literal> can be safely
      passed as fields. <classname>CURLFile</classname> may be used for
      uploads instead.
      Setting this option to &false; throws a <exceptionname>ValueError</exceptionname>.
-    </para>
+    </simpara>
    </listitem>
   </varlistentry>
   <varlistentry xml:id="constant.curlopt-sasl-authzid">
@@ -4213,7 +4213,7 @@
     (<type>int</type>)
    </term>
    <listitem>
-    <para>
+    <simpara>
      Some protocols have "connection upkeep" mechanisms. These mechanisms usually send some traffic
      on existing connections in order to keep them alive. This option defines the connection upkeep interval.
      Currently, the only protocol with a connection upkeep mechanism is HTTP/2. When the connection upkeep
@@ -4221,7 +4221,7 @@
      <function>curl_upkeep</function> is called; nothing is sent otherwise.
      Defaults to <literal>60000</literal> milliseconds.
      Available as of PHP 8.2.0 and cURL 7.62.0.
-    </para>
+    </simpara>
    </listitem>
   </varlistentry>
   <varlistentry xml:id="constant.curlopt-upload">
