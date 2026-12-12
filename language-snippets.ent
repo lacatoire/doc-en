@@ -680,6 +680,18 @@ function.</simpara></warning>'>
  </entry>
 </row>
 '>
+<!ENTITY standard.changelog.base-conversion-precision-notice '<row xmlns="http://docbook.org/ns/docbook">
+ <entry>8.6.0</entry>
+ <entry>
+  An <constant>E_NOTICE</constant> is now emitted when the number is
+  larger than <constant>PHP_INT_MAX</constant>, as precision is lost
+  during the conversion.
+ </entry>
+</row>'>
+<!ENTITY standard.note.base-conversion-precision-notice '<simpara xmlns="http://docbook.org/ns/docbook">
+ As of PHP 8.6.0, an <constant>E_NOTICE</constant> is emitted when the
+ number is larger than <constant>PHP_INT_MAX</constant>.
+</simpara>'>
 
 <!-- FileInfo -->
 <!ENTITY fileinfo.parameters.finfo '<simpara xmlns="http://docbook.org/ns/docbook">An <classname>finfo</classname> instance, returned by <function>finfo_open</function>.</simpara>'>
@@ -1245,8 +1257,10 @@ Furthermore, these timezones may be removed from the IANA timezone database at a
 </simpara>'>
 
 <!ENTITY date.timezone.errors.description '<simpara xmlns="http://docbook.org/ns/docbook">
-Every call to a date/time function will generate an <constant>E_WARNING</constant>
-if the time zone is not valid. See also <function>date_default_timezone_set</function></simpara>'>
+If the <literal>date.timezone</literal> INI setting is not a valid time zone, an
+<constant>E_WARNING</constant> is emitted when it is set, at startup or with
+<function>ini_set</function>, and UTC is used.
+See also <function>date_default_timezone_set</function></simpara>'>
 
 <!ENTITY date.timestamp.description '
 <varlistentry xmlns="http://docbook.org/ns/docbook"><term><parameter>timestamp</parameter></term><listitem><simpara>
