@@ -53,6 +53,15 @@
   </para>
  </refsect1>
 
+ <refsect1 role="errors">
+  &reftitle.errors;
+  <simpara>
+   Throws a <exceptionname>ValueError</exceptionname> if
+   <parameter>hostname</parameter> is empty, or if <parameter>type</parameter>
+   is not a supported record type.
+  </simpara>
+ </refsect1>
+
  <refsect1 role="notes">
   &reftitle.notes;
   <note>
