@@ -105,8 +105,8 @@
      prefixed with $5$. If the salt string starts with 'rounds=&lt;N&gt;$', the numeric value of N
      is used to indicate how many times the hashing loop should be executed, much like the cost
      parameter on Blowfish. The default number of rounds is 5000, there is a minimum of
-     1000 and a maximum of 999,999,999. Any selection of N outside this range will be truncated to
-     the nearest limit.
+     1000 and a maximum of 999,999,999. A value of N outside this range makes
+     <function>crypt</function> fail and return <literal>*0</literal>.
     </simpara>
    </listitem>
    <listitem>
@@ -115,8 +115,8 @@
      prefixed with $6$. If the salt string starts with 'rounds=&lt;N&gt;$', the numeric value of N
      is used to indicate how many times the hashing loop should be executed, much like the cost
      parameter on Blowfish. The default number of rounds is 5000, there is a minimum of
-     1000 and a maximum of 999,999,999. Any selection of N outside this range will be truncated to
-     the nearest limit.
+     1000 and a maximum of 999,999,999. A value of N outside this range makes
+     <function>crypt</function> fail and return <literal>*0</literal>.
     </simpara>
    </listitem>
   </itemizedlist>
