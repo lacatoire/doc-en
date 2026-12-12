@@ -680,6 +680,18 @@ function.</simpara></warning>'>
  </entry>
 </row>
 '>
+<!ENTITY standard.changelog.base-conversion-precision-notice '<row xmlns="http://docbook.org/ns/docbook">
+ <entry>8.6.0</entry>
+ <entry>
+  An <constant>E_NOTICE</constant> is now emitted when the number is
+  larger than <constant>PHP_INT_MAX</constant>, as precision is lost
+  during the conversion.
+ </entry>
+</row>'>
+<!ENTITY standard.note.base-conversion-precision-notice '<simpara xmlns="http://docbook.org/ns/docbook">
+ As of PHP 8.6.0, an <constant>E_NOTICE</constant> is emitted when the
+ number is larger than <constant>PHP_INT_MAX</constant>.
+</simpara>'>
 
 <!-- FileInfo -->
 <!ENTITY fileinfo.parameters.finfo '<simpara xmlns="http://docbook.org/ns/docbook">An <classname>finfo</classname> instance, returned by <function>finfo_open</function>.</simpara>'>
@@ -3340,6 +3352,22 @@ to be references, then they must be references in the passed argument list.'>
  <entry>
   The validity of <parameter>handler</parameter> as a <type>callable</type>
   is now checked when setting the handler instead of checking when calling it.
+ </entry>
+</row>'>
+
+<!ENTITY xml.handler.errors '<refsect1 role="errors" xmlns="http://docbook.org/ns/docbook">
+ &reftitle.errors;
+ <simpara>
+  Throws an <exceptionname>Error</exceptionname> if it is called while the parser is
+  parsing, for example from one of its own handlers.
+ </simpara>
+</refsect1>'>
+
+<!ENTITY xml.changelog.handler-parsing '<row xmlns="http://docbook.org/ns/docbook">
+ <entry>8.5.12, 8.4.27</entry>
+ <entry>
+  An <exceptionname>Error</exceptionname> is now thrown if the function is called
+  while the parser is parsing.
  </entry>
 </row>'>
 
