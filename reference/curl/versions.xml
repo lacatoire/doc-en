@@ -15,6 +15,7 @@
  <function name="curl_multi_close" from="PHP 5, PHP 7, PHP 8"/>
  <function name="curl_multi_errno" from="PHP 7 &gt;= 7.1.0, PHP 8"/>
  <function name="curl_multi_exec" from="PHP 5, PHP 7, PHP 8"/>
+ <function name="curl_multi_get_handles" from="PHP 8 &gt;= 8.5.0"/>
  <function name="curl_multi_getcontent" from="PHP 5, PHP 7, PHP 8"/>
  <function name="curl_multi_info_read" from="PHP 5, PHP 7, PHP 8"/>
  <function name="curl_multi_init" from="PHP 5, PHP 7, PHP 8"/>
