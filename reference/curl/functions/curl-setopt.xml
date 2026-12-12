@@ -58,7 +58,8 @@
   &reftitle.errors;
   <simpara>
    Throws a <exceptionname>ValueError</exceptionname> when
-   <parameter>option</parameter> is not a valid cURL option.
+   <parameter>option</parameter> is not a valid cURL option, or when
+   <constant>CURLOPT_SAFE_UPLOAD</constant> is set to &false;.
   </simpara>
  </refsect1>
 
