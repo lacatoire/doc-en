@@ -44,7 +44,8 @@
   </term>
   <listitem>
    <simpara>
-    Unpause receiving data.
+    Do not pause receiving data. Its value is <literal>0</literal>: unless
+    <constant>CURLPAUSE_SEND</constant> is also passed, both directions are resumed.
     Available as of cURL 7.18.0.
    </simpara>
   </listitem>
@@ -68,7 +69,8 @@
   </term>
   <listitem>
    <simpara>
-    Unpause sending data.
+    Do not pause sending data. Its value is <literal>0</literal>: unless
+    <constant>CURLPAUSE_RECV</constant> is also passed, both directions are resumed.
     Available as of cURL 7.18.0.
    </simpara>
   </listitem>
