@@ -680,6 +680,18 @@ function.</simpara></warning>'>
  </entry>
 </row>
 '>
+<!ENTITY standard.changelog.base-conversion-precision-notice '<row xmlns="http://docbook.org/ns/docbook">
+ <entry>8.6.0</entry>
+ <entry>
+  An <constant>E_NOTICE</constant> is now emitted when the number is
+  larger than <constant>PHP_INT_MAX</constant>, as precision is lost
+  during the conversion.
+ </entry>
+</row>'>
+<!ENTITY standard.note.base-conversion-precision-notice '<simpara xmlns="http://docbook.org/ns/docbook">
+ As of PHP 8.6.0, an <constant>E_NOTICE</constant> is emitted when the
+ number is larger than <constant>PHP_INT_MAX</constant>.
+</simpara>'>
 
 <!-- FileInfo -->
 <!ENTITY fileinfo.parameters.finfo '<simpara xmlns="http://docbook.org/ns/docbook">An <classname>finfo</classname> instance, returned by <function>finfo_open</function>.</simpara>'>
@@ -2928,8 +2940,16 @@ to be references, then they must be references in the passed argument list.'>
          Function is not locale-aware.
         </member>
         <member>
-         <literal>F</literal>, <literal>g</literal>, <literal>G</literal> and
+         <literal>F</literal>, <literal>G</literal> and
          <literal>b</literal> are not supported.
+        </member>
+        <member>
+         The precision, the <literal>+</literal> and <literal>-</literal> flags
+         and custom padding characters are not supported, but a field width is.
+        </member>
+        <member>
+         <literal>[</literal> matches a set of characters, such as
+         <literal>[a-z]</literal>, or its complement with <literal>[^</literal>.
         </member>
         <member>
          <literal>D</literal> stands for decimal number.
