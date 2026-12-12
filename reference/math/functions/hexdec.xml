@@ -17,11 +17,15 @@
    <function>hexdec</function> converts a hexadecimal string to a
    decimal number. 
   </para>
-  <para>
+  <simpara>
    <function>hexdec</function> will ignore any non-hexadecimal 
    characters it encounters.
    As of PHP 7.4.0 supplying any invalid characters is deprecated.
-  </para>
+   A leading <literal>0x</literal> or <literal>0X</literal> prefix, and leading or trailing
+   whitespace (such as spaces, tabs and newlines), are accepted and are not
+   treated as invalid characters.
+   Whitespace between the prefix and the digits is treated as invalid characters.
+  </simpara>
  </refsect1>
  <refsect1 role="parameters">
   &reftitle.parameters;
@@ -56,6 +60,7 @@
      </row>
     </thead>
     <tbody>
+     &standard.changelog.base-conversion-precision-notice;
      <row>
       <entry>7.4.0</entry>
       <entry>
@@ -100,11 +105,12 @@ var_dump(hexdec("that")); // print "int(10)"
  <refsect1 role="notes">
   &reftitle.notes;
   <note>
-   <para>
+   <simpara>
     The function can convert numbers that are too large to fit into the platforms
     <type>int</type> type, larger values are returned as <type>float</type> in
     that case.
-   </para>
+   </simpara>
+   &standard.note.base-conversion-precision-notice;
   </note>
  </refsect1>
  <refsect1 role="seealso">
