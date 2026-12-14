@@ -25,11 +25,14 @@
    <methodparam choice="opt"><type>string</type><parameter>value</parameter><initializer>""</initializer></methodparam>
    <methodparam choice="opt"><type>array</type><parameter>options</parameter><initializer>[]</initializer></methodparam>
   </methodsynopsis>
-  <para>
+  <simpara>
    <function>setrawcookie</function> is exactly the same as
    <function>setcookie</function> except that the cookie value will not be
-   automatically urlencoded when sent to the browser.
-  </para>
+   automatically urlencoded when sent to the browser. For this reason, a
+   <parameter>value</parameter> containing <literal>,</literal>, <literal>;</literal>,
+   a space, a tab or a line break is refused, whereas <function>setcookie</function>
+   accepts it because it urlencodes it.
+  </simpara>
  </refsect1>
 
  <refsect1 role="parameters">
@@ -60,7 +63,6 @@
   </simpara>
   &ext.network.cookie-errors;
  </refsect1>
-
  <refsect1 role="changelog">
   &reftitle.changelog;
   <informaltable>
@@ -98,11 +100,10 @@
 
  <refsect1 role="seealso">
   &reftitle.seealso;
-  <para>
-   <simplelist>
-    <member><function>setcookie</function></member>
-   </simplelist>
-  </para>
+  <simplelist>
+   <member><function>setcookie</function></member>
+   <member><function>header</function></member>
+  </simplelist>
  </refsect1>
 
 </refentry>
