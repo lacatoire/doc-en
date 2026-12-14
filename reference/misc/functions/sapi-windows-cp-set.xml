@@ -46,17 +46,6 @@
   &reftitle.errors;
   <simpara>
    Throws a <exceptionname>ValueError</exceptionname> if
-   <parameter>codepage</parameter> is negative or greater than
-   <constant>UINT_MAX</constant>.
-   An <constant>E_WARNING</constant> is emitted if the identifier is not valid
-   for Windows.
-  </simpara>
- </refsect1>
-
- <refsect1 role="errors">
-  &reftitle.errors;
-  <simpara>
-   Throws a <exceptionname>ValueError</exceptionname> if
    <parameter>codepage</parameter> is less than <literal>0</literal>
    or greater than <literal>4294967295</literal>.
   </simpara>
