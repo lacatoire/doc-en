@@ -13,8 +13,8 @@
   </methodsynopsis>
   <para>
    Every array has an internal pointer to its "current" element,
-   which is initialized to the first element inserted into the
-   array.
+   which initially points to the first element of the array, in
+   array order.
   </para>
  </refsect1>
  <refsect1 role="parameters">
