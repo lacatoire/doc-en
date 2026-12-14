@@ -1045,7 +1045,10 @@ object(DateTimeImmutable)#1 (3) {
      </row>
      <row>
       <entry><literal>reltext</literal> <literal>space</literal> 'week'</entry>
-      <entry>Handles the special format "weekday + last/this/next week".</entry>
+      <entry>Handles the special format "weekday + last/this/next week". Without a
+       weekday, <literal>next</literal>, <literal>last</literal>,
+       <literal>previous</literal> and <literal>this</literal> move to the Monday
+       of that week, keeping the time of day.</entry>
       <entry>"Monday next week"</entry>
      </row>
     </tbody>
