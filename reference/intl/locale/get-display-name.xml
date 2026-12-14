@@ -60,6 +60,13 @@
   </para>
  </refsect1>
 
+ <refsect1 role="errors">
+  &reftitle.errors;
+  <simpara>
+   Throws a <exceptionname>ValueError</exceptionname> when the <parameter>locale</parameter> or <parameter>displayLocale</parameter> argument contains null bytes.
+  </simpara>
+ </refsect1>
+
  <refsect1 role="changelog">
   &reftitle.changelog;
   <informaltable>
@@ -71,6 +78,12 @@
      </row>
     </thead>
     <tbody>
+     <row>
+      <entry>8.5.0</entry>
+      <entry>
+       A <exceptionname>ValueError</exceptionname> is now thrown when the <parameter>locale</parameter> or <parameter>displayLocale</parameter> argument contains null bytes.
+      </entry>
+     </row>
      <row>
       <entry>8.0.0</entry>
       <entry>
@@ -115,9 +128,9 @@ echo Locale::getDisplayName('sl-Latn-IT-nedis', 'de');
    <screen>
 <![CDATA[
 Slovenian (Latin, Italy, Natisone dialect);
-slov\xc3\xa8ne (latin, Italie, dialecte de Natisone;
-Slowenisch (Lateinisch, Italien, NEDIS)
-  ]]>
+slovène (latin, Italie, dialecte de Natisone);
+Slowenisch (Lateinisch, Italien, Natisone-Dialekt)
+]]>
    </screen>
   </example>
  </refsect1>
