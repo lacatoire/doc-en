@@ -63,17 +63,6 @@
   </simpara>
   &ext.network.cookie-errors;
  </refsect1>
-
- <refsect1 role="errors">
-  &reftitle.errors;
-  <simpara>
-   Throws a <exceptionname>ValueError</exceptionname> if <parameter>value</parameter> contains
-   <literal>,</literal>, <literal>;</literal>, a space, <literal>\t</literal>, <literal>\r</literal>,
-   <literal>\n</literal>, <literal>\013</literal> or <literal>\014</literal>. The other
-   <exceptionname>ValueError</exceptionname> and <exceptionname>ArgumentCountError</exceptionname>
-   cases are those of <function>setcookie</function>.
-  </simpara>
- </refsect1>
  <refsect1 role="changelog">
   &reftitle.changelog;
   <informaltable>
@@ -96,14 +85,6 @@
       &ext.network.changelog.cookie-expires-empty-value;
       &ext.network.changelog.cookie-errors;
       &ext.network.changelog.cookie-options-valueerror;
-      <row>
-       <entry>8.0.0</entry>
-       <entry>
-        A <parameter>value</parameter> containing one of the characters above now throws a
-        <exceptionname>ValueError</exceptionname>; previously an <constant>E_WARNING</constant> was
-        emitted and &false; was returned.
-       </entry>
-      </row>
       <row>
        <entry>7.3.0</entry>
        <entry>
