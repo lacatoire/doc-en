@@ -8,11 +8,11 @@
  
  <refsect1 role="description">
   &reftitle.description;
-  <methodsynopsis role="procedural">
+  <methodsynopsis condition="stub-override" role="procedural">
    <type>array</type><methodname>array_keys</methodname>
    <methodparam><type>array</type><parameter>array</parameter></methodparam>
   </methodsynopsis>
-  <methodsynopsis role="procedural">
+  <methodsynopsis condition="stub-override" role="procedural">
    <type>array</type><methodname>array_keys</methodname>
    <methodparam><type>array</type><parameter>array</parameter></methodparam>
    <methodparam><type>mixed</type><parameter>filter_value</parameter></methodparam>
@@ -44,9 +44,12 @@
     <varlistentry>
      <term><parameter>filter_value</parameter></term>
      <listitem>
-      <para>
+      <simpara>
        If specified, then only keys containing this value are returned.
-      </para>
+       Values are compared using
+       <link linkend="types.comparisions-loose">loose comparison</link>
+       (<literal>==</literal>) unless <parameter>strict</parameter> is set.
+      </simpara>
      </listitem>
     </varlistentry>
     <varlistentry>

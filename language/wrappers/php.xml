@@ -43,6 +43,7 @@
    <simpara>
     <filename>php://input</filename> is a read-only stream that allows you to
     read raw data from the request body.
+    It can be opened and read as many times as needed.
     <filename>php://input</filename> is not available in POST requests with
     <literal>enctype="multipart/form-data"</literal> if
     <link linkend="ini.enable-post-data-reading">enable_post_data_reading</link>
@@ -291,7 +292,7 @@
 $fiveMBs = 5 * 1024 * 1024;
 $fp = fopen("php://temp/maxmemory:$fiveMBs", 'r+');
 
-fputs($fp, "hello\n");
+fwrite($fp, "hello\n");
 
 // Read what we have written.
 rewind($fp);
