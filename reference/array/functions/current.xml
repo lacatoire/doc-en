@@ -11,11 +11,11 @@
    <type>mixed</type><methodname>current</methodname>
    <methodparam><type class="union"><type>array</type><type>object</type></type><parameter>array</parameter></methodparam>
   </methodsynopsis>
-  <para>
+  <simpara>
    Every array has an internal pointer to its "current" element,
-   which is initialized to the first element inserted into the
-   array.
-  </para>
+   which initially points to the first element of the array, in
+   array order.
+  </simpara>
  </refsect1>
  <refsect1 role="parameters">
   &reftitle.parameters;
