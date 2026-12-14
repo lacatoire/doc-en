@@ -49,7 +49,7 @@
       </row>
       <row>
        <entry>ssl_version</entry>
-       <entry>OpenSSL version number, as a string</entry>
+       <entry>TLS library name and version, as a string (e.g. <literal>OpenSSL/3.5.9</literal>)</entry>
       </row>
       <row>
        <entry>libz_version</entry>
