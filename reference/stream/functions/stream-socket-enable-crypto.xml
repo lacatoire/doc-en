@@ -101,6 +101,15 @@
   </para>
  </refsect1>
 
+ <refsect1 role="errors">
+  &reftitle.errors;
+  <simpara>
+   Throws a <exceptionname>ValueError</exceptionname> if <parameter>enable</parameter> is &true;,
+   <parameter>crypto_method</parameter> is omitted and the stream has no
+   <literal>crypto_method</literal> SSL context option.
+  </simpara>
+ </refsect1>
+
  <refsect1 role="changelog">
   &reftitle.changelog;
   <informaltable>
@@ -115,7 +124,30 @@
      <row>
       <entry>8.0.0</entry>
       <entry>
+       Now throws a <exceptionname>ValueError</exceptionname> if <parameter>crypto_method</parameter> is needed but
+       not given.
+       Previously, an <constant>E_WARNING</constant> was raised and &false; was returned.
+      </entry>
+     </row>
+     <row>
+      <entry>8.0.0</entry>
+      <entry>
        <parameter>session_stream</parameter> is now nullable.
+      </entry>
+     </row>
+     <row>
+      <entry>7.4.0</entry>
+      <entry>
+       <constant>STREAM_CRYPTO_METHOD_TLS_CLIENT</constant> and
+       <constant>STREAM_CRYPTO_METHOD_TLS_SERVER</constant> now also allow TLS 1.3.
+      </entry>
+     </row>
+     <row>
+      <entry>7.2.0</entry>
+      <entry>
+       <constant>STREAM_CRYPTO_METHOD_TLS_CLIENT</constant> and
+       <constant>STREAM_CRYPTO_METHOD_TLS_SERVER</constant> now allow TLS 1.0, 1.1 and 1.2.
+       Previously, only TLS 1.0 was allowed.
       </entry>
      </row>
     </tbody>

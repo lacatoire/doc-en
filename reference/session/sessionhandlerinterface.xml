@@ -111,13 +111,24 @@ class MySessionHandler implements SessionHandlerInterface
     #[\ReturnTypeWillChange]
     public function gc($maxlifetime)
     {
+        $deleted = 0;
         foreach (glob("$this->savePath/sess_*") as $file) {
-            if (filemtime($file) + $maxlifetime < time() && file_exists($file)) {
-                unlink($file);
+            if (filemtime($file) + $maxlifetime < time() && file_exists($file) && unlink($file)) {
+                $deleted++;
             }
         }
 
-        return true;
+        return $deleted;
+    }
+
+    public function create_sid(): string
+    {
+        return bin2hex(random_bytes(16));
+    }
+
+    public function validateId($id): bool
+    {
+        return file_exists("$this->savePath/sess_$id");
     }
 }
 
