@@ -52,13 +52,17 @@
      </simpara>
      <note>
       <simpara>
-       The <parameter>timezone</parameter> parameter
-       and the current timezone are ignored when the
-       <parameter>datetime</parameter> parameter either
-       is a UNIX timestamp (e.g. <literal>@946684800</literal>)
-       or specifies a timezone
-       (e.g. <literal>2010-01-28T15:00:00+02:00</literal>, or
-       <literal>2010-07-05T06:00:00Z</literal>).
+       The <parameter>timezone</parameter> parameter and the current timezone are
+       ignored when the <parameter>datetime</parameter> parameter is a UNIX
+       timestamp (e.g. <literal>@946684800</literal>).
+       When <parameter>datetime</parameter> specifies a timezone
+       (e.g. <literal>2010-01-28T15:00:00+02:00</literal>), that timezone is used for the
+       result. However, the fields which a partial or relative string does not
+       provide are still taken from the current time in
+       <parameter>timezone</parameter> if it is given, otherwise in the timezone
+       identifier found in <parameter>datetime</parameter>, or in the current
+       timezone when <parameter>datetime</parameter> only contains an offset or an
+       abbreviation.
       </simpara>
      </note>
     </listitem>
@@ -141,7 +145,7 @@ echo $date->format('Y-m-d');
    <programlisting role="php">
 <![CDATA[
 <?php
-$date = date_create('2000-01-01');
+$date = date_create_immutable('2000-01-01');
 if (!$date) {
     $e = date_get_last_errors();
     foreach ($e['errors'] as $error) {
@@ -197,8 +201,8 @@ echo $date->format('Y-m-d H:i:sP') . "\n";
 <![CDATA[
 2000-01-01 00:00:00-05:00
 2000-01-01 00:00:00+12:00
-2010-04-24 10:24:16-04:00
-2010-04-25 02:24:16+12:00
+2010-04-24 10:24:16-05:00
+2010-04-25 03:24:16+12:00
 2000-01-01 00:00:00+00:00
 2000-03-01 00:00:00-05:00
 ]]>
