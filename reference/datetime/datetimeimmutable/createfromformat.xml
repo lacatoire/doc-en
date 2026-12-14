@@ -42,7 +42,9 @@
       <function>date</function> can be used.
      </para>
      <para>
-      All fields are initialised with the current date/time. In most cases you
+      All fields are initialised with the current date/time. Microseconds are the
+      exception: they are set to <literal>0</literal> as soon as any date or time
+      field is parsed. In most cases you
       would want to reset these to "zero" (the Unix epoch, <literal>1970-01-01
       00:00:00 UTC</literal>). You do that by including the
       <literal>!</literal> character as first character in your
@@ -210,10 +212,8 @@
           <entry>12-hour format of an hour with or without leading zero</entry>
           <entry>
            <literal>1</literal> through <literal>12</literal> or
-           <literal>01</literal> through <literal>12</literal> (2 digit
-           numbers higher than 12 are accepted, in which case they will make
-           the day overflow. For example using <literal>14</literal> means
-           <literal>02</literal> in the next AM/PM period)
+           <literal>01</literal> through <literal>12</literal> (numbers
+           higher than 12 cause the parsing to fail)
           </entry>
          </row>
          <row>
@@ -222,9 +222,9 @@
           <entry>
            <literal>0</literal> through <literal>23</literal> or
            <literal>00</literal> through <literal>23</literal> (2 digit
-           numbers higher than 24 are accepted, in which case they will make
-           the day overflow. For example using <literal>26</literal> means
-           <literal>02:00</literal> the next day)
+           numbers higher than 23 are accepted, in which case they will make
+           the day overflow and a warning is raised. For example using
+           <literal>26</literal> means <literal>02:00</literal> the next day)
           </entry>
          </row>
          <row>
@@ -330,7 +330,10 @@
          </row>
          <row>
           <entry><literal>*</literal></entry>
-          <entry>Random bytes until the next separator or digit</entry>
+          <entry>Random bytes until the next separator (space, tab,
+          <literal>.</literal>, <literal>,</literal>, <literal>:</literal>,
+          <literal>;</literal>, <literal>/</literal> or <literal>-</literal>) or
+          digit</entry>
           <entry>Example: <literal>*</literal> in <literal>Y-*-d</literal> with
           the string <literal>2009-aWord-08</literal> will match
           <literal>aWord</literal></entry>
@@ -366,9 +369,9 @@
       </table>
      </para>
      <para>
-      Unrecognized characters in the format string will cause the
-      parsing to fail and an error message is appended to the returned
-      structure. You can query error messages with
+      Any other character in the format string must match the same character in
+      <parameter>datetime</parameter>, otherwise the parsing fails and an error
+      message is appended to the returned structure. You can query error messages with
       <methodname>DateTimeImmutable::getLastErrors</methodname>.
      </para>
      <para>
@@ -683,7 +686,11 @@ Mon, 10 Aug 2020 01:00:00 +0000
   <para>
    In order to detect overflows in dates, you can use
    <methodname>DateTimeImmutable::getLastErrors</methodname>, which will
-   include a warning if an overflow occurred.
+   include a warning if the parsed date or time is invalid. No warning is
+   raised for an invalid date when the year, month or day is missing from
+   <parameter>format</parameter> and neither <literal>!</literal> nor
+   <literal>|</literal> is used, nor for an overflow of the
+   <literal>z</literal> character.
   </para>
   <example>
    <title>Detecting overflown dates</title>
