@@ -16,6 +16,10 @@
 php coolapplication.phar
   ]]>
  </screen>
+ <simpara>
+  The content of an archive can be listed or extracted with the
+  <link linkend="phar.command">phar command</link>.
+ </simpara>
  <para>
   Using a Phar archive library is identical to using any other PHP library:
  </para>
@@ -128,7 +132,7 @@ try {
   <programlisting role="php">
    <![CDATA[
 <?php
-$public = openssl_get_publickey(file_get_contents('private.pem'));
+$public = openssl_pkey_get_public(file_get_contents('private.pem'));
 $pkey = '';
 openssl_pkey_export($public, $pkey);
 ?>

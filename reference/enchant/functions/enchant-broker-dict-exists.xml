@@ -13,7 +13,7 @@
    <methodparam><type>string</type><parameter>tag</parameter></methodparam>
   </methodsynopsis>
   <simpara>
-   Tells if a dictionary exists or not, using a non-empty tags
+   Tells if a dictionary exists or not, using a non-empty tag
   </simpara>
  </refsect1>
  <refsect1 role="parameters">
@@ -24,7 +24,7 @@
     <term><parameter>tag</parameter></term>
     <listitem>
      <simpara>
-      non-empty tag in the LOCALE format, ex: us_US, ch_DE, etc.
+      non-empty tag in the LOCALE format, ex: en_US, de_CH, etc.
      </simpara>
     </listitem>
    </varlistentry>
@@ -34,7 +34,7 @@
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
   <simpara>
-   Returns &true; when the tag exist or &false; when not.
+   Returns &true; when the tag exists or &false; when not.
   </simpara>
  </refsect1>
 
