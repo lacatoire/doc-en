@@ -62,7 +62,8 @@
     <term><parameter>dayOfWeek</parameter></term>
     <listitem>
      <para>
-      Offset from the first day of the week.
+      Day of the week, from <literal>1</literal> (Monday, the default) to
+      <literal>7</literal> (Sunday).
      </para>
     </listitem>
    </varlistentry>
