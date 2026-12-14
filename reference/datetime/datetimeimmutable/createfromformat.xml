@@ -41,7 +41,7 @@
       formatting options below. In most cases, the same letters as for the
       <function>date</function> can be used.
      </para>
-     <para>
+     <simpara>
       All fields are initialised with the current date/time. Microseconds are the
       exception: they are set to <literal>0</literal> as soon as any date or time
       field is parsed. In most cases you
@@ -51,7 +51,7 @@
       <parameter>format</parameter>, or <literal>|</literal> as your last.
       Please see the documentation for each character below for more
       information.
-     </para>
+     </simpara>
      <para>
       The format is parsed from left to right, which means that in some
       situations the order in which the format characters are present affects
@@ -368,12 +368,12 @@
        </tgroup>
       </table>
      </para>
-     <para>
+     <simpara>
       Any other character in the format string must match the same character in
       <parameter>datetime</parameter>, otherwise the parsing fails and an error
       message is appended to the returned structure. You can query error messages with
       <methodname>DateTimeImmutable::getLastErrors</methodname>.
-     </para>
+     </simpara>
      <para>
       To include literal characters in <parameter>format</parameter>, you have
       to escape them with a backslash (<literal>\</literal>).
@@ -421,7 +421,7 @@
       the current timezone will be used.
      </para>
      <note>
-      <para>
+      <simpara>
        The <parameter>timezone</parameter> parameter and the current timezone are
        ignored when the <parameter>datetime</parameter> parameter is a UNIX
        timestamp (e.g. <literal>946684800</literal>).
@@ -433,7 +433,7 @@
        identifier found in <parameter>datetime</parameter>, or in the current
        timezone when <parameter>datetime</parameter> only contains an offset or an
        abbreviation.
-      </para>
+      </simpara>
      </note>
     </listitem>
    </varlistentry>
@@ -688,7 +688,7 @@ Mon, 10 Aug 2020 01:00:00 +0000
    </orderedlist>
   </example>
 
-  <para>
+  <simpara>
    In order to detect overflows in dates, you can use
    <methodname>DateTimeImmutable::getLastErrors</methodname>, which will
    include a warning if the parsed date or time is invalid. No warning is
@@ -696,7 +696,7 @@ Mon, 10 Aug 2020 01:00:00 +0000
    <parameter>format</parameter> and neither <literal>!</literal> nor
    <literal>|</literal> is used, nor for an overflow of the
    <literal>z</literal> character.
-  </para>
+  </simpara>
   <example>
    <title>Detecting overflown dates</title>
    <programlisting role="php">
