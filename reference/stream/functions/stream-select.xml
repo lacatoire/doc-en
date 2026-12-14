@@ -15,6 +15,7 @@
    <methodparam><type class="union"><type>array</type><type>null</type></type><parameter role="reference">except</parameter></methodparam>
    <methodparam><type class="union"><type>int</type><type>null</type></type><parameter>seconds</parameter></methodparam>
    <methodparam choice="opt"><type class="union"><type>int</type><type>null</type></type><parameter>microseconds</parameter><initializer>&null;</initializer></methodparam>
+   <methodparam choice="opt"><type class="union"><type>resource</type><type>null</type></type><parameter>context</parameter><initializer>&null;</initializer></methodparam>
   </methodsynopsis>
   <simpara>
    The <function>stream_select</function> function accepts arrays of streams
@@ -118,6 +119,16 @@
       </para>
      </listitem>
     </varlistentry>
+    <varlistentry>
+     <term><parameter>context</parameter></term>
+     <listitem>
+      &ext.stream.context-error-handling;
+      <simpara>
+       The warning raised when the underlying system call fails is not
+       affected by these options.
+      </simpara>
+     </listitem>
+    </varlistentry>
    </variablelist>
   </para>
  </refsect1>
@@ -144,6 +155,12 @@
      </row>
     </thead>
     <tbody>
+     <row>
+      <entry>8.6.0</entry>
+      <entry>
+       The optional <parameter>context</parameter> parameter was added.
+      </entry>
+     </row>
      <row>
       <entry>8.1.0</entry>
       <entry>
@@ -247,11 +264,6 @@ if (false === stream_select($r, $w, $e, 0)) {
   <note>
    <title>Windows compatibility</title>
    <para>
-    Use of <function>stream_select</function> on
-    file descriptors returned by <function>proc_open</function> will fail
-    and return &false; under Windows.
-   </para>
-   <para>
     <constant>STDIN</constant> from a console changes status as soon as <emphasis>any</emphasis>
     input events are available, but reading from the stream may still block.
    </para>
@@ -263,6 +275,7 @@ if (false === stream_select($r, $w, $e, 0)) {
   <simplelist>
    <member><function>stream_set_blocking</function></member>
    <member><function>socket_select</function></member>
+   <member><classname>Io\Poll\Context</classname></member>
   </simplelist>
  </refsect1>
 </refentry>

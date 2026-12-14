@@ -25,8 +25,13 @@
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
   <simpara>
-   Return the msg string if an error was found or &false;
+   Returns the msg string if an error was found or &false;
   </simpara>
+ </refsect1>
+
+ <refsect1 role="errors">
+  &reftitle.errors;
+  &ext.enchant.broker-valueerror;
  </refsect1>
 
  <refsect1 role="changelog">
