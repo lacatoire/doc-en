@@ -42,13 +42,13 @@
    <varlistentry>
     <term><parameter>format</parameter></term>
     <listitem>
-     <para>
+     <simpara>
       The format of the outputted date <type>string</type>. See the formatting
       options below. There are also several
       <link linkend="datetimeinterface.constants.types">predefined date constants</link>
       that may be used instead, so for example <constant>DATE_RSS</constant>
       contains the format string <literal>'D, d M Y H:i:s O'</literal>.
-     </para>
+     </simpara>
      <para>
       <table>
        <title>The following characters are recognized in the
