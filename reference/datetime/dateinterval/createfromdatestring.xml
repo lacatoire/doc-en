@@ -18,12 +18,17 @@
    <type class="union"><type>DateInterval</type><type>false</type></type><methodname>date_interval_create_from_date_string</methodname>
    <methodparam><type>string</type><parameter>datetime</parameter></methodparam>
   </methodsynopsis>
-  <para>
+  <simpara>
    Uses the date/time parsers as used in the
    <classname>DateTimeImmutable</classname> constructor to create a
    <classname>DateInterval</classname> from the relative parts of the parsed
    string.
-  </para>
+   Only the relative offsets are kept: keywords which set the time, such as
+   <literal>midnight</literal>, <literal>today</literal>,
+   <literal>tomorrow</literal> or a day name, don't reset the time of the date
+   the interval is later added to, unlike with
+   <methodname>DateTime::modify</methodname>.
+  </simpara>
  </refsect1>
 
  <refsect1 role="parameters">
@@ -62,6 +67,11 @@
    Object Oriented API only: If an invalid Date/Time string is passed,
    <exceptionname>DateMalformedIntervalStringException</exceptionname> is thrown.
   </para>
+  <simpara>
+   A string which contains non-relative elements, such as a date or a time of
+   day, is rejected in the same way as an invalid string. In the procedural
+   style, an <constant>E_WARNING</constant> is emitted and &false; is returned.
+  </simpara>
  </refsect1>
 
  <refsect1 role="changelog">
