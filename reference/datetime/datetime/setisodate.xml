@@ -61,10 +61,10 @@
    <varlistentry>
     <term><parameter>dayOfWeek</parameter></term>
     <listitem>
-     <para>
+     <simpara>
       Day of the week, from <literal>1</literal> (Monday, the default) to
       <literal>7</literal> (Sunday).
-     </para>
+     </simpara>
     </listitem>
    </varlistentry>
   </variablelist>
