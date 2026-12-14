@@ -47,7 +47,7 @@
       options below. There are also several
       <link linkend="datetimeinterface.constants.types">predefined date constants</link>
       that may be used instead, so for example <constant>DATE_RSS</constant>
-      contains the format string <literal>'D, d M Y H:i:s'</literal>.
+      contains the format string <literal>'D, d M Y H:i:s O'</literal>.
      </para>
      <para>
       <table>
@@ -343,14 +343,6 @@
       as-is.  The <literal>Z</literal> format will always return
       <literal>0</literal> when using <function>gmdate</function>.
      </para>
-     <note>
-      <para>
-       Since this function only accepts <type>int</type> timestamps the
-       <literal>u</literal> format character is only useful when using the
-       <function>date_format</function> function with user based timestamps
-       created with <function>date_create</function>.
-      </para>
-     </note>
     </listitem>
    </varlistentry>
   </variablelist>
