@@ -8,7 +8,7 @@
  
  <refsect1 role="description">
   &reftitle.description;
-  <methodsynopsis>
+  <methodsynopsis condition="stub-override">
    <type class="union"><type>LDAP\Connection</type><type>false</type></type><methodname>ldap_connect</methodname>
    <methodparam choice="opt"><type class="union"><type>string</type><type>null</type></type><parameter>uri</parameter><initializer>&null;</initializer></methodparam>
   </methodsynopsis>
@@ -17,7 +17,7 @@
     As of PHP 8.3.0, the <emphasis>following</emphasis> signature is deprecated.
    </simpara>
   </warning>
-  <methodsynopsis>
+  <methodsynopsis condition="stub-override">
    <type class="union"><type>LDAP\Connection</type><type>false</type></type><methodname>ldap_connect</methodname>
    <methodparam choice="opt"><type class="union"><type>string</type><type>null</type></type><parameter>host</parameter><initializer>&null;</initializer></methodparam>
    <methodparam choice="opt"><type>int</type><parameter>port</parameter><initializer>389</initializer></methodparam>
@@ -98,10 +98,12 @@
    the next calls to ldap_* functions, usually with
    <function>ldap_bind</function>.
   </para>
-  <para>
-   If no argument is specified then the <classname>LDAP\Connection</classname> instance of the already
-   opened connection will be returned.
-  </para>
+  <simpara>
+   If no arguments are specified, a new <classname>LDAP\Connection</classname> instance
+   is returned. The server address is determined by the LDAP library configuration
+   files and environment variables; if none are set, the built-in default
+   <literal>ldap://localhost:389</literal> is used.
+  </simpara>
  </refsect1>
 
  <refsect1 role="changelog">
@@ -134,7 +136,7 @@
       <entry>8.3.0</entry>
       <entry>
        Calling <function>ldap_connect</function> with separate
-       <parameter>hostname</parameter> and <parameter>port</parameter>
+       <parameter>host</parameter> and <parameter>port</parameter>
        is now deprecated.
       </entry>
      </row>

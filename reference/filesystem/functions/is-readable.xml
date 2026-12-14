@@ -44,6 +44,24 @@
  <refsect1 role="errors">
   &reftitle.errors;
   &fs.emits.warning.on.failure;
+  &ext.filesystem.errors.filename-null-bytes;
+ </refsect1>
+
+ <refsect1 role="changelog">
+  &reftitle.changelog;
+  <informaltable>
+   <tgroup cols="2">
+    <thead>
+     <row>
+      <entry>&Version;</entry>
+      <entry>&Description;</entry>
+     </row>
+    </thead>
+    <tbody>
+     &ext.filesystem.changelog.filename-null-bytes;
+    </tbody>
+   </tgroup>
+  </informaltable>
  </refsect1>
 
  <refsect1 role="examples">
@@ -73,7 +91,7 @@ if (is_readable($filename)) {
    Keep in mind that PHP may be accessing the file as the user
    id that the web server runs as (often 'nobody').
   </para>
-  &note.clearstatcache;
+  &ext.filesystem.access-check-cache;
   &tip.fopen-wrapper.stat;
   <note>
    <para>
