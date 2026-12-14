@@ -129,13 +129,6 @@
        reports no previously defined handler.
       </entry>
      </row>
-     <row>
-      <entry>8.0.0</entry>
-      <entry>
-       An invalid <parameter>callback</parameter> now throws a <exceptionname>TypeError</exceptionname>;
-       previously an <constant>E_WARNING</constant> was emitted and &null; was returned.
-      </entry>
-     </row>
     </tbody>
    </tgroup>
   </informaltable>
