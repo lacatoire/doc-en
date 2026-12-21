@@ -35,7 +35,8 @@
   &reftitle.returnvalues;
   <simpara>
    The symbolic name of the given <parameter>id</parameter>, or
-   <literal>UNKNOWN</literal> if no symbolic name is found.
+   <literal>"UNKNOWN"</literal> if <parameter>id</parameter> is not the value
+   of a named token, such as the code of a single-character token.
   </simpara>
  </refsect1>
  <refsect1 role="examples">
@@ -46,11 +47,21 @@
     <programlisting role="php">
 <![CDATA[
 <?php
-echo token_name(T_FUNCTION); // -> "T_FUNCTION"
-echo token_name(-1);         // -> "UNKNOWN"
+// a token constant maps to its own name
+echo token_name(T_FUNCTION), PHP_EOL;
+
+// single-character tokens have no name
+echo token_name(ord(';')), PHP_EOL;
 ?>
 ]]>
     </programlisting>
+    &example.outputs;
+    <screen>
+<![CDATA[
+T_FUNCTION
+UNKNOWN
+]]>
+    </screen>
    </example>
   </para>
  </refsect1>
