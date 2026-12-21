@@ -46,7 +46,8 @@
           <simpara>
            A space-separated list of the names of the entities that are open for
            the parse of this entity (including the name of the referenced
-           entity).
+           entity). With the libxml backend, it only contains the name of the
+           referenced entity.
           </simpara>
          </listitem>
         </varlistentry>
@@ -56,6 +57,7 @@
           <simpara>
            This is the base for resolving the system identifier
            (<parameter>system_id</parameter>) of the external entity.
+           With the libxml backend, it is always an empty string.
           </simpara>
          </listitem>
         </varlistentry>
@@ -72,9 +74,9 @@
          <listitem>
           <simpara>
            The public identifier as specified in the entity declaration, or
-           an empty string if none was specified; the whitespace in the
-           public identifier will have been normalized as required by
-           the XML spec.
+           &false; if none was specified. With the expat backend, the
+           whitespace in the public identifier will have been normalized as
+           required by the XML spec.
           </simpara>
          </listitem>
         </varlistentry>
@@ -100,6 +102,8 @@
   </para>
  </refsect1>
 
+ &xml.handler.errors;
+
  <refsect1 role="changelog">
   &reftitle.changelog;
   <informaltable>
@@ -111,6 +115,7 @@
      </row>
     </thead>
     <tbody>
+     &xml.changelog.handler-parsing;
      &xml.changelog.handler-param;
      &xml.changelog.parser-param;
      <row>
