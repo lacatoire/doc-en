@@ -211,7 +211,7 @@ fclose($fp);
     <literal>convert.base64-encode</literal>, <literal>convert.quoted-printable-encode</literal>
     also supports boolean arguments <parameter>binary</parameter> and
     <parameter>force-encode-first</parameter>.
-    <literal>convert.base64-decode</literal> only supports the
+    <literal>convert.quoted-printable-decode</literal> only supports the
     <parameter>line-break-chars</parameter> parameter as a type-hint
     for stripping from the encoded payload.
    </simpara>
