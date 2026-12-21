@@ -52,8 +52,10 @@
  <refsect1 role="errors">
   &reftitle.errors;
   <simpara>
-   If <parameter>size</parameter> is less than <literal>1</literal>,
-   a <classname>ValueError</classname> will be thrown.
+   A <exceptionname>ValueError</exceptionname> is thrown if
+   <parameter>size</parameter> is not between <literal>1</literal> and
+   <constant>PHP_INT_MAX</constant>, capped at the platform's
+   <literal>INT_MAX</literal>.
   </simpara>
  </refsect1>
 
