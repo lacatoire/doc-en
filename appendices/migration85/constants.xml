@@ -64,10 +64,10 @@
 
   <simplelist>
    <member>
-    <constant>DECIMAL_COMPACT_SHORT</constant>
+    <constant>NumberFormatter::DECIMAL_COMPACT_SHORT</constant>
    </member>
    <member>
-    <constant>DECIMAL_COMPACT_LONG</constant>
+    <constant>NumberFormatter::DECIMAL_COMPACT_LONG</constant>
    </member>
   </simplelist>
  </sect2>
