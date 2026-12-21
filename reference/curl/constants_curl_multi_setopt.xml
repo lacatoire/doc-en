@@ -103,19 +103,12 @@
    </term>
    <listitem>
     <simpara>
-     Pass 1 to enable or 0 to disable. Enabling pipelining on a multi
-     handle will make it attempt to perform HTTP Pipelining as far as
-     possible for transfers using this handle. This means that adding
-     a second request that can use an already existing connection will "pipe"
-     the second request on the same connection.
-     As of cURL 7.43.0, the value is a bitmask,
-     and passing 2 will try to multiplex the new
-     transfer over an existing HTTP/2 connection.
-     Passing 3 instructs cURL to ask for pipelining and multiplexing
-     independently of each other.
-     As of cURL 7.62.0, setting the pipelining bit has no effect.
-     Instead of integer literals, the CURLPIPE_* constants can also be used.
-     Available as of cURL 7.16.0.
+     Pass <constant>CURLPIPE_MULTIPLEX</constant> to try to multiplex the new
+     transfer over an existing HTTP/2 connection, or
+     <constant>CURLPIPE_NOTHING</constant> to disable it.
+     HTTP/1 pipelining is no longer supported: passing a value with the
+     <constant>CURLPIPE_HTTP1</constant> bit set emits an
+     <constant>E_WARNING</constant>.     Available as of cURL 7.16.0.
     </simpara>
    </listitem>
   </varlistentry>
@@ -130,8 +123,8 @@
      pushes and should have the following signature:
      <methodsynopsis>
       <type>int</type><methodname><replaceable>pushfunction</replaceable></methodname>
-      <methodparam><type>resource</type><parameter>parent_ch</parameter></methodparam>
-      <methodparam><type>resource</type><parameter>pushed_ch</parameter></methodparam>
+      <methodparam><type>CurlHandle</type><parameter>parent_ch</parameter></methodparam>
+      <methodparam><type>CurlHandle</type><parameter>pushed_ch</parameter></methodparam>
       <methodparam><type>array</type><parameter>headers</parameter></methodparam>
      </methodsynopsis>
      <variablelist role="function_parameters">
