@@ -48,11 +48,11 @@
     <varlistentry>
      <term><parameter>offset</parameter></term>
      <listitem>
-      <para>
-       If specified, search will start this number of characters counted from
+      <simpara>
+       If specified, search will start this number of bytes counted from
        the beginning of the string. If the offset is negative, the search will start
-       this number of characters counted from the end of the string.
-      </para>
+       this number of bytes counted from the end of the string.
+      </simpara>
      </listitem>
     </varlistentry>
    </variablelist>
@@ -78,7 +78,7 @@
    <listitem>
     <simpara>
      If <parameter>offset</parameter> is greater than the length of
-     <parameter>haystack</parameter>, a
+     <parameter>haystack</parameter> or less than minus that length, a
      <classname>ValueError</classname> will be thrown.
     </simpara>
    </listitem>
