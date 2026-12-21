@@ -100,10 +100,7 @@ float(INF)
 Warning: Division by zero in %s on line %d
 float(NAN)
 
-Fatal error: Uncaught DivisionByZeroError: Modulo by zero in %s:%d
-Stack trace:
-#0 {main}
-  thrown in %s on line %d
+PHP Fatal error:  Uncaught DivisionByZeroError: Modulo by zero in %s line %d
 ]]>
    </screen>
   </informalexample>
