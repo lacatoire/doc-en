@@ -82,6 +82,14 @@
      <row>
       <entry>8.0.0</entry>
       <entry>
+       A <exceptionname>ValueError</exceptionname> is now thrown if
+       <parameter>encoding</parameter> is not one of the supported encodings;
+       previously, an <constant>E_WARNING</constant> was emitted and &false; was returned.
+      </entry>
+     </row>
+     <row>
+      <entry>8.0.0</entry>
+      <entry>
       This function returns an <classname>XMLParser</classname> instance now;
       previously, a <type>resource</type> was returned, &return.falseforfailure;.
       </entry>
