@@ -36,7 +36,8 @@
       </para>
       <para>
        Values outside the valid range (0..255) will be bitwise and'ed with 255,
-       which is equivalent to the following algorithm:
+       which is equivalent to the following algorithm. As of PHP 8.5.0 this
+       emits an <constant>E_DEPRECATED</constant>:
        <programlisting role="php">
 <![CDATA[
 while ($bytevalue < 0) {
@@ -121,10 +122,13 @@ echo chr(-159), chr(833), PHP_EOL;
 ?>
 ]]>
     </programlisting>
-    &example.outputs;
+    &example.outputs.85.similar;
     <screen>
 <![CDATA[
-aA
+Deprecated: chr(): Providing a value not in-between 0 and 255 is deprecated, this is because a byte value must be in the [0, 255] interval. The value used will be constrained using % 256 in script on line 3
+a
+Deprecated: chr(): Providing a value not in-between 0 and 255 is deprecated, this is because a byte value must be in the [0, 255] interval. The value used will be constrained using % 256 in script on line 3
+A
 ]]>
     </screen>
    </example>
