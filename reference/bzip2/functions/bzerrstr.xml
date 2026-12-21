@@ -36,6 +36,14 @@
    Returns a string containing the error message.
   </simpara>
  </refsect1>
+ <refsect1 role="errors">
+  &reftitle.errors;
+  <simpara>
+   Throws a <exceptionname>TypeError</exceptionname> if <parameter>bz</parameter>
+   is a stream that is not a bzip2 stream.
+  </simpara>
+ </refsect1>
+
  <refsect1 role="seealso">
   &reftitle.seealso;
   <simplelist>
