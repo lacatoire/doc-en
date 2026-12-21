@@ -71,6 +71,13 @@
        <type>bool</type>.
       </entry>
      </row>
+     <row>
+      <entry>8.0.0</entry>
+      <entry>
+       Passing an invalid <parameter>callback</parameter> now throws a
+       <exceptionname>TypeError</exceptionname>; previously &false; was returned.
+      </entry>
+     </row>
     </tbody>
    </tgroup>
   </informaltable>
