@@ -77,6 +77,15 @@
   </note>
  </refsect1>
 
+ <refsect1 role="errors">
+  &reftitle.errors;
+  <simpara>
+   Throws an <exceptionname>Error</exceptionname> if the parser is already parsing,
+   for example when <function>xml_parse</function> is called on it from one of
+   its own handlers.
+  </simpara>
+ </refsect1>
+
  <refsect1 role="changelog">
   &reftitle.changelog;
   <informaltable>
@@ -88,6 +97,13 @@
      </row>
     </thead>
     <tbody>
+     <row>
+      <entry>8.0.11</entry>
+      <entry>
+       An <exceptionname>Error</exceptionname> is now thrown if the parser is called
+       recursively.
+      </entry>
+     </row>
      &xml.changelog.parser-param;
     </tbody>
    </tgroup>
