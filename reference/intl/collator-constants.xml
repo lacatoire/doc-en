@@ -14,7 +14,8 @@
       Sort strings with different accents from the back of the string. This
       attribute is automatically set to
       <emphasis>On</emphasis>
-      for the French locales and a few others. Users normally would not need
+      for the <literal>fr_CA</literal> locale only, not for the other French
+      locales. Users normally would not need
       to explicitly set this attribute. There is a string comparison
       performance cost when it is set <emphasis>On</emphasis>,
       but sort key length is unaffected. Possible values are:
@@ -125,7 +126,7 @@
        <member><constant>Collator::OFF</constant>(default)</member>
        <member><constant>Collator::LOWER_FIRST</constant></member>
        <member><constant>Collator::UPPER_FIRST</constant></member>
-       <member><constant>Collator:DEFAULT</constant></member>
+       <member><constant>Collator::DEFAULT_VALUE</constant></member>
       </simplelist>
      </para>
      <para>
@@ -245,14 +246,15 @@
      <type>int</type>
     </term>
     <listitem>
-     <para>
+     <simpara>
       Compatibility with JIS x 4061 requires the introduction of an additional
       level to distinguish Hiragana and Katakana characters. If compatibility
-      with that standard is required, then this attribute should be set
-      <emphasis>On</emphasis>,
-      and the strength set to Quaternary. This will affect sort key length
-      and string comparison string comparison performance.
-     </para>
+      with that standard is required, the strength should be set to
+      Quaternary. Setting this attribute has no effect: it cannot be changed
+      since ICU 50, and <function>Collator::getAttribute</function> keeps
+      returning <constant>Collator::OFF</constant>. A Quaternary strength
+      affects sort key length and string comparison performance.
+     </simpara>
      <para>
       Possible values are:
       <simplelist>
