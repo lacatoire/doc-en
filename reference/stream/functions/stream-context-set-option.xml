@@ -28,6 +28,12 @@
     Sets an option on the specified context. <parameter>value</parameter>
     is set to <parameter>option_name</parameter> for <parameter>wrapper</parameter>.
   </simpara>
+  <simpara>
+   On a stream that already carries the default context, such as a socket
+   opened without a context, the option is written into the default context,
+   and outlives the stream. Any other stream, such as a plain file, gets a
+   private context and leaves the default one untouched.
+  </simpara>
  </refsect1>
 
  <refsect1 role="parameters"><!-- {{{ -->
@@ -130,6 +136,12 @@
      </row>
     </thead>
     <tbody>
+     <row>
+      <entry>8.4.0</entry>
+      <entry>
+       The return type is &true; now; previously, it was <type>bool</type>.
+      </entry>
+     </row>
      <row>
       <entry>8.4.0</entry>
       <entry>
