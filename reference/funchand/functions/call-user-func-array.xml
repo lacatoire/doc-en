@@ -48,11 +48,13 @@
         those elements will be passed to <parameter>callback</parameter>
         as named arguments, with the name given by the key.
       </para>
-      <para>
+      <simpara>
         It is a fatal error to have a numeric key in <parameter>args</parameter>
         appear after a string key, or to have a string key that does not
-        match the name of any parameter of <parameter>callback</parameter>.
-      </para>
+        match the name of any parameter of <parameter>callback</parameter>,
+        unless <parameter>callback</parameter> is variadic: it then collects
+        the unknown string keys.
+      </simpara>
      </listitem>
     </varlistentry>
    </variablelist>
