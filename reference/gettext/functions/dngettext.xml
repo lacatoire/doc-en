@@ -36,22 +36,26 @@
     <varlistentry>
      <term><parameter>singular</parameter></term>
      <listitem>
-      <para>
-      </para>
+      <simpara>
+       The singular message ID, which identifies the message in the catalog.
+      </simpara>
      </listitem>
     </varlistentry>
     <varlistentry>
      <term><parameter>plural</parameter></term>
      <listitem>
-      <para>
-      </para>
+      <simpara>
+       The plural message ID.
+      </simpara>
      </listitem>
     </varlistentry>
     <varlistentry>
      <term><parameter>count</parameter></term>
      <listitem>
-      <para>
-      </para>
+      <simpara>
+       The number (e.g. item count) to determine the translation for the
+       respective grammatical number.
+      </simpara>
      </listitem>
     </varlistentry>
    </variablelist>
@@ -60,9 +64,12 @@
 
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <para>
-   A <type>string</type> on success.
-  </para>
+  <simpara>
+   Returns the correct plural form of the translated message. If no translation
+   is found, returns <parameter>singular</parameter> if
+   <parameter>count</parameter> is <literal>1</literal>, or
+   <parameter>plural</parameter> otherwise.
+  </simpara>
  </refsect1>
 
  <refsect1 role="errors">

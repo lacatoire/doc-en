@@ -45,9 +45,10 @@
  
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <para>
-   A <type>string</type> on success.
-  </para>
+  <simpara>
+   Returns the translated message, or <parameter>message</parameter> unchanged
+   if no translation is found.
+  </simpara>
  </refsect1>
 
  <refsect1 role="errors">

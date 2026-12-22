@@ -43,9 +43,12 @@
     <varlistentry>
      <term><parameter>category</parameter></term>
      <listitem>
-      <para>
-       The category
-      </para>
+      <simpara>
+       The locale category which selects the directory of the message catalog: an
+       <constant>LC_<replaceable>*</replaceable></constant> constant other than
+       <constant>LC_ALL</constant>, such as <constant>LC_MESSAGES</constant>,
+       which gives the same result as <function>dgettext</function>.
+      </simpara>
      </listitem>
     </varlistentry>
    </variablelist>
@@ -54,9 +57,10 @@
  
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <para>
-   A <type>string</type> on success.
-  </para>
+  <simpara>
+   Returns the translated message, or <parameter>message</parameter> unchanged
+   if no translation is found.
+  </simpara>
  </refsect1>
 
  <refsect1 role="errors">
