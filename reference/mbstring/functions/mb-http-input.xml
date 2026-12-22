@@ -25,11 +25,11 @@
      <term><parameter>type</parameter></term>
      <listitem>
       <simpara>
-       Input string specifies the input type.
+       Input string specifies the input type. 
        <literal>"G"</literal> for GET, <literal>"P"</literal> for POST, <literal>"C"</literal> for COOKIE, <literal>"S"</literal> for string, <literal>"L"</literal> for list, and
-       <literal>"I"</literal> for the whole list (will return <type>array</type>).
+       <literal>"I"</literal> for the whole list (will return <type>array</type>). 
        It must be exactly one of these single characters.
-       If type is omitted, it returns the last input type processed.
+       If type is omitted, it returns the last input type processed. 
       </simpara>
      </listitem>
     </varlistentry>
