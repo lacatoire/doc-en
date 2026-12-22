@@ -29,6 +29,8 @@
       The host name. An IP address is not converted to its reverse lookup
       name: to check a <literal>PTR</literal> record, pass the reverse lookup
       name, for example <literal>8.8.8.8.in-addr.arpa</literal>.
+      The search domains of the system may be appended to the name, unless it
+      ends with a dot.
      </simpara>
     </listitem>
    </varlistentry>
