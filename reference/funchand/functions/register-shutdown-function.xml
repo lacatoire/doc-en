@@ -28,8 +28,9 @@
    <simpara>
     Since PHP 8.4.0, a parameterless <function>exit</function> call within a
     registered shutdown function resets the exit code to <literal>0</literal>.
-    Calling <function>exit</function> with an explicit status overwrites the
-    previous exit code in all versions.
+    Calling <function>exit</function> with an <type>int</type> status overwrites
+    the previous exit code, whereas a <type>string</type> status leaves it
+    unchanged.
    </simpara>
   </caution>
   <para>
