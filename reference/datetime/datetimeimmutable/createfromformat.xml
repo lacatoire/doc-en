@@ -330,10 +330,11 @@
          </row>
          <row>
           <entry><literal>*</literal></entry>
-          <entry>Random bytes until the next separator (space, tab,
+          <entry>One or more random bytes until the next separator (space, tab,
           <literal>.</literal>, <literal>,</literal>, <literal>:</literal>,
           <literal>;</literal>, <literal>/</literal> or <literal>-</literal>) or
-          digit</entry>
+          digit. The first byte is always skipped, even if it is a separator or
+          a digit.</entry>
           <entry>Example: <literal>*</literal> in <literal>Y-*-d</literal> with
           the string <literal>2009-aWord-08</literal> will match
           <literal>aWord</literal></entry>
@@ -373,6 +374,12 @@
       <parameter>datetime</parameter>, otherwise the parsing fails and an error
       message is appended to the returned structure. You can query error messages with
       <methodname>DateTimeImmutable::getLastErrors</methodname>.
+     </simpara>
+     <simpara>
+      The parsing also fails if <parameter>datetime</parameter> ends before
+      <parameter>format</parameter>, unless only <literal>!</literal>,
+      <literal>|</literal> or <literal>+</literal> remain. This includes a
+      trailing space in <parameter>format</parameter>.
      </simpara>
      <para>
       To include literal characters in <parameter>format</parameter>, you have
