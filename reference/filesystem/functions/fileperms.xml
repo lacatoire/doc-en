@@ -87,8 +87,8 @@
     <programlisting role="php">
 <![CDATA[
 <?php
-echo substr(sprintf('%o', fileperms('/tmp')), -4);
-echo substr(sprintf('%o', fileperms('/etc/passwd')), -4);
+echo substr(sprintf('%o', fileperms('/tmp')), -4), "\n";
+echo substr(sprintf('%o', fileperms('/etc/passwd')), -4), "\n";
 ?>
 ]]>
     </programlisting>
