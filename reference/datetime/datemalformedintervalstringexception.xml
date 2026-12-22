@@ -8,10 +8,12 @@
 <!-- {{{ DateMalformedIntervalStringException intro -->
   <section xml:id="datemalformedintervalstringexception.intro">
    &reftitle.intro;
-   <para>
+   <simpara>
     Thrown when an invalid <parameter>duration</parameter> argument is passed to
-    <methodname>DateInterval::__construct</methodname>.
-   </para>
+    <methodname>DateInterval::__construct</methodname>, or an invalid
+    <parameter>datetime</parameter> argument to
+    <methodname>DateInterval::createFromDateString</methodname>.
+   </simpara>
   </section>
 <!-- }}} -->
 
