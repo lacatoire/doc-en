@@ -99,8 +99,10 @@ define("__FOO__", "something");
    <simpara>
     When using the <literal>const</literal> keyword,
     only scalar (<type>bool</type>, <type>int</type>,
-    <type>float</type> and <type>string</type>) expressions and constant
-    <type>array</type>s containing only scalar expressions are accepted.
+    <type>float</type> and <type>string</type>) expressions,
+    <link linkend="language.enumerations">enum</link> cases, objects created
+    with <literal>new</literal>, and constant <type>array</type>s containing
+    only such expressions are accepted.
     It is possible to define constants as a <type>resource</type>,
     but it should be avoided, as it can cause unexpected results.
    </simpara>
@@ -156,18 +158,13 @@ define("__FOO__", "something");
      <listitem>
       <simpara>
        Constants may be defined and accessed anywhere without regard
-       to variable scoping rules;
+       to variable scoping rules; and
       </simpara>
      </listitem>
      <listitem>
       <simpara>
        Constants may not be redefined or undefined once they have been
-       set; and
-      </simpara>
-     </listitem>
-     <listitem>
-      <simpara>
-       Constants may only evaluate to scalar values or arrays.
+       set.
       </simpara>
      </listitem>
     </itemizedlist>
