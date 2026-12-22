@@ -33,9 +33,9 @@
     <varlistentry>
      <term><parameter>formatter</parameter></term>
      <listitem>
-      <para>
-       The formatter resource      
-      </para>
+      <simpara>
+       The <classname>IntlDateFormatter</classname> object.
+      </simpara>
      </listitem>
     </varlistentry>
    </variablelist>
@@ -45,13 +45,18 @@
  
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <para>
+  <simpara>
    The <link linkend="intl.intldateformatter-constants.calendartypes">calendar
-   type</link> being used by the formatter. Either
-   <constant>IntlDateFormatter::TRADITIONAL</constant> or
-   <constant>IntlDateFormatter::GREGORIAN</constant>.
-   Returns &false; on failure.
-  </para>
+   type</link> being used by the formatter:
+   <constant>IntlDateFormatter::TRADITIONAL</constant>,
+   <constant>IntlDateFormatter::GREGORIAN</constant> or, as of PHP 8.6.0,
+   <constant>IntlDateFormatter::PROLEPTIC_GREGORIAN</constant>.
+   Returns &false; if the formatter was given an
+   <classname>IntlCalendar</classname> object, even a Gregorian one.
+   <methodname>IntlDateFormatter::getCalendarObject</methodname> gives the
+   calendar in this case, and also the one that
+   <constant>IntlDateFormatter::TRADITIONAL</constant> stands for.
+  </simpara>
  </refsect1>
  
  <refsect1 role="examples">
@@ -68,9 +73,9 @@ $fmt = datefmt_create(
     'America/Los_Angeles',
     IntlDateFormatter::GREGORIAN
 );
-echo 'calendar of the formatter is : ' . datefmt_get_calendar($fmt);
+echo 'calendar of the formatter is : ' . datefmt_get_calendar($fmt) . "\n";
 datefmt_set_calendar($fmt, IntlDateFormatter::TRADITIONAL);
-echo 'Now calendar of the formatter is : ' . datefmt_get_calendar($fmt);
+echo 'Now calendar of the formatter is : ' . datefmt_get_calendar($fmt) . "\n";
 ?>
 ]]>
     </programlisting>
@@ -87,9 +92,9 @@ $fmt = new IntlDateFormatter(
     'America/Los_Angeles',
     IntlDateFormatter::GREGORIAN
 );
-echo 'calendar of the formatter is : ' . $fmt->getCalendar();
+echo 'calendar of the formatter is : ' . $fmt->getCalendar() . "\n";
 $fmt->setCalendar(IntlDateFormatter::TRADITIONAL);
-echo 'Now calendar of the formatter is : ' . $fmt->getCalendar();
+echo 'Now calendar of the formatter is : ' . $fmt->getCalendar() . "\n";
 
 ?>
 ]]>

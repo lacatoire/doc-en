@@ -38,9 +38,9 @@
    <varlistentry>
     <term><parameter>formatter</parameter></term>
     <listitem>
-     <para>
-    The formatter resource.
-     </para>
+     <simpara>
+      The <classname>IntlDateFormatter</classname> object.
+     </simpara>
     </listitem>
    </varlistentry>
    <varlistentry>
@@ -69,6 +69,13 @@
    Throws an <exceptionname>IntlException</exceptionname> if
    <parameter>timezone</parameter> is not a valid time zone identifier or is
    an <classname>IntlTimeZone</classname> that was not properly constructed.
+  </simpara>
+  <simpara>
+   If ICU does not know the time zone of a <classname>DateTimeZone</classname>,
+   such as <literal>EDT</literal> or the <literal>Z</literal> of a date string,
+   no exception is thrown unless
+   <link linkend="ini.intl.use-exceptions">intl.use_exceptions</link> is
+   enabled: &false; is returned and the formatter keeps its previous time zone.
   </simpara>
  </refsect1>
 

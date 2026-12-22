@@ -34,9 +34,9 @@
     <varlistentry>
      <term><parameter>formatter</parameter></term>
      <listitem>
-      <para>
-       The formatter resource.
-      </para>
+      <simpara>
+       The <classname>IntlDateFormatter</classname> object.
+      </simpara>
      </listitem>
     </varlistentry>
    </variablelist>
@@ -66,8 +66,8 @@ $fmt = datefmt_create(
     'America/Los_Angeles',
     IntlDateFormatter::GREGORIAN
 );
-echo 'datetype of the formatter is : ' . datefmt_get_datetype($fmt);
-echo 'First Formatted output with datetype is ' . datefmt_format($fmt, 0);
+echo 'datetype of the formatter is : ' . datefmt_get_datetype($fmt) . "\n";
+echo 'First Formatted output with datetype is ' . datefmt_format($fmt, 0) . "\n";
 
 $fmt = datefmt_create(
     'en_US',
@@ -76,8 +76,8 @@ $fmt = datefmt_create(
     'America/Los_Angeles',
     IntlDateFormatter::GREGORIAN
 );
-echo 'Now datetype of the formatter is : ' . datefmt_get_datetype($fmt);
-echo 'Second Formatted output with datetype is ' . datefmt_format($fmt, 0);
+echo 'Now datetype of the formatter is : ' . datefmt_get_datetype($fmt) . "\n";
+echo 'Second Formatted output with datetype is ' . datefmt_format($fmt, 0) . "\n";
 
 ?>
 ]]>
@@ -95,8 +95,8 @@ $fmt = new IntlDateFormatter(
     'America/Los_Angeles',
     IntlDateFormatter::GREGORIAN
 );
-echo 'datetype of the formatter is : ' . $fmt->getDateType();
-echo 'First Formatted output is ' . $fmt->format(0);
+echo 'datetype of the formatter is : ' . $fmt->getDateType() . "\n";
+echo 'First Formatted output is ' . $fmt->format(0) . "\n";
 $fmt = new IntlDateFormatter(
     'en_US',
     IntlDateFormatter::SHORT,
@@ -104,20 +104,20 @@ $fmt = new IntlDateFormatter(
     'America/Los_Angeles',
     IntlDateFormatter::GREGORIAN
 );
-echo 'Now datetype of the formatter is : ' . $fmt->getDateType();
-echo 'Second Formatted output is ' . $fmt->format(0);
+echo 'Now datetype of the formatter is : ' . $fmt->getDateType() . "\n";
+echo 'Second Formatted output is ' . $fmt->format(0) . "\n";
 
 ?>
 ]]>
     </programlisting>
    </example>
-     &example.outputs;
+     &example.outputs.similar;
      <screen>
          <![CDATA[
 datetype of the formatter is : 0
-First Formatted output is Wednesday, December 31, 1969 4:00:00 PM PT
-Now datetype of the formatter is : 2
-Second Formatted output is 12/31/69 4:00:00 PM PT
+First Formatted output is Wednesday, December 31, 1969 at 4:00:00 PM Pacific Standard Time
+Now datetype of the formatter is : 3
+Second Formatted output is 12/31/69, 4:00:00 PM Pacific Standard Time
 ]]>
      </screen>
  </refsect1>

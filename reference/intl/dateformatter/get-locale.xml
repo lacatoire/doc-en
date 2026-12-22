@@ -35,20 +35,24 @@
     <varlistentry>
      <term><parameter>formatter</parameter></term>
      <listitem>
-      <para>
-       The formatter resource      
-      </para>
+      <simpara>
+       The <classname>IntlDateFormatter</classname> object.
+      </simpara>
      </listitem>
     </varlistentry>
     <varlistentry>
      <term><parameter>type</parameter></term>
      <listitem>
-      <para>
-       You can choose between valid and actual locale (
-       <constant>Locale::VALID_LOCALE</constant>,
-       <constant>Locale::ACTUAL_LOCALE</constant>,
-       respectively). The default is the actual locale.
-      </para>
+      <simpara>
+       Whether to get the actual locale, with
+       <constant>Locale::ACTUAL_LOCALE</constant>, which is the default, or the
+       valid locale, with <constant>Locale::VALID_LOCALE</constant>. The actual
+       locale is the one the date and time patterns come from, which can be a
+       parent of the requested locale. The valid locale is the most specific
+       locale supported by ICU for the requested one. For example, a formatter
+       created with <literal>de_AT</literal> can have <literal>de</literal> as its
+       actual locale and <literal>de_AT</literal> as its valid locale.
+      </simpara>
      </listitem>
     </varlistentry>
    </variablelist>
@@ -77,8 +81,8 @@ $fmt = datefmt_create(
     'America/Los_Angeles',
     IntlDateFormatter::GREGORIAN
 );
-echo 'locale of the formatter is : ' . datefmt_get_locale($fmt);
-echo 'First Formatted output is ' . datefmt_format($fmt, 0);
+echo 'locale of the formatter is : ' . datefmt_get_locale($fmt) . "\n";
+echo 'First Formatted output is ' . datefmt_format($fmt, 0) . "\n";
 
 $fmt = datefmt_create(
     'de-DE',
@@ -87,8 +91,8 @@ $fmt = datefmt_create(
     'America/Los_Angeles',
     IntlDateFormatter::GREGORIAN
 );
-echo 'locale of the formatter is : ' . datefmt_get_locale($fmt);
-echo 'Second Formatted output is ' . datefmt_format($fmt, 0);
+echo 'locale of the formatter is : ' . datefmt_get_locale($fmt) . "\n";
+echo 'Second Formatted output is ' . datefmt_format($fmt, 0) . "\n";
 
 ?>
 ]]>
@@ -106,8 +110,8 @@ $fmt = new IntlDateFormatter(
     'America/Los_Angeles',
     IntlDateFormatter::GREGORIAN
 );
-echo 'locale of the formatter is : ' . $fmt->getLocale();
-echo 'First Formatted output is ' . $fmt->format(0);
+echo 'locale of the formatter is : ' . $fmt->getLocale() . "\n";
+echo 'First Formatted output is ' . $fmt->format(0) . "\n";
 
 $fmt = new IntlDateFormatter(
     'de-DE',
@@ -116,20 +120,20 @@ $fmt = new IntlDateFormatter(
     'America/Los_Angeles',
     IntlDateFormatter::GREGORIAN
 );
-echo 'locale of the formatter is : ' . $fmt->getLocale();
-echo 'Second Formatted output is ' . $fmt->format(0);
+echo 'locale of the formatter is : ' . $fmt->getLocale() . "\n";
+echo 'Second Formatted output is ' . $fmt->format(0) . "\n";
 
 ?>
 ]]>
     </programlisting>
   </example>
-  &example.outputs;
+  &example.outputs.similar;
   <screen>
 <![CDATA[
 locale of the formatter is : en
-First Formatted output is Wednesday, December 31, 1969 4:00:00 PM PT
+First Formatted output is Wednesday, December 31, 1969 at 4:00:00 PM Pacific Standard Time
 locale of the formatter is : de
-Second Formatted output is Mittwoch, 31. Dezember 1969 16:00 Uhr GMT-08:00
+Second Formatted output is Mittwoch, 31. Dezember 1969 um 16:00:00 Nordamerikanische Westküsten-Normalzeit
 ]]>
   </screen>
  </refsect1>

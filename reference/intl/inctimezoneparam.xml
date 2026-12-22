@@ -16,11 +16,15 @@ xmlns:xlink="http://www.w3.org/1999/xlink">
   </para>
  </listitem>
  <listitem>
-  <para>
+  <simpara>
    A <classname>DateTimeZone</classname>. Its identifier will be extracted
    and an ICU timezone object will be created; the timezone will be backed
-   by ICUʼs database, not PHPʼs.
-  </para>
+   by ICUʼs database, not PHPʼs. If the timezone is an abbreviation, ICU may
+   not know it, for example <literal>EDT</literal>, or may read it as another
+   timezone, for example <literal>BST</literal> as
+   <literal>Asia/Dhaka</literal>: an identifier such as
+   <literal>Europe/London</literal> is safer.
+  </simpara>
  </listitem>
  <listitem>
   <para>

@@ -46,6 +46,16 @@
   </simplelist>
  </sect2>
 
+ <sect2 xml:id="migration86.constants.intl">
+  <title>Intl</title>
+
+  <simplelist>
+   <member>
+    <constant>IntlDateFormatter::PROLEPTIC_GREGORIAN</constant>
+   </member>
+  </simplelist>
+ </sect2>
+
  <sect2 xml:id="migration86.constants.mysqli">
   <title>MySQLi</title>
 

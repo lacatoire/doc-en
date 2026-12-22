@@ -34,9 +34,9 @@
     <varlistentry>
      <term><parameter>formatter</parameter></term>
      <listitem>
-      <para>
-       The formatter resource.      
-      </para>
+      <simpara>
+       The <classname>IntlDateFormatter</classname> object.
+      </simpara>
      </listitem>
     </varlistentry>
    </variablelist>
@@ -66,11 +66,11 @@ $fmt = datefmt_create(
     IntlDateFormatter::GREGORIAN,
     'MM/dd/yyyy'
 );
-echo 'pattern of the formatter is : ' . datefmt_get_pattern($fmt);
-echo 'First Formatted output with pattern is ' . datefmt_format($fmt, 0);
-datefmt_set_pattern($fmt,'yyyymmdd hh:mm:ss z');
-echo 'Now pattern of the formatter is : ' . datefmt_get_pattern($fmt);
-echo 'Second Formatted output with pattern is ' . datefmt_format($fmt, 0);
+echo 'pattern of the formatter is : ' . datefmt_get_pattern($fmt) . "\n";
+echo 'First Formatted output with pattern is ' . datefmt_format($fmt, 0) . "\n";
+datefmt_set_pattern($fmt,'yyyyMMdd hh:mm:ss z');
+echo 'Now pattern of the formatter is : ' . datefmt_get_pattern($fmt) . "\n";
+echo 'Second Formatted output with pattern is ' . datefmt_format($fmt, 0) . "\n";
 
 ?>
 ]]>
@@ -89,11 +89,11 @@ $fmt = new IntlDateFormatter(
     IntlDateFormatter::GREGORIAN,
     'MM/dd/yyyy'
 );
-echo 'pattern of the formatter is : ' . $fmt->getPattern();
-echo 'First Formatted output is ' . $fmt->format(0);
-$fmt->setPattern('yyyymmdd hh:mm:ss z');
-echo 'Now pattern of the formatter is : ' . $fmt->getPattern();
-echo 'Second Formatted output is ' . $fmt->format(0);
+echo 'pattern of the formatter is : ' . $fmt->getPattern() . "\n";
+echo 'First Formatted output is ' . $fmt->format(0) . "\n";
+$fmt->setPattern('yyyyMMdd hh:mm:ss z');
+echo 'Now pattern of the formatter is : ' . $fmt->getPattern() . "\n";
+echo 'Second Formatted output is ' . $fmt->format(0) . "\n";
 ?>
 ]]>
     </programlisting>
@@ -103,8 +103,8 @@ echo 'Second Formatted output is ' . $fmt->format(0);
 <![CDATA[
 pattern of the formatter is : MM/dd/yyyy
 First Formatted output is 12/31/1969
-Now pattern of the formatter is : yyyymmdd hh:mm:ss z
-Second Formatted output is 19690031 04:00:00 PST
+Now pattern of the formatter is : yyyyMMdd hh:mm:ss z
+Second Formatted output is 19691231 04:00:00 PST
 ]]>
   </screen>
  </refsect1>

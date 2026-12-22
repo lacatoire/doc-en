@@ -126,6 +126,14 @@
        also the timezone used.
       </para>
       <simpara>
+       An <classname>IntlCalendar</classname> object also provides the first day
+       of the week and the minimal number of days in the first week, on which
+       the week numbers depend. However, the pattern of the date and time styles
+       always comes from the calendar of the locale. To get the pattern of
+       another calendar, for example with its era, use the
+       <literal>calendar</literal> keyword of the locale.
+      </simpara>
+      <simpara>
        <constant>IntlDateFormatter::GREGORIAN</constant> always uses the
        Gregorian calendar, even if the locale has a <literal>calendar</literal>
        keyword. <constant>IntlDateFormatter::TRADITIONAL</constant> uses the
@@ -145,8 +153,18 @@
       <simpara>
        Optional pattern to use when formatting or parsing. If given, it is used
        instead of the format determined by <parameter>dateType</parameter> and
-       <parameter>timeType</parameter>.
+       <parameter>timeType</parameter>. It is ignored if
+       <parameter>dateType</parameter> is one of the
+       <constant>IntlDateFormatter::RELATIVE_FULL</constant>,
+       <constant>IntlDateFormatter::RELATIVE_LONG</constant>,
+       <constant>IntlDateFormatter::RELATIVE_MEDIUM</constant> or
+       <constant>IntlDateFormatter::RELATIVE_SHORT</constant> constants, unless
+       <parameter>timeType</parameter> is
+       <constant>IntlDateFormatter::PATTERN</constant>.
        Possible patterns are documented at <link xlink:href="&url.icu.datepattern;">&url.icu.datepattern;</link>.
+       The letters are those of ICU, not those of <function>date</function>: for
+       example, <literal>m</literal> stands for the minutes and
+       <literal>Y</literal> for the week-based year.
       </simpara>
       <simpara>
        A pattern holds no time zone: the time it shows, and the name shown by
@@ -174,6 +192,15 @@
    A <exceptionname>ValueError</exceptionname> is thrown if
    <parameter>locale</parameter> is invalid.
   </simpara>
+  <simpara>
+   Throws an <exceptionname>IntlException</exceptionname> if
+   <parameter>timezone</parameter> is a <type>string</type> that is not a valid
+   time zone identifier.
+  </simpara>
+  <simpara>
+   When invoked as constructor, an
+   <exceptionname>IntlException</exceptionname> is thrown on any other failure.
+  </simpara>
  </refsect1>
 
  <refsect1 role="changelog">
@@ -188,6 +215,15 @@
       </row>
      </thead>
      <tbody>
+      <row>
+       <entry>8.5.0</entry>
+       <entry>
+        An <exceptionname>IntlException</exceptionname> is now thrown, regardless of
+        <link linkend="ini.intl.use-exceptions">intl.use_exceptions</link>, when
+        <parameter>timezone</parameter> is not a valid time zone identifier;
+        previously &null; was returned unless exceptions were enabled.
+       </entry>
+      </row>
       <row>
        <entry>8.4.0</entry>
        <entry>
@@ -221,17 +257,17 @@
 <?php
 $fmt = datefmt_create( "en_US" ,IntlDateFormatter::FULL, IntlDateFormatter::FULL,
     'America/Los_Angeles', IntlDateFormatter::GREGORIAN  );
-echo "First Formatted output is ".datefmt_format( $fmt , 0);
+echo "First Formatted output is ".datefmt_format( $fmt , 0) . "\n";
 $fmt = datefmt_create( "de-DE" ,IntlDateFormatter::FULL, IntlDateFormatter::FULL,
     'America/Los_Angeles',IntlDateFormatter::GREGORIAN  );
-echo "Second Formatted output is ".datefmt_format( $fmt , 0);
+echo "Second Formatted output is ".datefmt_format( $fmt , 0) . "\n";
 
 $fmt = datefmt_create( "en_US" ,IntlDateFormatter::FULL, IntlDateFormatter::FULL,
      'America/Los_Angeles',IntlDateFormatter::GREGORIAN  ,"MM/dd/yyyy");
-echo "First Formatted output with pattern is ".datefmt_format( $fmt , 0);
+echo "First Formatted output with pattern is ".datefmt_format( $fmt , 0) . "\n";
 $fmt = datefmt_create( "de-DE" ,IntlDateFormatter::FULL, IntlDateFormatter::FULL,
      'America/Los_Angeles',IntlDateFormatter::GREGORIAN  ,"MM/dd/yyyy");
-echo "Second Formatted output with pattern is ".datefmt_format( $fmt , 0);
+echo "Second Formatted output with pattern is ".datefmt_format( $fmt , 0) . "\n";
 ?>
 ]]>
    </programlisting>
@@ -243,21 +279,30 @@ echo "Second Formatted output with pattern is ".datefmt_format( $fmt , 0);
 <?php
 $fmt = new IntlDateFormatter( "en_US" ,IntlDateFormatter::FULL, IntlDateFormatter::FULL,
     'America/Los_Angeles',IntlDateFormatter::GREGORIAN  );
-echo "First Formatted output is ".$fmt->format(0);
+echo "First Formatted output is ".$fmt->format(0) . "\n";
 $fmt = new IntlDateFormatter( "de-DE" ,IntlDateFormatter::FULL, IntlDateFormatter::FULL,
     'America/Los_Angeles',IntlDateFormatter::GREGORIAN  );
-echo "Second Formatted output is ".$fmt->format(0);
+echo "Second Formatted output is ".$fmt->format(0) . "\n";
 
 $fmt = new IntlDateFormatter( "en_US" ,IntlDateFormatter::FULL, IntlDateFormatter::FULL,
      'America/Los_Angeles',IntlDateFormatter::GREGORIAN  ,"MM/dd/yyyy");
-echo "First Formatted output with pattern is ".$fmt->format(0);
+echo "First Formatted output with pattern is ".$fmt->format(0) . "\n";
 $fmt = new IntlDateFormatter( "de-DE" ,IntlDateFormatter::FULL, IntlDateFormatter::FULL,
       'America/Los_Angeles',IntlDateFormatter::GREGORIAN , "MM/dd/yyyy");
-echo "Second Formatted output with pattern is ".$fmt->format(0);
+echo "Second Formatted output with pattern is ".$fmt->format(0) . "\n";
 ?>
 ]]>
    </programlisting>
   </example>
+  &example.outputs.similar;
+  <screen>
+<![CDATA[
+First Formatted output is Wednesday, December 31, 1969 at 4:00:00 PM Pacific Standard Time
+Second Formatted output is Mittwoch, 31. Dezember 1969 um 16:00:00 Nordamerikanische Westküsten-Normalzeit
+First Formatted output with pattern is 12/31/1969
+Second Formatted output with pattern is 12/31/1969
+         ]]>
+  </screen>
    <example>
     <title>Example of invalid locale handling</title>
     <programlisting role="php">
@@ -278,15 +323,6 @@ try {
 ]]>
     </programlisting>
    </example>
-  &example.outputs;
-  <screen>
-<![CDATA[
-First Formatted output is Wednesday, December 31, 1969 4:00:00 PM PT
-Second Formatted output is Mittwoch, 31. Dezember 1969 16:00 Uhr GMT-08:00
-First Formatted output with pattern is 12/31/1969
-Second Formatted output with pattern is 12/31/1969
-         ]]>
-  </screen>
   <example>
    <title>Calendar of the locale and time zone with a pattern</title>
    <programlisting role="php">

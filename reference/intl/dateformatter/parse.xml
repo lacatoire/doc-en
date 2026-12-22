@@ -28,7 +28,14 @@
   <para>
    Converts <parameter>string</parameter> to an incremental time value, starting at 
    <parameter>offset</parameter> and consuming as much of the input value as possible.
-  </para> 
+  </para>
+  <simpara>
+   The parse succeeds even if some text is left after the date, and also if the
+   parser is <link linkend="intldateformatter.setlenient">strict</link>: with the
+   pattern <literal>yyyy-MM-dd</literal>, <literal>2024-07-1x</literal> gives July
+   1st. To detect it, compare <parameter>offset</parameter> with
+   <literal>strlen($string)</literal> after the call.
+  </simpara>
   </refsect1>
 
  <refsect1 role="parameters">
@@ -55,7 +62,7 @@
      <term><parameter>offset</parameter></term>
      <listitem>
       <simpara>
-       Position at which to start the parsing in <parameter>string</parameter>
+       Position, in bytes, at which to start the parsing in <parameter>string</parameter>
        (zero-based).
        On return, <parameter>offset</parameter> holds the position at which
        parsing ended, whether or not the parse succeeded.
@@ -77,6 +84,30 @@
   </para>
  </refsect1>
  
+ <refsect1 role="changelog">
+  &reftitle.changelog;
+  <informaltable>
+   <tgroup cols="2">
+    <thead>
+     <row>
+      <entry>&Version;</entry>
+      <entry>&Description;</entry>
+     </row>
+    </thead>
+    <tbody>
+     <row>
+      <entry>8.5.12, 8.4.27</entry>
+      <entry>
+       <parameter>offset</parameter> is now a number of bytes; previously, it was
+       a number of UTF-16 code units, which gave wrong results with non-ASCII
+       characters.
+      </entry>
+     </row>
+    </tbody>
+   </tgroup>
+  </informaltable>
+ </refsect1>
+
  <refsect1 role="examples">
   &reftitle.examples;
    <example>
@@ -91,7 +122,7 @@ $fmt = new IntlDateFormatter(
     'America/Los_Angeles',
     IntlDateFormatter::GREGORIAN
 );
-echo 'First parsed output is ' . $fmt->parse('Wednesday, December 20, 1989 4:00:00 PM PT');
+echo 'First parsed output is ' . $fmt->parse('Wednesday, December 20, 1989 at 4:00:00 PM Pacific Standard Time') . "\n";
 $fmt = new IntlDateFormatter(
     'de-DE',
     IntlDateFormatter::FULL,
@@ -99,6 +130,7 @@ $fmt = new IntlDateFormatter(
     'America/Los_Angeles',
     IntlDateFormatter::GREGORIAN
 );
+echo 'Second parsed output is ' . $fmt->parse('Mittwoch, 20. Dezember 1989 um 16:00:00 GMT-08:00');
 ?>
 ]]>
     </programlisting>
@@ -115,7 +147,7 @@ $fmt = datefmt_create(
     'America/Los_Angeles',
     IntlDateFormatter::GREGORIAN
 );
-echo 'First parsed output is ' . datefmt_parse($fmt, 'Wednesday, December 20, 1989 4:00:00 PM PT');
+echo 'First parsed output is ' . datefmt_parse($fmt, 'Wednesday, December 20, 1989 at 4:00:00 PM Pacific Standard Time') . "\n";
 $fmt = datefmt_create(
     'de-DE',
     IntlDateFormatter::FULL,
@@ -123,7 +155,7 @@ $fmt = datefmt_create(
     'America/Los_Angeles',
     IntlDateFormatter::GREGORIAN
 );
-echo 'Second parsed output is ' . datefmt_parse($fmt, 'Mittwoch, 20. Dezember 1989 16:00 Uhr GMT-08:00');
+echo 'Second parsed output is ' . datefmt_parse($fmt, 'Mittwoch, 20. Dezember 1989 um 16:00:00 GMT-08:00');
 ?>
 ]]>
     </programlisting>

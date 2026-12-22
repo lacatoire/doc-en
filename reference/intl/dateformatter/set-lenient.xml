@@ -35,6 +35,25 @@
    <methodname>IntlDateFormatter::setCalendar</methodname>, which replaces the
    calendar used to check out-of-range values.
   </simpara>
+  <simpara>
+   A strict parser does not require an exact match. With the pattern
+   <literal>yyyy-MM-dd</literal>, it accepts <literal>2024-2-3</literal>, and
+   also <literal>24-02-03</literal>, read as the year 24. It also accepts a day of
+   the week that does not match the date. To accept exact matches only, format the
+   result again and compare it with the input.
+  </simpara>
+  <simpara>
+   A strict parser also rejects a local time skipped by a daylight saving time
+   change. If the pattern has no time, midnight is used, so a valid date can be
+   rejected in a time zone where the change takes place at midnight, such as
+   <literal>Africa/Cairo</literal>. Using the <literal>UTC</literal> time zone
+   avoids this.
+  </simpara>
+  <simpara>
+   The leniency also applies to <methodname>IntlDateFormatter::format</methodname>
+   when it is given an <type>array</type>: a strict formatter returns &false; for
+   an invalid date, such as February 30.
+  </simpara>
   </refsect1>
 
  <refsect1 role="parameters">
@@ -44,7 +63,7 @@
     <term><parameter>formatter</parameter></term>
     <listitem>
      <simpara>
-      The formatter resource
+      The <classname>IntlDateFormatter</classname> object.
      </simpara>
     </listitem>
    </varlistentry>
@@ -89,7 +108,7 @@ if ($fmt->isLenient()) {
     echo 'FALSE';
 }
 datefmt_parse($fmt, '35/13/1971');
-echo "\n Trying to do parse('35/13/1971').\nResult is : " . datefmt_parse($fmt, '35/13/1971');
+echo "\nTrying to do parse('35/13/1971').\nResult is : " . datefmt_parse($fmt, '35/13/1971');
 if (intl_get_error_code() != 0) {
     echo "\nError_msg is : " . intl_get_error_message();
     echo "\nError_code is : " . intl_get_error_code();
@@ -132,7 +151,7 @@ if ($fmt->isLenient()) {
     echo 'FALSE';
 }
 $fmt->parse('35/13/1971');
-echo "\n Trying to do parse('35/13/1971').\nResult is : " . $fmt->parse('35/13/1971');
+echo "\nTrying to do parse('35/13/1971').\nResult is : " . $fmt->parse('35/13/1971');
 if (intl_get_error_code() != 0) {
     echo "\nError_msg is : " . intl_get_error_message();
     echo "\nError_code is : " . intl_get_error_code();
@@ -146,7 +165,7 @@ if ($fmt->isLenient()) {
     echo 'FALSE';
 }
 $fmt->parse('35/13/1971');
-echo "\n Trying to do parse('35/13/1971').\nResult is : " . $fmt->parse('35/13/1971');
+echo "\nTrying to do parse('35/13/1971').\nResult is : " . $fmt->parse('35/13/1971');
 if (intl_get_error_code() != 0) {
     echo "\nError_msg is : " . intl_get_error_message();
     echo "\nError_code is : " . intl_get_error_code();
@@ -156,7 +175,7 @@ if (intl_get_error_code() != 0) {
 ]]>
     </programlisting>
    </example>
-     &example.outputs;
+     &example.outputs.similar;
      <screen>
          <![CDATA[
 lenient of the formatter is : TRUE
@@ -165,7 +184,7 @@ Result is : 66038400
 Now lenient of the formatter is : FALSE
 Trying to do parse('35/13/1971').
 Result is : 
-Error_msg is : Date parsing failed: U_PARSE_ERROR
+Error_msg is : IntlDateFormatter::parse(): Date parsing failed: U_PARSE_ERROR
 Error_code is : 9
 
 ]]>

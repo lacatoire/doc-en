@@ -40,6 +40,15 @@
    identifier used in <classname>DateTime</classname> objects must therefore
    also exist in ICU's database.
   </para>
+  <simpara>
+   If the timezone of a <classname>DateTimeInterface</classname> object is an
+   abbreviation, only its text is given to ICU, not its offset. ICU may read it as
+   another timezone, for example <literal>BST</literal> as
+   <literal>Asia/Dhaka</literal>, and then the hour is wrong, or not know it, for
+   example <literal>EDT</literal>, and then &false; is returned. Calling
+   <methodname>DateTime::setTimezone</methodname> with an identifier such as
+   <literal>Europe/London</literal> beforehand avoids this.
+  </simpara>
   
  </refsect1>
  
@@ -59,19 +68,22 @@
    <varlistentry>
     <term><parameter>format</parameter></term>
     <listitem>
-     <para>
+     <simpara>
       How to format the date/time. This can either be an <type>array</type> with
       two elements (first the date style, then the time style, these being one
       of the constants <constant>IntlDateFormatter::NONE</constant>,
       <constant>IntlDateFormatter::SHORT</constant>,
       <constant>IntlDateFormatter::MEDIUM</constant>,
       <constant>IntlDateFormatter::LONG</constant>,
-      <constant>IntlDateFormatter::FULL</constant>), an <type>int</type> with
+      <constant>IntlDateFormatter::FULL</constant> or, for the date style, one of
+      the <link linkend="intldateformatter.constants.relative-full">relative
+      styles</link>), an <type>int</type> with
       the value of one of these constants (in which case it will be used both
       for the time and the date) or a <type>string</type> with the format
       described in <link xlink:href="&url.icu.dateformat2;">the ICU
-      documentation</link>. If &null;, the default style will be used.
-     </para>
+      documentation</link>. If &null;,
+      <constant>IntlDateFormatter::MEDIUM</constant> is used for both.
+     </simpara>
     </listitem>
    </varlistentry>
    <varlistentry>
@@ -81,6 +93,14 @@
       The locale to use, or &null; to use the <link
       linkend="ini.intl.default-locale">default one</link>.
      </para>
+     <simpara>
+      With a pattern or a style that is not relative, a
+      <classname>DateTimeInterface</classname> object is formatted in the
+      Gregorian calendar, even if the locale has another one, whereas an
+      <classname>IntlCalendar</classname> object is formatted in its own calendar.
+      To use the calendar of a locale, create the object with
+      <methodname>IntlCalendar::fromDateTime</methodname>.
+     </simpara>
     </listitem>
    </varlistentry>
   </variablelist>
@@ -135,19 +155,19 @@ echo "with DateTime:\n\t",
 
 ]]>
     </programlisting>
-    &example.outputs;
+    &example.outputs.similar;
     <screen>
 <![CDATA[
 default:
-    6 juin 2013 17:05:06
+    6 juin 2013, 17:05:06
 long $format (full):
-    jeudi 6 juin 2013 17:05:06 heure d’été irlandaise
+    jeudi 6 juin 2013 à 17:05:06 heure d’été irlandaise
 array $format (none, full):
     17:05:06 heure d’été irlandaise
 string $format (d 'of' MMMM y):
     6 of June 2013
 with DateTime:
-    lunes, 9 de septiembre de 2013 09:09:09 Hora de verano de Europa central
+    lunes, 9 de septiembre de 2013, 9:09:09 (hora de verano de Europa central)
 
 ]]>
     </screen>
