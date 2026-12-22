@@ -86,8 +86,19 @@
  <refsect1 role="errors">
   &reftitle.errors;
   <simpara>
+   Throws an <exceptionname>ArgumentCountError</exceptionname> if the
+   <parameter>callback</parameter> function requires more than 2 parameters
+   (the value and key of the array member), or more than 3 parameters if
+   <parameter>arg</parameter> is also passed.
+  </simpara>
+  <simpara>
    Throws an <exceptionname>Error</exceptionname> if a recursive array is
    encountered.
+  </simpara>
+  <simpara>
+   Throws a <exceptionname>TypeError</exceptionname> if
+   <parameter>callback</parameter> replaces the array or object currently
+   being iterated with a value that is neither an array nor an object.
   </simpara>
  </refsect1>
 
