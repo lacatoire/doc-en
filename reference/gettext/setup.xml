@@ -7,10 +7,11 @@
  <!-- {{{ Requirements -->
  <section xml:id="gettext.requirements">
   &reftitle.required;
-  <para>
-   To use these functions you must download and install the GNU gettext
-   package from <link xlink:href="&url.gettext;">&url.gettext;</link>
-  </para>
+  <simpara>
+   Nothing else is needed if the C library of the system provides the gettext
+   functions, as the GNU C library does. Otherwise, the GNU gettext package
+   from <link xlink:href="&url.gettext;">&url.gettext;</link> must be installed.
+  </simpara>
  </section>
  <!-- }}} -->
 
