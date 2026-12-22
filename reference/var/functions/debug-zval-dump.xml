@@ -169,9 +169,11 @@ string(11) "Hello World" refcount(2)
    <para>
     Further complications arise because of optimisations made in the engine for
     different data types. Some types such as integers do not use "copy on write",
-    so do not show a refcount at all. In other cases, the refcount shows extra
-    copies used internally, such as when a literal string or array is stored as
-    part of a code instruction.
+    so do not show a refcount at all. Literal strings are shown as
+    <literal>interned</literal> instead of with a refcount, and so are literal
+    arrays once <link linkend="book.opcache">OPcache</link> has cached the
+    script. Otherwise, the refcount of a literal array shows extra copies used
+    internally, as it is stored as part of a code instruction.
    </para>
   </note>
  </refsect1>
