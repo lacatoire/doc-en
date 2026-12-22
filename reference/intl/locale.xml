@@ -40,7 +40,12 @@
     locale used by ICU.
    </simpara>
    <simpara>
-    The null or empty string obtains the "root" locale. The "root" locale is
+    Where a locale argument accepts &null;, it stands for the
+    <link linkend="ini.intl.default-locale">default locale</link>. The effect
+    of an empty string depends on the class: for example,
+    <methodname>IntlDateFormatter::formatObject</methodname> uses the "root"
+    locale, but the <classname>IntlDateFormatter</classname> constructor uses
+    the default locale. The "root" locale is
     equivalent to "en_US_POSIX" in CLDR. Language tags (and thus locale
     identifiers) are case insensitive. There exists a canonicalization
     function to make case match the specification.
