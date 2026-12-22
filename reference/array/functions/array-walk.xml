@@ -130,15 +130,6 @@
      </row>
      &return.type.true;
      <row>
-      <entry>7.1.0</entry>
-      <entry>
-       Throws a <exceptionname>TypeError</exceptionname> if
-       <parameter>callback</parameter> replaces the array or object
-       currently being iterated with a value that is neither an array
-       nor an object.
-      </entry>
-     </row>
-     <row>
       <entry>8.0.0</entry>
       <entry>
        If <parameter>callback</parameter> expects the second or third parameter to be passed
