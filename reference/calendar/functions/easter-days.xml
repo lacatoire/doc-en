@@ -18,12 +18,12 @@
    for a given year. If no year is specified, the current year is
    assumed.
   </para>
-  <para>
+  <simpara>
    This function can be used instead of
    <function>easter_date</function> to calculate Easter for years
-   which fall outside the range of Unix timestamps (i.e. before 1970
-   or after 2037).
-  </para>
+   which it does not support (i.e. before 1970, or after 2037 on 32-bit
+   systems).
+  </simpara>
   <para>
    The date of Easter Day was defined by the Council of Nicaea in
    AD325 as the Sunday after the first full moon which falls on or
@@ -57,12 +57,12 @@
     <varlistentry>
      <term><parameter>mode</parameter></term>
      <listitem>
-      <para>
+      <simpara>
        Allows Easter dates to be calculated based
-       on the Gregorian calendar during the years 1582 - 1752 when set to
+       on the Gregorian calendar during the years 1583 - 1752 when set to
        <constant>CAL_EASTER_ROMAN</constant>. See the <link linkend="calendar.constants">calendar constants</link> for more valid
        constants.      
-       </para>
+       </simpara>
      </listitem>
     </varlistentry>  
    </variablelist>
@@ -71,10 +71,11 @@
 
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <para>
+  <simpara>
    The number of days after March 21st that the Easter Sunday
-   is in the given <parameter>year</parameter>.
-  </para>
+   is in the given <parameter>year</parameter>. If Easter is calculated
+   according to the Julian calendar, March 21st is a date of that calendar too.
+  </simpara>
  </refsect1>
 
  <refsect1 role="errors">
