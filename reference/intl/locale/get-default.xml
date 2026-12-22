@@ -23,11 +23,19 @@
    <type>string</type><methodname>locale_get_default</methodname>
    <void/>
   </methodsynopsis>
-  <para>
-   Gets the default locale value. At the PHP initialization this value is set
-   to 'intl.default_locale' value from &php.ini; if that value exists or 
-   from ICU's function uloc_getDefault().
-  </para>
+  <simpara>
+   Gets the default locale value: that of
+   <link linkend="ini.intl.default-locale">intl.default_locale</link> if it is
+   set, otherwise the default locale of ICU, given by its function
+   uloc_getDefault().
+  </simpara>
+  <simpara>
+   ICU reads its default locale from the environment the first time it is
+   needed, and keeps it for the lifetime of the process, thus also for the
+   following requests served by this process. Setting
+   <link linkend="ini.intl.default-locale">intl.default_locale</link> avoids
+   depending on the environment.
+  </simpara>
  </refsect1>
 
  <refsect1 role="parameters">
