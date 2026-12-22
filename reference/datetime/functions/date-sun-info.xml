@@ -22,7 +22,9 @@
     <term><parameter>timestamp</parameter></term>
     <listitem>
      <simpara>
-      Unix timestamp.
+      Unix timestamp. Only its calendar date in the default timezone is used,
+      the time of day is ignored. See
+      <function>date_default_timezone_set</function>.
      </simpara>
     </listitem>
    </varlistentry>
@@ -159,6 +161,14 @@
       </row>
      </thead>
      <tbody>
+      <row>
+       <entry>8.5.0, 8.4.8</entry>
+       <entry>
+        The <literal>sunrise</literal> and <literal>sunset</literal> times are
+        correct again. Previously, sunrise was a minute or more too early, and
+        sunset a minute or more too late.
+       </entry>
+      </row>
       <row>
        <entry>8.4.0, 8.3.14, 8.2.26</entry>
        <entry>
