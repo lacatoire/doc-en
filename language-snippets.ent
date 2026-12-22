@@ -1269,8 +1269,9 @@ words, it defaults to the value of <function>time</function>.
 </simpara></listitem></varlistentry>'>
 
 <!ENTITY date.datetime.description '<varlistentry xmlns="http://docbook.org/ns/docbook"><term><parameter>object</parameter></term>
-<listitem><simpara>Procedural style only: A <classname>DateTime</classname> object
-returned by <function>date_create</function></simpara></listitem></varlistentry>'>
+<listitem><simpara>Procedural style only: A <interfacename>DateTimeInterface</interfacename> object,
+such as one returned by <function>date_create</function> or
+<function>date_create_immutable</function></simpara></listitem></varlistentry>'>
 
 <!ENTITY date.datetime.description.modified '<varlistentry xmlns="http://docbook.org/ns/docbook"><term><parameter>object</parameter></term>
 <listitem><simpara>Procedural style only: A <classname>DateTime</classname> object

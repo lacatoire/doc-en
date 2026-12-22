@@ -36,7 +36,9 @@
 
  <refsect1 role="parameters">
   &reftitle.parameters;
-  &no.function.parameters;
+  <variablelist>
+   &date.datetime.description;
+  </variablelist>
  </refsect1>
 
  <refsect1 role="returnvalues">
@@ -57,6 +59,11 @@
    <methodname>DateTimeInterface::format</methodname> with the
    <literal>U</literal> format.
   </para>
+  <simpara>
+   Throws a <exceptionname>DateObjectError</exceptionname> if the object has
+   not been correctly initialized, for example when the constructor of a child
+   class does not call the parent constructor.
+  </simpara>
  </refsect1>
 
  <refsect1 role="changelog"><!-- {{{ -->
@@ -121,11 +128,11 @@ echo date_timestamp_get($date);
 ]]>
    </screen>
   </example>
-  <para>
+  <simpara>
    If you need to retrieve the timestamp with millisecond or
-   microsecond resolution, then you can use the
+   microsecond resolution, then you can add the fraction given by the
    <function>DateTimeInterface::format</function> function.
-  </para>
+  </simpara>
   <example>
    <title>Retrieving timestamp with milli and microsecond resolution</title>
    <para>&style.oop;</para>
@@ -133,8 +140,8 @@ echo date_timestamp_get($date);
 <![CDATA[
 <?php
 $date = new DateTimeImmutable();
-$milli = (int) $date->format('Uv'); // Timestamp in milliseconds
-$micro = (int) $date->format('Uu'); // Timestamp in microseconds
+$milli = $date->getTimestamp() * 1000 + (int) $date->format('v'); // Timestamp in milliseconds
+$micro = $date->getTimestamp() * 1000000 + (int) $date->format('u'); // Timestamp in microseconds
 
 echo $milli, "\n", $micro, "\n";
 ]]>
