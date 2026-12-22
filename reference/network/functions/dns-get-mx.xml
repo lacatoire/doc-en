@@ -65,11 +65,18 @@
   <note>
    <simpara>
     This function should not be used for the purposes of address
-    verification.  Only the mailexchangers found in DNS are returned,
-    however, according to <link xlink:href="&url.rfc;2821">RFC 2821</link>
+    verification.  Only the mailexchangers found in DNS are returned, in the
+    order of the DNS answer.
+    However, according to <link xlink:href="&url.rfc;5321">RFC 5321</link>
     when no mail exchangers are listed, <parameter>hostname</parameter>
     itself should be used as the only mail exchanger with a priority of
-    <literal>0</literal>.
+    <literal>0</literal>. This does not apply if &false; is returned because the
+    query failed or because the domain does not exist.
+   </simpara>
+   <simpara>
+    For a domain that does not accept mail
+    (<link xlink:href="&url.rfc;7505">RFC 7505</link>), &true; is returned and
+    the only host is an empty string.
    </simpara>
   </note>
  </refsect1>
