@@ -37,14 +37,14 @@
     <varlistentry>
      <term><parameter>extension_filename</parameter></term>
      <listitem>
-      <para>
-       This parameter is <emphasis>only</emphasis> the filename of the
-       extension to load which also depends on your platform. For example,
+      <simpara>
+       The name of the extension to load, such as <literal>sockets</literal>, or
+       its filename without any path, which depends on your platform. For example,
        the <link linkend="ref.sockets">sockets</link> extension (if compiled
        as a shared module, not the default!) would be called 
        <filename>sockets.so</filename> on Unix platforms whereas it is called
        <filename>php_sockets.dll</filename> on the Windows platform.
-      </para>
+      </simpara>
       <para>
        The directory where the extension is loaded from depends on your
        platform:
@@ -113,19 +113,14 @@
     <programlisting role="php">
 <![CDATA[
 <?php
-// Example loading an extension based on OS
-if (!extension_loaded('sqlite')) {
-    if (strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') {
-        dl('php_sqlite.dll');
-    } else {
-        dl('sqlite.so');
-    }
+// Loading an extension by its name, on any platform
+if (!extension_loaded('intl')) {
+    dl('intl');
 }
 
-// Or using PHP_SHLIB_SUFFIX constant
-if (!extension_loaded('sqlite')) {
-    $prefix = (PHP_SHLIB_SUFFIX === 'dll') ? 'php_' : '';
-    dl($prefix . 'sqlite.' . PHP_SHLIB_SUFFIX);
+// Loading an extension by its filename, based on OS
+if (!extension_loaded('sockets')) {
+    dl(PHP_OS_FAMILY === 'Windows' ? 'php_sockets.dll' : 'sockets.so');
 }
 ?>
 ]]>
