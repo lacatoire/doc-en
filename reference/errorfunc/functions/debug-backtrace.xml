@@ -64,22 +64,16 @@
              <entry><code>debug_backtrace(DEBUG_BACKTRACE_PROVIDE_OBJECT)</code></entry>
             </row>
             <row>
-             <entry><code>debug_backtrace(~DEBUG_BACKTRACE_PROVIDE_OBJECT)</code></entry>
-             <entry morerows="1" valign="middle">
+             <entry><code>debug_backtrace(0)</code></entry>
+             <entry valign="middle">
               Omits index <literal>"object"</literal> and populates index <literal>"args"</literal>.
              </entry>
             </row>
             <row>
-             <entry><code>debug_backtrace(0)</code></entry>
-            </row>
-            <row>
              <entry><code>debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS)</code></entry>
-             <entry morerows="1" valign="middle">
+             <entry valign="middle">
               Omits <emphasis>both</emphasis> index <literal>"object"</literal> <emphasis>and</emphasis> index <literal>"args"</literal>.
              </entry>
-            </row>
-            <row>
-             <entry><code>debug_backtrace(~DEBUG_BACKTRACE_PROVIDE_OBJECT | DEBUG_BACKTRACE_IGNORE_ARGS)</code></entry>
             </row>
             <row>
              <entry><code>debug_backtrace(DEBUG_BACKTRACE_PROVIDE_OBJECT|DEBUG_BACKTRACE_IGNORE_ARGS)</code></entry>
@@ -178,8 +172,11 @@
        <entry><type>array</type></entry>
        <entry>
         <simpara>
-         If inside a function, this lists the functions arguments. If
-         inside an included file, this lists the included file name(s). Unless <constant>DEBUG_BACKTRACE_IGNORE_ARGS</constant> is given.
+         For a function or method call, the arguments passed to it, unless
+         <constant>DEBUG_BACKTRACE_IGNORE_ARGS</constant> is given. For an
+         included file, the name of that file, whatever the options. This
+         element is missing from the frame of an included file which calls
+         <function>debug_backtrace</function> itself.
         </simpara>
         <simpara>
          Any argument declared with the
@@ -194,39 +191,6 @@
     </tgroup>
    </table>
   </para>
- </refsect1>
-
- <refsect1 role="changelog">
-  &reftitle.changelog;
-  <informaltable>
-   <tgroup cols="2">
-    <thead>
-     <row>
-      <entry>&Version;</entry>
-      <entry>&Description;</entry>
-     </row>
-    </thead>
-    <tbody>
-     <row>
-      <entry>8.2.0</entry>
-      <entry>
-       Arguments declared with the
-       <classname>SensitiveParameter</classname> attribute are replaced by a
-       <classname>SensitiveParameterValue</classname> object in
-       <literal>"args"</literal>.
-      </entry>
-     </row>
-     <row>
-      <entry>8.0.0</entry>
-      <entry>
-       The arguments listed in <literal>"args"</literal> are no longer
-       references, even when the corresponding parameter is passed by
-       reference.
-      </entry>
-     </row>
-    </tbody>
-   </tgroup>
-  </informaltable>
  </refsect1>
 
  <refsect1 role="examples">
@@ -274,7 +238,7 @@ array(4) {
 [1]=>
 array(4) {
     ["file"] => string(10) "/tmp/b.php"
-    ["line"] => int(2)
+    ["line"] => int(3)
     ["args"] =>
     array(1) {
       [0] => string(10) "/tmp/a.php"
