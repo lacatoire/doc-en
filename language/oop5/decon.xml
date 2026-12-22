@@ -344,11 +344,12 @@ $obj = new MyDestructableClass();
     body. Also like constructors, a child class may inherit the parent's
     destructor if it does not implement one itself.
    </para>
-   <para>
+   <simpara>
     The destructor will be called even if script execution is stopped using
-    <function>exit</function>. Calling <function>exit</function> in a destructor
+    <function>exit</function>, unless <function>exit</function> is called in the
+    constructor of the object. Calling <function>exit</function> in a destructor
     will prevent the remaining shutdown routines from executing.
-   </para>
+   </simpara>
    <para>
     If a destructor creates new references to its object, it will not be called
     a second time when the reference count reaches zero again or during the

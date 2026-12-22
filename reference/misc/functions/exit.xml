@@ -16,8 +16,10 @@
    Terminates execution of the script.
    <link linkend="function.register-shutdown-function">Shutdown functions</link>
    and <link linkend="language.oop5.decon.destructor">object destructors</link>
-   will always be executed even if <function>exit</function> is called.
-   However, &finally; blocks are never executed.
+   will be executed even if <function>exit</function> is called, except the
+   destructor of an object whose constructor calls <function>exit</function>.
+   However, the &finally; blocks around the call are not executed. Those of a
+   suspended generator or fiber are executed when it is destroyed.
   </simpara>
   <simpara>
    An exit code of <literal>0</literal> is used to indicate that the program
