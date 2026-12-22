@@ -25,10 +25,10 @@
    <methodparam><type>string</type><parameter>string</parameter></methodparam>
    <methodparam choice="opt"><type>int</type><parameter role="reference">offset</parameter><initializer>&null;</initializer></methodparam>
   </methodsynopsis>
-  <para>
+  <simpara>
    Converts <parameter>string</parameter> to an incremental time value, starting at 
    <parameter>offset</parameter> and consuming as much of the input value as possible.
-  </para>
+  </simpara>
   <simpara>
    The parse succeeds even if some text is left after the date, and also if the
    parser is <link linkend="intldateformatter.setlenient">strict</link>: with the
