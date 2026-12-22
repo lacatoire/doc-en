@@ -53,6 +53,11 @@
     Object Oriented API only: If an invalid Date/Time string is passed,
     <exceptionname>DateMalformedStringException</exceptionname> is thrown.
   </para>
+  <simpara>
+   Throws a <exceptionname>DateObjectError</exceptionname> if the object has
+   not been correctly initialized, for example when the constructor of a child
+   class does not call the parent constructor.
+  </simpara>
  </refsect1>
 
  <refsect1 role="changelog">
