@@ -13,11 +13,11 @@
    <methodparam><type>string</type><parameter>path</parameter></methodparam>
    <methodparam choice="opt"><type>int</type><parameter>levels</parameter><initializer>1</initializer></methodparam>
   </methodsynopsis>
-  <para>
+  <simpara>
    Given a string containing the path of a file or directory, this function
-   will return the parent directory's path that is
-   <parameter>levels</parameter> up from the current directory.
-  </para>
+   will return the path of the parent directory that is
+   <parameter>levels</parameter> up from <parameter>path</parameter>.
+  </simpara>
   <note>
    <para>
     <function>dirname</function> operates naively on the input string,
@@ -75,13 +75,14 @@
 
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <para>
-   Returns the path of a parent directory. If there are no slashes in
+  <simpara>
+   Returns the path of a parent directory. If <parameter>path</parameter> is
+   empty, an empty string is returned. If there are no slashes in
    <parameter>path</parameter>, a dot ('<literal>.</literal>') is returned,
    indicating the current directory. Otherwise, the returned string is
    <parameter>path</parameter> with any trailing
    <literal>/component</literal> removed.
-  </para>
+  </simpara>
 
   <caution>
    <para>
@@ -156,7 +157,7 @@ echo dirname("/usr/local/lib", 2);
 /etc
 / (or \ on Windows)
 .
-C:\
+. (or C:\ on Windows)
 /usr
 ]]>
     </screen>
