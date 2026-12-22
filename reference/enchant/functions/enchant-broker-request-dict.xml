@@ -38,6 +38,12 @@
    Returns an <classname>EnchantDictionary</classname> instance on
    success&return.falseforfailure;.
   </simpara>
+  <simpara>
+   If there is no dictionary for the full tag, the one of the language alone may
+   be returned, for example <literal>en</literal> for <literal>en_NZ</literal>.
+   The <literal>lang</literal> key returned by
+   <function>enchant_dict_describe</function> tells which one is used.
+  </simpara>
  </refsect1>
 
  <refsect1 role="errors">
