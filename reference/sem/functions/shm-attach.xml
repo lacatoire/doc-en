@@ -105,14 +105,6 @@
      <row>
       <entry>8.0.0</entry>
       <entry>
-       A <exceptionname>ValueError</exceptionname> is now thrown if
-       <parameter>size</parameter> is lower than <literal>1</literal>;
-       previously, an <constant>E_WARNING</constant> was emitted.
-      </entry>
-     </row>
-     <row>
-      <entry>8.0.0</entry>
-      <entry>
        On success, this function returns an <classname>SysvSharedMemory</classname> instance now;
        previously, a <type>resource</type> was returned.
       </entry>
