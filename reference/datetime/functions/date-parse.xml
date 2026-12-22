@@ -60,7 +60,7 @@
    <literal>fraction</literal>, and <literal>is_localtime</literal>.
   </para>
   <simpara>
-   If <literal>is_localtime</literal> is present then
+   If <literal>is_localtime</literal> is &true; then
    <literal>zone_type</literal> indicates the type of timezone. For type
    <literal>1</literal> (UTC offset) the <literal>zone</literal>,
    <literal>is_dst</literal> fields are added; for type <literal>2</literal>
@@ -342,9 +342,9 @@ array(12) {
   </para>
 
   <para>
-   <link linkend="datetime.formats.relative">Relative formats</link> do not
-   influence the values parsed from absolute formats, but are parsed into the
-   "relative" element.
+   <link linkend="datetime.formats.relative">Relative formats</link> such as
+   <literal>+1 week</literal> do not influence the values parsed from absolute
+   formats, but are parsed into the "relative" element.
    <example>
     <title><function>date_parse</function> with relative formats</title>
     <programlisting role="php">
@@ -405,8 +405,11 @@ array(13) {
   </para>
 
   <para>
-   Some stanzas, such as <literal>Thursday</literal> will set the time portion
-   of the string to <literal>0</literal>. If <literal>Thursday</literal> is
+   Some stanzas, such as <literal>Thursday</literal>,
+   <literal>yesterday</literal>, <literal>today</literal>,
+   <literal>midnight</literal> and <literal>tomorrow</literal>, will set the
+   time portion of the string to <literal>0</literal>, even if a time precedes
+   them; <literal>noon</literal> sets it to 12:00. If <literal>Thursday</literal> is
    passed to <function>DateTimeImmutable::__construct</function> it would also
    have resulted in the hour, minute, second, and fraction being set to
    <literal>0</literal>. In the example below, the year element is however
