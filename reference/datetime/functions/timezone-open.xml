@@ -3,14 +3,20 @@
 <refentry xml:id="function.timezone-open" xmlns="http://docbook.org/ns/docbook">
  <refnamediv>
   <refname>timezone_open</refname>
-  <refpurpose>&Alias; <methodname>DateTimeZone::__construct</methodname></refpurpose>
+  <refpurpose>Creates new DateTimeZone object</refpurpose>
  </refnamediv>
 
  <refsect1 role="description">
   &reftitle.description;
-  <para>
-   &info.function.alias; <methodname>DateTimeZone::__construct</methodname>
-  </para>
+  <simpara>
+   This is the procedural version of
+   <methodname>DateTimeZone::__construct</methodname>.
+  </simpara>
+  <simpara>
+   Unlike the constructor, it emits an <constant>E_WARNING</constant> and
+   returns &false; instead of throwing an exception if the passed in
+   <parameter>timezone</parameter> is invalid.
+  </simpara>
  </refsect1>
 
 </refentry>

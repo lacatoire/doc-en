@@ -3,14 +3,20 @@
 <refentry xml:id="function.date-sub" xmlns="http://docbook.org/ns/docbook">
  <refnamediv>
   <refname>date_sub</refname>
-  <refpurpose>&Alias; <methodname>DateTime::sub</methodname></refpurpose>
+  <refpurpose>Subtracts an interval from a <classname>DateTime</classname> object</refpurpose>
  </refnamediv>
 
  <refsect1 role="description">
   &reftitle.description;
-  <para>
-   &info.function.alias; <methodname>DateTime::sub</methodname>
-  </para>
+  <simpara>
+   This is the procedural version of
+   <methodname>DateTime::sub</methodname>.
+  </simpara>
+  <simpara>
+   Unlike the method, it emits an <constant>E_WARNING</constant> and returns
+   the object unchanged instead of throwing an exception if an unsupported
+   operation is attempted.
+  </simpara>
  </refsect1>
 
  <refsect1 role="seealso">

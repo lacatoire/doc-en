@@ -3,14 +3,20 @@
 <refentry xml:id="function.date-modify" xmlns="http://docbook.org/ns/docbook">
  <refnamediv>
   <refname>date_modify</refname>
-  <refpurpose>&Alias; <methodname>DateTime::modify</methodname></refpurpose>
+  <refpurpose>Alters the timestamp</refpurpose>
  </refnamediv>
 
  <refsect1 role="description">
   &reftitle.description;
-  <para>
-   &info.function.alias; <methodname>DateTime::modify</methodname>
-  </para>
+  <simpara>
+   This is the procedural version of
+   <methodname>DateTime::modify</methodname>.
+  </simpara>
+  <simpara>
+   Unlike the method, it emits an <constant>E_WARNING</constant> and returns
+   &false; instead of throwing an exception if the passed in
+   <parameter>modifier</parameter> string is invalid.
+  </simpara>
  </refsect1>
 
 </refentry>
