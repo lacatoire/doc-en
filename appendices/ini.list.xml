@@ -251,7 +251,7 @@
        <entry><link linkend="ini.enable-dl">enable_dl</link></entry>
        <entry><literal>"1"</literal></entry>
        <entry><constant>INI_SYSTEM</constant></entry>
-       <entry>&removed.php.future;</entry>
+       <entry></entry>
       </row>
       <row>
        <entry><link linkend="ini.enable-post-data-reading">enable_post_data_reading</link></entry>
