@@ -69,6 +69,12 @@
     specifications such as <literal>next weekday</literal>, a
     <exceptionname>DateInvalidOperationException</exceptionname> is thrown.
   </para>
+  <simpara>
+   Throws a <exceptionname>DateObjectError</exceptionname> if the object or
+   <parameter>interval</parameter> has not been correctly initialized, for
+   example when the constructor of a child class does not call the parent
+   constructor.
+  </simpara>
  </refsect1>
 
  <refsect1 role="changelog">
