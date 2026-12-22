@@ -27,7 +27,9 @@
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
   <simpara>
-   Returns an &array; of available Enchant providers with their details.
+   Returns an &array; with one entry per available Enchant provider. Each entry
+   is an &array; with the keys <literal>name</literal>, <literal>desc</literal>
+   and <literal>file</literal>.
   </simpara>
  </refsect1>
 

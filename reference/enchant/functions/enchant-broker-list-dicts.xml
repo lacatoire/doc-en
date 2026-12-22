@@ -26,7 +26,12 @@
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
   <simpara>
-   Returns an &array; of available dictionaries with their details.
+   Returns an &array; with one entry per available language tag. Each entry is
+   an &array; with the keys <literal>lang_tag</literal>,
+   <literal>provider_name</literal>, <literal>provider_desc</literal> and
+   <literal>provider_file</literal>. If several providers have a dictionary for
+   the same tag, only the preferred one is listed; see
+   <function>enchant_broker_set_ordering</function>.
   </simpara>
  </refsect1>
 
@@ -134,6 +139,7 @@ Array
   &reftitle.seealso;
   <simplelist>
    <member><function>enchant_broker_describe</function></member>
+   <member><function>enchant_broker_set_ordering</function></member>
   </simplelist>
  </refsect1>
 
