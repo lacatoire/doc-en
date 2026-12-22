@@ -481,6 +481,12 @@
        <entry><constant>INI_PERDIR</constant></entry>
        <entry></entry>
       </row>
+      <row>
+       <entry><link linkend="ini.max-memory-limit">max_memory_limit</link></entry>
+       <entry><literal>"-1"</literal></entry>
+       <entry><constant>INI_SYSTEM</constant></entry>
+       <entry>Available as of PHP 8.5.0</entry>
+      </row>
       <xi:include xpointer="xmlns(db=http://docbook.org/ns/docbook) xpointer(id('mbstring.configuration.list')/*)"/>
       <row>
        <entry><link linkend="ini.memory-limit">memory_limit</link></entry>
@@ -536,7 +542,7 @@
       </row>
       <row>
        <entry><link linkend="ini.realpath-cache-size">realpath_cache_size</link></entry>
-       <entry><literal>"16K"</literal></entry>
+       <entry><literal>"4096K"</literal></entry>
        <entry><constant>INI_SYSTEM</constant></entry>
        <entry></entry>
       </row>
@@ -665,7 +671,7 @@
       <row>
        <entry><link linkend="ini.max-file-uploads">max_file_uploads</link></entry>
        <entry><literal>20</literal></entry>
-       <entry><constant>INI_SYSTEM</constant></entry>
+       <entry><constant>INI_PERDIR</constant></entry>
        <entry></entry>
       </row>
       <row>
@@ -772,6 +778,18 @@
        <entry><literal>"1"</literal></entry>
        <entry><constant>INI_ALL</constant></entry>
        <entry></entry>
+      </row>
+      <row>
+       <entry><link linkend="ini.zend.exception-ignore-args">zend.exception_ignore_args</link></entry>
+       <entry><literal>"0"</literal></entry>
+       <entry><constant>INI_ALL</constant></entry>
+       <entry>Available as of PHP 7.4.0</entry>
+      </row>
+      <row>
+       <entry><link linkend="ini.zend.exception-string-param-max-len">zend.exception_string_param_max_len</link></entry>
+       <entry><literal>"15"</literal></entry>
+       <entry><constant>INI_ALL</constant></entry>
+       <entry>Available as of PHP 8.0.0</entry>
       </row>
       <row>
       <entry><link linkend="ini.zend.max-allowed-stack-size">zend.max_allowed_stack_size</link></entry>
