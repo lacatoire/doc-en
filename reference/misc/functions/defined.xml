@@ -80,6 +80,16 @@
   </simpara>
  </refsect1>
 
+ <refsect1 role="errors">
+  &reftitle.errors;
+  <simpara>
+   Throws an <exceptionname>Error</exceptionname> if the value of a class
+   constant cannot be evaluated, for example because it uses an undefined
+   constant, or if <literal>self</literal>, <literal>parent</literal> or
+   <literal>static</literal> is used outside of a class.
+  </simpara>
+ </refsect1>
+
  <refsect1 role="examples">
   &reftitle.examples;
   <example>
