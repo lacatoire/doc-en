@@ -166,7 +166,7 @@ string(11) "Hello World" refcount(2)
     That value is used once by the set of references, and once inside the
     <function>debug_zval_dump</function>, so shows a refcount of 2.
    </para>
-   <para>
+   <simpara>
     Further complications arise because of optimisations made in the engine for
     different data types. Some types such as integers do not use "copy on write",
     so do not show a refcount at all. Literal strings are shown as
@@ -174,7 +174,7 @@ string(11) "Hello World" refcount(2)
     arrays once <link linkend="book.opcache">OPcache</link> has cached the
     script. Otherwise, the refcount of a literal array shows extra copies used
     internally, as it is stored as part of a code instruction.
-   </para>
+   </simpara>
   </note>
  </refsect1>
  <refsect1 role="seealso">
