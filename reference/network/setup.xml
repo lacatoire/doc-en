@@ -7,10 +7,7 @@
  <!-- {{{ Requirements -->
  <section xml:id="network.requirements">
   &reftitle.required;
-  <para>
-   Functions <function>checkdnsrr</function>, <function>getmxrr</function> and
-   <function>dns_get_record</function> requires Bind on Linux.
-  </para>
+  &no.requirement;
  </section>
  <!-- }}} -->
 
