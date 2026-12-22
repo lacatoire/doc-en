@@ -87,7 +87,9 @@
       <row>
        <entry>8.5.0</entry>
        <entry>
-        The class is now final.
+        The class is now final. It can no longer be instantiated with
+        <literal>new</literal>, cloned or serialized, and creating a dynamic
+        property now throws an <exceptionname>Error</exceptionname>.
        </entry>
       </row>
       <row>
