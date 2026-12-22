@@ -8,10 +8,11 @@
 <!-- {{{ DateMalformedPeriodStringException intro -->
   <section xml:id="datemalformedperiodstringexception.intro">
    &reftitle.intro;
-   <para>
-    Thrown when an invalid <parameter>isostr</parameter> argument is passed to
-    <methodname>DatePeriod::__construct</methodname>.
-   </para>
+   <simpara>
+    Thrown when an invalid ISO 8601 string is passed to
+    <methodname>DatePeriod::__construct</methodname> or
+    <methodname>DatePeriod::createFromISO8601String</methodname>.
+   </simpara>
   </section>
 <!-- }}} -->
 

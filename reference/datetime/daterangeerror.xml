@@ -8,12 +8,19 @@
 <!-- {{{ DateRangeError intro -->
   <section xml:id="daterangeerror.intro">
    &reftitle.intro;
-   <para>
-    Thrown by <methodname>DateTime::getTimestamp</methodname>,
+   <simpara>
+    Thrown by <methodname>DateTime::createFromTimestamp</methodname>,
+    <methodname>DateTimeImmutable::createFromTimestamp</methodname>,
+    <methodname>DateTime::setMicrosecond</methodname>, and
+    <methodname>DateTimeImmutable::setMicrosecond</methodname> if the value
+    passed is out of range.
+   </simpara>
+   <simpara>
+    Also thrown by <methodname>DateTime::getTimestamp</methodname>,
     <methodname>DateTimeImmutable::getTimestamp</methodname>, and
     <function>date_timestamp_get</function>, on 32-bit platforms if the date
     object represents a date outside of the 32-bit signed range.
-   </para>
+   </simpara>
   </section>
 <!-- }}} -->
 
