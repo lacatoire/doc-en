@@ -25,11 +25,15 @@
    <varlistentry>
     <term><parameter>timestamp</parameter></term>
     <listitem>
-     <para>
-      Unix timestamp representing the date.
-      Setting timestamps outside the range of &integer; is possible by using
-      <methodname>DateTimeImmutable::modify</methodname> with the <literal>@</literal> format.
-     </para>
+     <simpara>
+      Unix timestamp representing the date. The microseconds are set to
+      <literal>0</literal>.
+     </simpara>
+     <simpara>
+      On 32-bit platforms, setting timestamps outside the range of &integer; is
+      possible by using <methodname>DateTimeImmutable::modify</methodname> with the
+      <literal>@</literal> format, which also changes the timezone to UTC.
+     </simpara>
     </listitem>
    </varlistentry>
   </variablelist>
