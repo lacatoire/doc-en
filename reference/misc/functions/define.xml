@@ -76,8 +76,7 @@
     <term><parameter>case_insensitive</parameter></term>
     <listitem>
      <simpara>
-      If set to &true;, the constant will be defined case-insensitive.
-      The default behavior is case-sensitive; i.e.
+      This parameter is ignored, constants are always case-sensitive; i.e.
       <literal>CONSTANT</literal> and <literal>Constant</literal> represent
       different values.
      </simpara>
@@ -85,7 +84,8 @@
       <simpara>
        Defining case-insensitive constants is deprecated as of PHP 7.3.0.
        As of PHP 8.0.0, only &false; is an acceptable value, passing
-       &true; will produce a warning.
+       &true; will produce a warning. As of PHP 8.6.0, passing this parameter
+       is deprecated, even with &false;.
       </simpara>
      </warning>
     </listitem>
@@ -104,6 +104,16 @@
   </simpara>
  </refsect1>
 
+ <refsect1 role="errors">
+  &reftitle.errors;
+  <simpara>
+   Throws a <exceptionname>ValueError</exceptionname> if
+   <parameter>constant_name</parameter> contains <literal>::</literal>, as class
+   constants cannot be defined at runtime, or if <parameter>value</parameter> is
+   a recursive array.
+  </simpara>
+ </refsect1>
+
  <refsect1 role="changelog">
   &reftitle.changelog;
   <para>
@@ -116,6 +126,12 @@
       </row>
      </thead>
      <tbody>
+      <row>
+       <entry>8.6.0</entry>
+       <entry>
+        Passing <parameter>case_insensitive</parameter> is now deprecated.
+       </entry>
+      </row>
       <row>
        <entry>8.1.0</entry>
        <entry>
