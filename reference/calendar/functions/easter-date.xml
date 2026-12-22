@@ -50,11 +50,14 @@
     <varlistentry>
      <term><parameter>mode</parameter></term>
      <listitem>
-      <para>
+      <simpara>
        Allows Easter dates to be calculated based on the Julian calendar when set
        to <constant>CAL_EASTER_ALWAYS_JULIAN</constant>. See also <link
         linkend="calendar.constants">calendar constants</link>.
-       </para>
+       The Julian date is then not converted to the Gregorian calendar: for 2024,
+       the timestamp of April 22 is returned, although this day is May 5 in the
+       Gregorian calendar.
+       </simpara>
      </listitem>
     </varlistentry>  
    </variablelist>
@@ -207,7 +210,7 @@ Easter in 2015 is on April 5
    <simplelist>
     <member>
      <function>easter_days</function> for calculating Easter 
-     before 1970 or after 2037
+     before 1970, or after 2037 on 32-bit systems
     </member>
    </simplelist>
   </para>
