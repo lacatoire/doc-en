@@ -41,7 +41,7 @@
    <varlistentry>
     <term><parameter>flush_mode</parameter></term>
     <listitem>
-     <para>
+     <simpara>
       One of <constant>ZLIB_BLOCK</constant>,
       <constant>ZLIB_NO_FLUSH</constant>,
       <constant>ZLIB_PARTIAL_FLUSH</constant>,
@@ -52,7 +52,11 @@
       with the last chunk of data. See the <link
       xlink:href="&url.zlib.manual;">zlib manual</link> for a
       detailed description of these constants.
-     </para>
+     </simpara>
+     <simpara>
+      After <constant>ZLIB_FINISH</constant>, the next call starts a new stream,
+      without the preset dictionary given to <function>deflate_init</function>.
+     </simpara>
     </listitem>
    </varlistentry>
   </variablelist>
