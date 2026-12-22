@@ -13,20 +13,14 @@
    <methodparam><type>string</type><parameter>string</parameter></methodparam>
    <methodparam choice="opt"><type class="union"><type>string</type><type>null</type></type><parameter>encoding</parameter><initializer>&null;</initializer></methodparam>
   </methodsynopsis>
-  <para>
-   Returns the width of <type>string</type> <parameter>string</parameter>,
-   where halfwidth characters count as <literal>1</literal>, and fullwidth
-   characters count as <literal>2</literal>.
+  <simpara>
+   Decodes <parameter>string</parameter> using <parameter>encoding</parameter>
+   and returns the sum of the widths of its Unicode code points.
+   Code points whose East Asian Width property is Wide or Fullwidth
+   in PHP's bundled Unicode data count as <literal>2</literal>.
+   All other code points count as <literal>1</literal>.
    See <link xlink:href="&url.unicode.reports.tr;11/">&url.unicode.reports.tr;11/</link>
    for details regarding East Asian character widths.
-  </para>
-  <simpara>
-   Which characters are fullwidth follows the East Asian Width property
-   defined by <link xlink:href="&url.unicode.reports.tr;11/">&url.unicode.reports.tr;11/</link>,
-   for the version of the Unicode data tables bundled with the running PHP.
-   That version is stated in the
-   <link linkend="intro.mbstring">mbstring introduction</link> and changes
-   between PHP releases, so the set of fullwidth characters changes with it.
   </simpara>
  </refsect1>
 
@@ -75,6 +69,22 @@
      </row>
     </thead>
     <tbody>
+     <row>
+      <entry>8.6.0</entry>
+      <entry>The width table was updated to use Unicode 18.0 East Asian Width data.</entry>
+     </row>
+     <row>
+      <entry>8.5.0</entry>
+      <entry>The width table was updated to use Unicode 17.0 East Asian Width data.</entry>
+     </row>
+     <row>
+      <entry>8.4.0</entry>
+      <entry>The width table was updated to use Unicode 16.0 East Asian Width data.</entry>
+     </row>
+     <row>
+      <entry>8.1.0</entry>
+      <entry>The width table was updated to use Unicode 14.0 East Asian Width data.</entry>
+     </row>
      &mbstring.changelog.encoding-nullable;
      &mbstring.changelog.encoding-invalid;
     </tbody>
