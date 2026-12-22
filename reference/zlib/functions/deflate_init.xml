@@ -23,13 +23,15 @@
    also sets the encoding to use; the encoding must be set with the
    <parameter>encoding</parameter> parameter.
   </para>
-  <para>
+  <simpara>
    Limitation: there is currently no way to set the header information on a GZIP
    compressed stream, which are set as follows: GZIP signature
    (<literal>\x1f\x8B</literal>); compression method (<literal>\x08</literal>
-   == DEFLATE); 6 zero bytes; the operating system set to the current system
+   == DEFLATE); 5 zero bytes; an extra flags byte that depends on the
+   <literal>level</literal> and <literal>strategy</literal> options; the
+   operating system set to the current system
    (<literal>\x00</literal> = Windows, <literal>\x03</literal> = Unix, etc.)
-  </para>
+  </simpara>
  </refsect1><!-- }}} -->
 
  <refsect1 role="parameters"><!-- {{{ -->
@@ -68,13 +70,13 @@
        <varlistentry>
         <term><varname>window</varname></term>
         <listitem>
-         <para>
+         <simpara>
           The zlib window size (logarithmic) in range <literal>8</literal>..<literal>15</literal>;
           defaults to <literal>15</literal>.
           zlib changes a window size of <literal>8</literal> to <literal>9</literal>,
-          and as of zlib 1.2.8 fails with a warning, if a window size of <literal>8</literal>
+          and fails with a warning, if a window size of <literal>8</literal>
           is requested for <constant>ZLIB_ENCODING_RAW</constant> or <constant>ZLIB_ENCODING_GZIP</constant>.
-         </para>
+         </simpara>
         </listitem>
        </varlistentry>
        <varlistentry>
@@ -91,10 +93,15 @@
        <varlistentry>
         <term><varname>dictionary</varname></term>
         <listitem>
-         <para>
+         <simpara>
           A <type>string</type> or an <type>array</type> of <type>strings</type>
           of the preset dictionary (default: no preset dictionary).
-         </para>
+          A null byte is added after each string of an array, including the last
+          one; a single string is used as is.
+          This option has no effect with <constant>ZLIB_ENCODING_GZIP</constant>,
+          and only applies to the first stream compressed with the
+          context.
+         </simpara>
         </listitem>
        </varlistentry>
       </variablelist>

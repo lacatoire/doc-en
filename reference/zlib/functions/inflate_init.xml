@@ -74,10 +74,15 @@
        <varlistentry>
         <term><varname>dictionary</varname></term>
         <listitem>
-         <para>
+         <simpara>
           A <type>string</type> or an <type>array</type> of <type>strings</type>
           of the preset dictionary (default: no preset dictionary).
-         </para>
+          A null byte is added after each string of an array, including the last
+          one; a single string is used as is.
+          This option has no effect with <constant>ZLIB_ENCODING_GZIP</constant>,
+          and only applies to the first stream decompressed with the
+          context.
+         </simpara>
         </listitem>
        </varlistentry>
       </variablelist>
