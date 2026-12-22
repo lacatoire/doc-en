@@ -59,8 +59,8 @@
    <programlisting role="php">
 <![CDATA[
 <?php
-$fmt = msgfmt_create("en_US", "{0, number} monkeys on {1, number} trees");
-$str = msgfmt_format($fmt, array());
+$fmt = msgfmt_create("en_US", "Today is {0, date}");
+$str = msgfmt_format($fmt, ["tomorrow"]);
 if(!$str) {
     echo "ERROR: ".msgfmt_get_error_message($fmt) . " (" . msgfmt_get_error_code($fmt) . ")\n";
 }
@@ -73,8 +73,8 @@ if(!$str) {
    <programlisting role="php">
 <![CDATA[
 <?php
-$fmt = new MessageFormatter("en_US", "{0, number} monkeys on {1, number} trees");
-$str = $fmt->format(array());
+$fmt = new MessageFormatter("en_US", "Today is {0, date}");
+$str = $fmt->format(["tomorrow"]);
 if(!$str) {
     echo "ERROR: ".$fmt->getErrorMessage() . " (" . $fmt->getErrorCode() . ")\n";
 }
@@ -82,10 +82,10 @@ if(!$str) {
 ]]>
    </programlisting>
   </example>
-  &example.outputs;
+  &example.outputs.similar;
   <screen>
 <![CDATA[
-ERROR: msgfmt_format: not enough parameters: U_ILLEGAL_ARGUMENT_ERROR (1)
+ERROR: MessageFormatter::format(): The argument for key '0' cannot be used as a date or time: U_ILLEGAL_ARGUMENT_ERROR (1)
 ]]>
   </screen>
  </refsect1>
