@@ -5,7 +5,8 @@
  <para>
   To include GNU gettext support in your PHP build you must add the option
   <option role="configure">--with-gettext[=DIR]</option> where DIR is the
-  gettext install directory, defaults to <filename>/usr/local</filename>.
+  gettext install directory, defaults to <filename>/usr/local</filename>, then
+  <filename>/usr</filename>.
  </para>
 </section>
 
