@@ -89,7 +89,7 @@
        <row>
         <entry><link linkend="ini.zend.multibyte">zend.multibyte</link></entry>
         <entry>"0"</entry>
-        <entry><constant>INI_ALL</constant></entry>
+        <entry><constant>INI_PERDIR</constant></entry>
         <entry></entry>
        </row>
        <row>
@@ -100,7 +100,7 @@
        </row>
        <row>
         <entry><link linkend="ini.zend.detect-unicode">zend.detect_unicode</link></entry>
-        <entry>NULL</entry>
+        <entry>"1"</entry>
         <entry><constant>INI_ALL</constant></entry>
         <entry></entry>
        </row>
