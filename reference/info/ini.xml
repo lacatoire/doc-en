@@ -350,6 +350,11 @@
       <link linkend="ini.zend.max-allowed-stack-size">zend.max_allowed_stack_size</link>-<link linkend="ini.zend.reserved-stack-size">zend.reserved_stack_size</link>
       bytes of stack).
      </para>
+     <simpara>
+      If this happens while a script is being compiled, a fatal
+      <constant>E_COMPILE_ERROR</constant>, which cannot be caught, is raised
+      instead.
+     </simpara>
      <para>
       Recursion in user-defined code does not consume native stack space.
       However, internal functions and magic methods do.
