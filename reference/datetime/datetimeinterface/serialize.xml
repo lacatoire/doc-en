@@ -77,6 +77,14 @@ string(171) "O:23:"CustomDateTimeImmutable":4:{s:4:"date";s:25:"2025-03-27T00:00
 
  <refsect1 role="notes">
   &reftitle.notes;
+  <note>
+   <simpara>
+    The data holds the local time and the timezone, but not the UTC
+    offset. With a timezone identifier such as <literal>Europe/Paris</literal>,
+    a time which occurs twice when daylight saving time ends can be restored
+    one hour off.
+   </simpara>
+  </note>
   <warning>
    <simpara>
     An <exceptionname>Error</exceptionname> is thrown when attempting to
