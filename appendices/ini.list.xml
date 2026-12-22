@@ -783,13 +783,13 @@
        <entry><link linkend="ini.zend.exception-ignore-args">zend.exception_ignore_args</link></entry>
        <entry><literal>"0"</literal></entry>
        <entry><constant>INI_ALL</constant></entry>
-       <entry>Available as of PHP 7.4.0</entry>
+       <entry></entry>
       </row>
       <row>
        <entry><link linkend="ini.zend.exception-string-param-max-len">zend.exception_string_param_max_len</link></entry>
        <entry><literal>"15"</literal></entry>
        <entry><constant>INI_ALL</constant></entry>
-       <entry>Available as of PHP 8.0.0</entry>
+       <entry></entry>
       </row>
       <row>
       <entry><link linkend="ini.zend.max-allowed-stack-size">zend.max_allowed_stack_size</link></entry>
