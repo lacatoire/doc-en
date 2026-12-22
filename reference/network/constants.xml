@@ -498,7 +498,10 @@
      <literal>libresolv</literal> between platforms this is not guaranteed.
     </simpara>
     <simpara>
-     The slower <constant>DNS_ALL</constant> will collect all records more reliably.
+     The slower <constant>DNS_ALL</constant> queries each type separately, but
+     <function>dns_get_record</function> fails if one of these queries is
+     refused, for example the one for the obsolete
+     <constant>DNS_A6</constant>.
     </simpara>
    </listitem>
   </varlistentry>
