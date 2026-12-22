@@ -59,7 +59,12 @@
    <literal>fraction</literal>, and <literal>is_localtime</literal>.
   </para>
   <simpara>
-   If <literal>is_localtime</literal> is present then
+   The date and time elements for which no value could be determined are
+   &false;. Unlike with <function>DateTimeImmutable::createFromFormat</function>,
+   they are never filled in with the current date and time.
+  </simpara>
+  <simpara>
+   If <literal>is_localtime</literal> is &true; then
    <literal>zone_type</literal> indicates the type of timezone. For type
    <literal>1</literal> (UTC offset) the <literal>zone</literal>,
    <literal>is_dst</literal> fields are added; for type <literal>2</literal>
