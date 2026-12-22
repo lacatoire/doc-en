@@ -237,6 +237,16 @@
     now throw a <exceptionname>ValueError</exceptionname> if
     <parameter>domain</parameter> is the empty string.
    </para>
+   <simpara>
+    <function>textdomain</function> now throws a
+    <exceptionname>ValueError</exceptionname> if <parameter>domain</parameter>
+    is <literal>"0"</literal>.
+   </simpara>
+   <simpara>
+    <function>dcgettext</function> and <function>dcngettext</function> now
+    throw a <exceptionname>ValueError</exceptionname> if
+    <parameter>category</parameter> is <constant>LC_ALL</constant>.
+   </simpara>
   </sect3>
 
   <sect3 xml:id="migration84.incompatible.new-warnings-exceptions.intl">
