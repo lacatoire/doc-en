@@ -70,7 +70,7 @@
           <entry>1111111111111111111111111111111 (31 1's)</entry>
          </row>
          <row>
-          <entry>2147483648</entry>
+          <entry/>
           <entry>-2147483648</entry>
           <entry>10000000000000000000000000000000</entry>
          </row>
@@ -78,12 +78,12 @@
           <entry namest="c1" nameend="c3">... normal progression ...</entry>
          </row>
          <row>
-          <entry>4294967294</entry>
+          <entry/>
           <entry>-2</entry>
           <entry>11111111111111111111111111111110</entry>
          </row>
          <row>
-          <entry>4294967295 (largest unsigned integer)</entry>
+          <entry/>
           <entry>-1</entry>
           <entry>11111111111111111111111111111111 (32 1's)</entry>
          </row>

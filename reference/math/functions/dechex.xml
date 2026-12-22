@@ -15,13 +15,12 @@
    Returns a string containing a hexadecimal representation of the given
    unsigned <parameter>num</parameter> argument.
   </para>
-  <para>
+  <simpara>
    The largest number that can be converted is
-   <constant>PHP_INT_MAX</constant><literal> * 2 + 1</literal> (or
-   <literal>-1</literal>): on 32-bit platforms, this will be
-   <literal>4294967295</literal> in decimal, which results in
-   <function>dechex</function> returning <literal>ffffffff</literal>.
-  </para>
+   <constant>PHP_INT_MAX</constant>. The largest result is returned for
+   <literal>-1</literal>: on 32-bit platforms, <function>dechex</function>
+   returns <literal>ffffffff</literal>.
+  </simpara>
  </refsect1>
  <refsect1 role="parameters">
   &reftitle.parameters;
