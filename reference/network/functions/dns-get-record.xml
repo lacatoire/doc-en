@@ -79,12 +79,15 @@
     <varlistentry>
      <term><parameter>raw</parameter></term>
      <listitem>
-      <para>
+      <simpara>
        The <parameter>type</parameter> will be interpreted as a raw DNS type ID
        (the <constant>DNS_<replaceable>*</replaceable></constant> constants cannot be used).
        The return value will contain a <literal>data</literal> key, which needs
-       to be manually parsed.
-      </para>
+       to be manually parsed. The domain names in it may be compressed, by
+       pointing to a part of the DNS message that is not returned: the records
+       that contain one, such as <literal>MX</literal>, are better fetched
+       without <parameter>raw</parameter>.
+      </simpara>
      </listitem>
     </varlistentry>
    </variablelist>
@@ -93,6 +96,12 @@
 
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
+  <simpara>
+   If <parameter>hostname</parameter> does not exist or has no record of the
+   requested type, an empty array is returned. &false; is only returned if a
+   query fails, in general with an <constant>E_WARNING</constant>; if several
+   types are requested, one failed query is enough.
+  </simpara>
   <para>
    This function returns an array of associative arrays,
    &return.falseforfailure;. Each associative array contains
@@ -123,7 +132,8 @@
       <row>
        <entry>type</entry>
        <entry>
-        String containing the record type.  Additional attributes will also be contained
+        String containing the record type, or its number if
+        <parameter>raw</parameter> is &true;.  Additional attributes will also be contained
         in the resulting array dependent on the value of type. See table below.
        </entry>
       </row>
@@ -195,9 +205,9 @@
       <row>
        <entry><literal>HINFO</literal></entry>
        <entry>
-        <literal>cpu</literal>: IANA number designating the CPU of the machine
+        <literal>cpu</literal>: Name of the CPU of the machine
         referenced by this record.
-        <literal>os</literal>: IANA number designating the Operating System on
+        <literal>os</literal>: Name of the Operating System on
         the machine referenced by this record.
         See IANA's <link xlink:href="&url.iana.system-names;"><literal>Operating System
         Names</literal></link> for the meaning of these values.
@@ -230,10 +240,8 @@
         <literal>expire</literal>: Maximum length of time (seconds) a secondary
         DNS server should retain remote copies of the zone data without a
         successful refresh before discarding.
-        <literal>minimum-ttl</literal>: Minimum length of time (seconds) a
-        client can continue to use a DNS resolution before it should request
-        a new resolution from the server.  Can be overridden by individual
-        resource records.
+        <literal>minimum-ttl</literal>: Length of time (seconds) a client can
+        cache the answer that a name or a record does not exist.
        </entry>
       </row>
       <row>
@@ -267,8 +275,9 @@
       <row>
        <entry><literal>NAPTR</literal></entry>
        <entry>
-        <literal>order</literal> and <literal>pref</literal>: Equivalent to
-        <parameter>pri</parameter> and <parameter>weight</parameter> above.
+        <literal>order</literal> and <literal>pref</literal>: The lowest
+        <literal>order</literal> should be used first, then the lowest
+        <literal>pref</literal>.
         <literal>flags</literal>, <literal>services</literal>, <literal>regex</literal>,
         and <literal>replacement</literal>: Parameters as defined by
         <link xlink:href="&url.rfc;2915">RFC 2915</link>.
@@ -278,6 +287,19 @@
     </tgroup>
    </table>
   </para>
+ </refsect1>
+
+ <refsect1 role="errors">
+  &reftitle.errors;
+  <simpara>
+   Throws a <exceptionname>ValueError</exceptionname> if
+   <parameter>type</parameter> is not made of
+   <constant>DNS_<replaceable>*</replaceable></constant> constants or, if
+   <parameter>raw</parameter> is &true;, if it is not between
+   <literal>1</literal> and <literal>65535</literal>. The default value of
+   <parameter>type</parameter> is out of that range, so it must be given when
+   <parameter>raw</parameter> is &true;.
+  </simpara>
  </refsect1>
 
  <refsect1 role="changelog">
@@ -295,7 +317,7 @@
       <row>
        <entry>7.0.16, 7.1.2</entry>
        <entry>
-        Added support for CAA record type, on platforms other than Windows.
+        Added support for CAA record type.
        </entry>
       </row>
      </tbody>
