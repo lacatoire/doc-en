@@ -78,13 +78,6 @@
     </thead>
     <tbody>
      <row>
-      <entry>5.6.1</entry>
-      <entry>
-       The optional <parameter>non_blocking</parameter> parameter has been
-       added; it was originally named <parameter>nowait</parameter>.
-      </entry>
-     </row>
-     <row>
       <entry>8.0.0</entry>
       <entry>
        <parameter>semaphore</parameter> expects a <classname>SysvSemaphore</classname>
