@@ -152,8 +152,9 @@
   </para>
   <para>
   The value of <literal>mode</literal> contains information read by several functions. 
-  When written in octal, starting from the right, the first three digits are returned by
-  <function>chmod</function>. The next digit holds the setuid, setgid and sticky bits.
+  When written in octal, starting from the right, the first three digits are the
+  permissions set by <function>chmod</function>. The next digit holds the setuid
+  (4), setgid (2) and sticky (1) bits.
   The next two digits indicate the file type:
    <table>
     <title><literal>mode</literal> file types</title>
