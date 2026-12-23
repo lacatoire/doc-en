@@ -83,7 +83,7 @@
 <?php
 
 $file = '/tmp/tmpfile';  // file name
-$type = POSIX_S_IFBLK;   // file type
+$type = POSIX_S_IFCHR;   // file type
 $permissions = 0777;     // octal
 $major = 1;
 $minor = 8;              // /dev/random
