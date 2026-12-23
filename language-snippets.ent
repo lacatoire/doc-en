@@ -1531,6 +1531,17 @@ it is inserted with (e.g.) <function xmlns="http://docbook.org/ns/docbook">DOMNo
 Upon failure, an <constant>E_WARNING</constant> is emitted.
 </simpara>'>
 
+<!ENTITY fs.no.warning.if.missing '<simpara xmlns="http://docbook.org/ns/docbook">
+No diagnostic is emitted if the file does not exist. An <constant>E_WARNING</constant>
+is only emitted if the check itself is not possible, for example if the path is not
+allowed by <link linkend="ini.open-basedir">open_basedir</link>.
+</simpara>'>
+
+<!ENTITY fs.no.warning.if.empty '<simpara xmlns="http://docbook.org/ns/docbook">
+If <parameter>filename</parameter> is an empty string, &false; is returned without
+any diagnostic.
+</simpara>'>
+
 <!ENTITY fs.validfp.all '<simpara xmlns="http://docbook.org/ns/docbook">The file pointer must be valid, and must point to
 a file successfully opened by <function>fopen</function> or
 <function>fsockopen</function> (and not yet closed by

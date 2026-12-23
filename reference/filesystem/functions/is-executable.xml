@@ -35,16 +35,23 @@
 
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <para>
+  <simpara>
    Returns &true; if the filename exists and is executable, or &false; on
-   error. On POSIX systems, a file is executable if the executable bit of the
-   file permissions is set. For Windows, see the note below.
-  </para>
+   error. On POSIX systems, a file is executable if the current user is allowed
+   to execute it: the executable bit must be set for this user, and the
+   filesystem must not be mounted with <literal>noexec</literal>.
+   For Windows, see the note below.
+  </simpara>
+  <note>
+   <simpara>
+    The check is done using the real UID/GID instead of the effective one.
+   </simpara>
+  </note>
  </refsect1>
 
  <refsect1 role="errors">
   &reftitle.errors;
-  &fs.emits.warning.on.failure;
+  &fs.no.warning.if.missing;
   &ext.filesystem.errors.filename-null-bytes;
  </refsect1>
 

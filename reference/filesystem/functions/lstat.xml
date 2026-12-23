@@ -52,6 +52,7 @@
  <refsect1 role="errors">
   &reftitle.errors;
   &fs.emits.warning.on.failure;
+  &fs.no.warning.if.empty;
   &ext.filesystem.errors.filename-null-bytes;
  </refsect1>
 
@@ -83,7 +84,7 @@
 symlink('uploads.php', 'uploads');
 
 // Contrast information for uploads.php and uploads
-array_diff(stat('uploads'), lstat('uploads'));
+print_r(array_diff(stat('uploads'), lstat('uploads')));
 ?>
 ]]>
     </programlisting>
@@ -95,6 +96,13 @@ array_diff(stat('uploads'), lstat('uploads'));
 <![CDATA[
 Array
 (
+    [1] => 97236376
+    [2] => 33188
+    [7] => 34
+    [8] => 1223580003
+    [9] => 1223581848
+    [10] => 1223581848
+    [12] => 8
     [ino] => 97236376
     [mode] => 33188
     [size] => 34

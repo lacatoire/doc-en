@@ -43,6 +43,7 @@
  <refsect1 role="errors">
   &reftitle.errors;
   &fs.emits.warning.on.failure;
+  &fs.no.warning.if.empty;
   &ext.filesystem.errors.filename-null-bytes;
  </refsect1>
 

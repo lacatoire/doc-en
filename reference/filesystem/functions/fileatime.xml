@@ -44,6 +44,7 @@
  <refsect1 role="errors">
   &reftitle.errors;
   &fs.emits.warning.on.failure;
+  &fs.no.warning.if.empty;
   &ext.filesystem.errors.filename-null-bytes;
  </refsect1>
 
@@ -101,6 +102,11 @@ if (file_exists($filename)) {
     increase the performance of such applications; USENET news spools are a
     common example. On such filesystems this function will be useless.
    </para>
+   <simpara>
+    On Linux, filesystems are mounted with <literal>relatime</literal> by default:
+    the atime is only updated if it is not later than the last modification or
+    change of the file, or if it is more than a day old.
+   </simpara>
   </note>
   &note.filesystem-time-res;
   &note.clearstatcache;

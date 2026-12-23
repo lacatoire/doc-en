@@ -45,11 +45,16 @@
    Returns &true; if the <parameter>filename</parameter> exists and is
    writable.  
   </para>
+  <note>
+   <simpara>
+    The check is done using the real UID/GID instead of the effective one.
+   </simpara>
+  </note>
  </refsect1>
 
  <refsect1 role="errors">
   &reftitle.errors;
-  &fs.emits.warning.on.failure;
+  &fs.no.warning.if.missing;
   &ext.filesystem.errors.filename-null-bytes;
  </refsect1>
 
