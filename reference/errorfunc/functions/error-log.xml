@@ -51,6 +51,9 @@
             the Operating System's system logging mechanism or a file, depending
             on what the <link linkend="ini.error-log">error_log</link>
             configuration directive is set to.  This is the default option.
+            If the directive is not set, or if the file cannot be opened,
+            <parameter>message</parameter> is sent to the SAPI logging handler,
+            for example <literal>stderr</literal> in CLI.
            </entry>
           </row>
           <row>
@@ -178,7 +181,7 @@ error_log("You messed up!", 3, "/var/tmp/my-errors.log");
   &reftitle.notes;
   <warning>
    <simpara>
-    <function>error_log</function> is not binary safe. <parameter>message</parameter> will be truncated by null character.
+    <function>error_log</function> is not binary safe. <parameter>message</parameter> will be truncated by null character, unless <parameter>message_type</parameter> is <literal>3</literal>.
    </simpara>
   </warning>
   <tip>
