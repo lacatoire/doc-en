@@ -61,7 +61,8 @@
    and are omitted entirely if it is &false;.
    Unlike <function>filter_input</function>,
    the <constant>FILTER_NULL_ON_FAILURE</constant> flag does not change this:
-   a missing entry is always &null;.
+   a missing entry is always &null;,
+   even if the filter has a <literal>default</literal> option.
   </simpara>
   <simpara>
    An entry of the returned &array; will be &false; if the filter fails,
@@ -70,6 +71,9 @@
    With the <constant>FILTER_FORCE_ARRAY</constant> flag,
    that failure value is wrapped in a one element &array;
    like any other result.
+   With the <constant>FILTER_REQUIRE_ARRAY</constant> flag, it is given for each
+   invalid element inside the entry.
+   A <literal>default</literal> option replaces the failure value.
   </simpara>
  </refsect1>
 
@@ -86,6 +90,13 @@
    <parameter>options</parameter> is an &array; with a key that is not a
    &string;, and a <exceptionname>ValueError</exceptionname> if it has an empty
    key.
+  </simpara>
+  <simpara>
+   Throws a <exceptionname>ValueError</exceptionname> if an option of the filter
+   is missing or invalid, such as <literal>regexp</literal> for
+   <constant>FILTER_VALIDATE_REGEXP</constant>, and a
+   <exceptionname>TypeError</exceptionname> if the callback given to
+   <constant>FILTER_CALLBACK</constant> is not valid.
   </simpara>
   <simpara>
    As of PHP 8.5.0, throws a
@@ -222,8 +233,7 @@ array(3) {
     Because the request carried no POST fields,
     the input array designated by <constant>INPUT_POST</constant> is not
     populated and &null; is returned instead of an &array;.
-    This applies to every input type:
-    a request with no query string yields &null; for
+    A request with no query string yields &null; for
     <constant>INPUT_GET</constant> as well.
    </simpara>
    <programlisting role="php">

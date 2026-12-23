@@ -5,8 +5,9 @@
  &extension.constants;
  <simpara>
   These constants are used by
-  <function>filter_input</function> and
-  <function>filter_input_array</function>.
+  <function>filter_input</function>,
+  <function>filter_input_array</function> and
+  <function>filter_has_var</function>.
  </simpara>
  <variablelist>
   <varlistentry xml:id="constant.input-post">

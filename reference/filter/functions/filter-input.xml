@@ -60,6 +60,17 @@
    it returns &false; if the variable is not set
    and &null; if the filter fails.
   </simpara>
+  <simpara>
+   If the filter has a <literal>default</literal> option, its value is returned
+   when the variable is not set or the filter fails.
+  </simpara>
+  <simpara>
+   An array is a failure, even with a <literal>default</literal> option, unless
+   the <constant>FILTER_REQUIRE_ARRAY</constant> or
+   <constant>FILTER_FORCE_ARRAY</constant> flag is used. With one of these flags,
+   an array is returned, and the failure value is given for each invalid element.
+   <constant>FILTER_CALLBACK</constant> accepts arrays by default.
+  </simpara>
  </refsect1>
 
  <refsect1 role="errors">
@@ -68,6 +79,13 @@
    Throws a <exceptionname>ValueError</exceptionname> if
    <parameter>type</parameter> is not one of the
    <constant>INPUT_<replaceable>*</replaceable></constant> constants.
+  </simpara>
+  <simpara>
+   Throws a <exceptionname>ValueError</exceptionname> if an option of the filter
+   is missing or invalid, such as <literal>regexp</literal> for
+   <constant>FILTER_VALIDATE_REGEXP</constant>, and a
+   <exceptionname>TypeError</exceptionname> if the callback given to
+   <constant>FILTER_CALLBACK</constant> is not valid.
   </simpara>
   <simpara>
    As of PHP 8.5.0, throws a

@@ -74,8 +74,11 @@
       <constant>FILTER_FLAG_<replaceable>*</replaceable></constant>.
      </simpara>
      <simpara>
-      If the <parameter>filter</parameter> accepts options,
-      flags can be provided by using the <literal>"flags"</literal> field of array.
+      In the array, the options of the filter must be provided in the
+      <literal>"options"</literal> field and the flags in the
+      <literal>"flags"</literal> field, as in
+      <literal>['options' => ['min_range' => 1]]</literal>.
+      Options at the first level are ignored without any diagnostic.
      </simpara>
     </listitem>
    </varlistentry>
@@ -90,10 +93,24 @@
    unless the <constant>FILTER_NULL_ON_FAILURE</constant> flag is used,
    in which case &null; is returned.
   </simpara>
+  <simpara>
+   An array is a failure, even with a <literal>default</literal> option, unless
+   the <constant>FILTER_REQUIRE_ARRAY</constant> or
+   <constant>FILTER_FORCE_ARRAY</constant> flag is used. With one of these flags,
+   an array is returned, and the failure value is given for each invalid element.
+   <constant>FILTER_CALLBACK</constant> accepts arrays by default.
+  </simpara>
  </refsect1>
 
  <refsect1 role="errors">
   &reftitle.errors;
+  <simpara>
+   Throws a <exceptionname>ValueError</exceptionname> if an option of the filter
+   is missing or invalid, such as <literal>regexp</literal> for
+   <constant>FILTER_VALIDATE_REGEXP</constant>, and a
+   <exceptionname>TypeError</exceptionname> if the callback given to
+   <constant>FILTER_CALLBACK</constant> is not valid.
+  </simpara>
   <simpara>
    As of PHP 8.5.0, throws a
    <exceptionname>Filter\FilterFailedException</exceptionname> if the

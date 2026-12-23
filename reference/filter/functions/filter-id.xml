@@ -20,9 +20,18 @@
    <varlistentry>
     <term><parameter>name</parameter></term>
     <listitem>
-     <para>
-      Name of a filter to get.
-     </para>
+     <simpara>
+      Name of a filter to get, as returned by <function>filter_list</function>.
+     </simpara>
+     <simpara>
+      The names <literal>int</literal>, <literal>boolean</literal>,
+      <literal>float</literal> and those starting with <literal>validate_</literal>
+      are validation filters. The others sanitize, except
+      <literal>callback</literal>: for example, <literal>email</literal> is
+      <constant>FILTER_SANITIZE_EMAIL</constant>, and
+      <literal>validate_email</literal> is
+      <constant>FILTER_VALIDATE_EMAIL</constant>.
+     </simpara>
     </listitem>
    </varlistentry>
   </variablelist>

@@ -94,6 +94,11 @@ NULL
       flag turns a <literal>false</literal> returned by the callback into
       &null; or an exception.
      </simpara>
+     <simpara>
+      Unlike with the other filters, <constant>FILTER_REQUIRE_SCALAR</constant> is
+      not the default: when no flags are given, an array is accepted and the
+      callback is called for each element.
+     </simpara>
     </note>
    </listitem>
   </varlistentry>
