@@ -26,6 +26,11 @@
    value will not overwrite the original value, but will be appended.
   </para>
   <simpara>
+   Values in the input arrays with numeric keys will be renumbered with
+   incrementing keys starting from zero in the result array. In nested arrays,
+   existing numeric keys are kept and later values are appended.
+  </simpara>
+  <simpara>
    On a string key collision, an &object; value on either side is silently
    converted to an &array; of its properties before merging, the same
    conversion as <literal>(array) $obj</literal> (including the mangled
