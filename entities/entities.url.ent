@@ -102,7 +102,7 @@ URLs, other addresses and external references.
 <entity name="url.dom3.spec">https://www.w3.org/TR/2003/WD-DOM-Level-3-Core-20030226/DOM3-Core.html</entity>
 <entity name="url.email.book">https://www.oreilly.com/library/view/programming-internet-email/9780596802585/</entity>
 <entity name="url.enchant">https://rrthomas.github.io/enchant/</entity>
-<entity name="url.exifspec">http://exif.org/Exif2-2.PDF</entity>
+<entity name="url.exifspec">https://www.cipa.jp/e/std/std-sec.html</entity>
 <entity name="url.exiftags">https://www.sno.phy.queensu.ca/~phil/exiftool/TagNames/EXIF.html</entity>
 <entity name="url.expat">https://libexpat.github.io/</entity>
 <entity name="url.expat.rpm">https://sourceforge.net/projects/expat/</entity>

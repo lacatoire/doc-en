@@ -31,6 +31,41 @@
    Returns the header name, or &false; if <parameter>index</parameter> is
    not a defined EXIF tag id.
   </simpara>
+  <simpara>
+   GPS tags are not supported: their id returns &false; or the name of an
+   unrelated tag.
+  </simpara>
+ </refsect1>
+ <refsect1 role="changelog">
+  &reftitle.changelog;
+  <informaltable>
+   <tgroup cols="2">
+    <thead>
+     <row>
+      <entry>&Version;</entry>
+      <entry>&Description;</entry>
+     </row>
+    </thead>
+    <tbody>
+     <row>
+      <entry>8.5.0</entry>
+      <entry>
+       The <literal>OffsetTime</literal>, <literal>OffsetTimeOriginal</literal>
+       and <literal>OffsetTimeDigitized</literal> tags are now recognized;
+       previously, &false; was returned.
+      </entry>
+     </row>
+     <row>
+      <entry>8.5.0</entry>
+      <entry>
+       The tag <literal>0x8824</literal> is now named
+       <literal>SpectralSensitivity</literal>; previously it was named
+       <literal>SpectralSensity</literal>.
+      </entry>
+     </row>
+    </tbody>
+   </tgroup>
+  </informaltable>
  </refsect1>
  <refsect1 role="examples">
   &reftitle.examples;
