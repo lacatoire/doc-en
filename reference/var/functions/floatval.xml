@@ -22,11 +22,11 @@
     <varlistentry>
      <term><parameter>value</parameter></term>
      <listitem>
-      <para>
-       May be any scalar type. <function>floatval</function> should not be used
-       on objects, as doing so will emit an <constant>E_WARNING</constant> level
-       error and return 1.
-      </para>
+      <simpara>
+       May be any type. <function>floatval</function> should not be used
+       on objects that cannot be converted to a number, as doing so will emit an
+       <constant>E_WARNING</constant> level error and return 1.
+      </simpara>
      </listitem>
     </varlistentry>
    </variablelist>
