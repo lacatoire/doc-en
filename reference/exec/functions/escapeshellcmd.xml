@@ -32,6 +32,11 @@
    (<literal>^</literal>).
   </simpara>
   <simpara>
+   These characters are also escaped inside quotes, which can change the
+   argument that the program receives: <literal>"*.txt"</literal> becomes
+   <literal>"\*.txt"</literal>.
+  </simpara>
+  <simpara>
    The behavior of this function with multibyte strings depends on the current
    <constant>LC_CTYPE</constant> locale setting. Unrecognized characters will be
    discarded. See <function>setlocale</function>.
@@ -111,12 +116,10 @@
     <programlisting role="php">
 <![CDATA[
 <?php
-// We allow arbitrary number of arguments intentionally here.
-$command = './configure '.$_POST['configure_options'];
+// The command and its arguments come from a trusted configuration file, not from the user.
+$config = parse_ini_file('/etc/myapp/build.ini');
 
-$escaped_command = escapeshellcmd($command);
-
-system($escaped_command);
+system(escapeshellcmd($config['command']));
 ?>
 ]]>
     </programlisting>
@@ -130,8 +133,11 @@ system($escaped_command);
     <simpara>
      <function>escapeshellcmd</function> should be used on the whole
      command string, and it still allows the attacker to pass
-     arbitrary number of arguments. For escaping a single argument
+     arbitrary number of arguments. With some programs, such as
+     <literal>find</literal>, an argument is enough to run any command.
+     For escaping a single argument
      <function>escapeshellarg</function> should be used instead.
+     <function>escapeshellcmd</function> must not be applied to its result.
     </simpara>
    </warning>
    <warning xmlns="http://docbook.org/ns/docbook">

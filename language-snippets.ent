@@ -220,9 +220,10 @@ the output of this function, and save it in a
 
 <!ENTITY warn.escapeshell '<warning xmlns="http://docbook.org/ns/docbook"><simpara>When allowing user-supplied data to be
 passed to this function, use
-<function>escapeshellarg</function> or <function>escapeshellcmd</function>
+<function>escapeshellarg</function> on each argument
 to ensure that users cannot trick the system into executing arbitrary
-commands.</simpara></warning>'>
+commands. <function>escapeshellcmd</function> is not enough, as it still
+allows additional arguments to be passed.</simpara></warning>'>
 
 <!ENTITY deprecated.function 'Deprecated this function.'>
 <!ENTITY removed.function 'Removed this function.'>
