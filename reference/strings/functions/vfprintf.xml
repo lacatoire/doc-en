@@ -49,9 +49,10 @@
 
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <para>
-   Returns the length of the outputted string.
-  </para>
+  <simpara>
+   Returns the length of the formatted string, even if writing it to the stream
+   failed or was only partial.
+  </simpara>
  </refsect1>
 
  <refsect1 role="errors">
