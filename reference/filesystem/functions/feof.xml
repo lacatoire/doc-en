@@ -33,10 +33,10 @@
  
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <para>
-   Returns &true; if the file pointer is at EOF or an error occurs
-   (including socket timeout); otherwise returns &false;.
-  </para>
+  <simpara>
+   Returns &true; if the file pointer is at EOF or an error occurs;
+   otherwise returns &false;. A socket timeout is not reported.
+  </simpara>
  </refsect1>
  
  <refsect1 role="notes">
@@ -44,27 +44,28 @@
   <warning>
    <para>
     If a connection opened by <function>fsockopen</function> wasn't closed
-    by the server, <function>feof</function> will hang. To workaround this, see 
-    below example:
+    by the server, <function>feof</function> keeps returning &false; when a read
+    times out, and the loop never ends. To avoid this, check the
+    <literal>timed_out</literal> element returned by
+    <function>stream_get_meta_data</function> after each read:
     <example>
      <title>Handling timeouts with <function>feof</function></title>
      <programlisting role="php">
 <![CDATA[
 <?php
-function safe_feof($fp, &$start = NULL) {
- $start = microtime(true);
-
- return feof($fp);
-}
-
 /* Assuming $fp is previously opened by fsockopen() */
 
-$start = NULL;
-$timeout = ini_get('default_socket_timeout');
+stream_set_timeout($fp, 5);
 
-while(!safe_feof($fp, $start) && (microtime(true) - $start) < $timeout)
-{
- /* Handle */
+while (!feof($fp)) {
+    $line = fgets($fp);
+
+    if (stream_get_meta_data($fp)['timed_out']) {
+        echo "Connection timed out\n";
+        break;
+    }
+
+    /* Handle $line */
 }
 ?>
 ]]>

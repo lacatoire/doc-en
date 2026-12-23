@@ -37,6 +37,11 @@
        (whichever comes first). If no length is specified, it will keep
        reading from the stream until it reaches the end of the line.
       </para>
+      <simpara>
+       Reading also ends when a socket times out, or when a non-blocking stream
+       has no more data available. The part of the line read so far is returned,
+       and a later call returns the rest.
+      </simpara>
      </listitem>
     </varlistentry>
    </variablelist>
@@ -50,6 +55,10 @@
    the file pointed to by <parameter>stream</parameter>. If there is no more data 
    to read in the file pointer, then &false; is returned.
   </para>
+  <simpara>
+   &false; is also returned, although <function>feof</function> returns &false;,
+   when a socket times out or a non-blocking stream has no data available.
+  </simpara>
   <para>
    If an error occurs, &false; is returned.
   </para>
