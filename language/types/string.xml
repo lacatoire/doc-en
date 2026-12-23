@@ -1255,6 +1255,9 @@ string(1) "b"
    <type>string</type> representing the number textually (including the
    exponent part for <type>float</type>s). Floating-point numbers can be
    converted using exponential notation (<literal>4.1E+6</literal>).
+   A <type>float</type> is rounded to the number of significant digits set by the
+   <link linkend="ini.precision">precision</link> setting, so the
+   <type>string</type> may not represent exactly the same value.
   </simpara>
 
   <note>

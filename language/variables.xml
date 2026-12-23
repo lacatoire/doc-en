@@ -1105,8 +1105,8 @@ setcookie("MyCookie[bar]", 'Testing 2', time()+3600);
     <simpara>
      That will create two separate cookies although <varname>MyCookie</varname> will now 
      be a single array in the script. If just one cookie should be set
-     with multiple values, consider using <function>serialize</function> or
-     <function>explode</function> on the value first.
+     with multiple values, consider using <function>json_encode</function>
+     on the value first.
     </simpara>
 
     <simpara>
