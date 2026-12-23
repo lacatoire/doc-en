@@ -63,12 +63,14 @@
    <function>move_uploaded_file</function> will return
    &false;.
   </para>
-  <para>
+  <simpara>
    If <parameter>from</parameter> is a valid upload file, but
-   cannot be moved for some reason, no action will occur, and
+   cannot be moved for some reason, the uploaded file is kept, and
    <function>move_uploaded_file</function> will return
    &false;. Additionally, a warning will be issued.
-  </para>
+   If <parameter>to</parameter> is on another filesystem, the file is copied, so
+   a failure can leave an existing destination file truncated or incomplete.
+  </simpara>
  </refsect1>
 
  <refsect1 role="examples">
