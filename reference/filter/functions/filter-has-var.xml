@@ -13,7 +13,11 @@
    <methodparam><type>int</type><parameter>input_type</parameter></methodparam>
    <methodparam><type>string</type><parameter>var_name</parameter></methodparam>
   </methodsynopsis>
-
+  <simpara>
+   Checks whether a variable exists in the original input provided by the
+   <acronym>SAPI</acronym>. Changes made by the script to the corresponding
+   superglobal are ignored.
+  </simpara>
  </refsect1>
  <refsect1 role="parameters">
   &reftitle.parameters;
@@ -40,9 +44,9 @@
  </refsect1>
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <para>
-   &return.success;
-  </para>
+  <simpara>
+   Returns &true; if the variable exists, &false; otherwise.
+  </simpara>
  </refsect1>
 
  <refsect1 role="errors">

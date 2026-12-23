@@ -65,6 +65,15 @@
       which specifies any flags that apply to the filter,
       and the <literal>'options'</literal> key which specifies any options
       that apply to the filter.
+      Without the <literal>'filter'</literal> key, the value is not validated:
+      <constant>FILTER_UNSAFE_RAW</constant> is applied without any diagnostic.
+     </simpara>
+     <simpara>
+      An array is only accepted as an entry with the
+      <constant>FILTER_REQUIRE_ARRAY</constant> or
+      <constant>FILTER_FORCE_ARRAY</constant> flag, with
+      <constant>FILTER_CALLBACK</constant> when no flags are given, or if
+      <parameter>options</parameter> is a filter instead of an array.
      </simpara>
     </listitem>
    </varlistentry>
@@ -111,6 +120,13 @@
    key.
   </simpara>
   <simpara>
+   Throws a <exceptionname>ValueError</exceptionname> if an option of the filter
+   is missing or invalid, such as <literal>regexp</literal> for
+   <constant>FILTER_VALIDATE_REGEXP</constant>, and a
+   <exceptionname>TypeError</exceptionname> if the callback given to
+   <constant>FILTER_CALLBACK</constant> is not valid.
+  </simpara>
+  <simpara>
    As of PHP 8.5.0, throws a
    <exceptionname>Filter\FilterFailedException</exceptionname> if the
    <constant>FILTER_THROW_ON_FAILURE</constant> flag is used for an entry
@@ -131,6 +147,13 @@
      </row>
     </thead>
     <tbody>
+     <row>
+      <entry>8.5.0</entry>
+      <entry>
+       An <constant>E_WARNING</constant> is now emitted if the filter of an entry
+       is unknown. The value is still returned without being validated.
+      </entry>
+     </row>
      <row>
       <entry>8.0.0</entry>
       <entry>
