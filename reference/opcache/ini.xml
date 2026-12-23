@@ -620,8 +620,10 @@
      already been cached when <function>file_exists</function>,
      <function>is_file</function> and <function>is_readable</function> are
      called. This may increase performance in applications that check the
-     existence and readability of PHP scripts, but risks returning stale data
-     if
+     existence and readability of PHP scripts, but risks returning stale data:
+     the cached answer is used until the next check of the file (see
+     <link linkend="ini.opcache.revalidate-freq">opcache.revalidate_freq</link>),
+     or without limit if
      <link linkend="ini.opcache.validate-timestamps">opcache.validate_timestamps</link>
      is disabled.
     </simpara>
