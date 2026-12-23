@@ -355,6 +355,7 @@ if (is_resource($process)) {
 
  <refsect1 role="notes">
   &reftitle.notes;
+  &note.exec-sigpipe;
   <note>
    <para>
     Windows compatibility: Descriptors beyond 2 (stderr) are made available to

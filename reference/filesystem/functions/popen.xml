@@ -108,6 +108,7 @@ pclose($handle);
  
  <refsect1 role="notes">
   &reftitle.notes;
+  &note.exec-sigpipe;
   <note>
    <para>
     If you're looking for bi-directional support (two-way), use
