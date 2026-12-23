@@ -70,9 +70,13 @@
    command and have all the data from the command passed directly back without 
    any interference, use the <function>passthru</function> function.
   </para>
-  <para>
-   Returns &false; on failure.
-  </para>
+  <simpara>
+   Returns &false; if the shell cannot be started.
+  </simpara>
+  <simpara>
+   A command that does not exist or that fails is not reported by the return
+   value: check <parameter>result_code</parameter> instead.
+  </simpara>
   <para>
    To get the output of the executed command, be sure to set and use the
    <parameter>output</parameter> parameter.
@@ -81,10 +85,10 @@
 
  <refsect1 role="errors">
   &reftitle.errors;
-  <para>
-   Emits an <constant>E_WARNING</constant> if <function>exec</function>
-   is unable to execute the <parameter>command</parameter>.
-  </para>
+  <simpara>
+   Emits an <constant>E_WARNING</constant> if the shell that runs
+   <parameter>command</parameter> cannot be started.
+  </simpara>
   <para>
    Throws a <classname>ValueError</classname> if <parameter>command</parameter>
    is empty or contains null bytes.
