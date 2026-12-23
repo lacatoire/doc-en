@@ -17,6 +17,13 @@
    from being accepted as correctly spelled. If the word was previously added
    to the personal dictionary, it is also removed from there.
   </simpara>
+  <simpara>
+   With a dictionary returned by <function>enchant_broker_request_dict</function>,
+   the exclusion is saved in a file of the system user running PHP, and the word
+   is refused by all later scripts of that user.
+   Use <function>enchant_dict_remove_from_session</function> for an exclusion
+   that must not be saved.
+  </simpara>
  </refsect1>
 
  <refsect1 role="parameters">

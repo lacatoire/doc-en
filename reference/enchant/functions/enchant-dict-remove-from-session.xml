@@ -3,7 +3,7 @@
 <refentry xml:id="function.enchant-dict-remove-from-session" xmlns="http://docbook.org/ns/docbook">
  <refnamediv>
   <refname>enchant_dict_remove_from_session</refname>
-  <refpurpose>Remove a word from the session dictionary</refpurpose>
+  <refpurpose>Exclude a word from the current spell-checking session</refpurpose>
  </refnamediv>
  <refsect1 role="description">
   &reftitle.description;
@@ -13,8 +13,10 @@
    <methodparam><type>string</type><parameter>word</parameter></methodparam>
   </methodsynopsis>
   <simpara>
-   Removes a word that was previously added to the current spell-checking
-   session via <function>enchant_dict_add_to_session</function>.
+   Excludes a word from the current spell-checking session: it is refused
+   afterwards, even if it is in the dictionary or was never added to the session.
+   Nothing is saved, and <function>enchant_dict_add_to_session</function> makes
+   the word accepted again.
   </simpara>
  </refsect1>
 
@@ -26,7 +28,7 @@
     <term><parameter>word</parameter></term>
     <listitem>
      <simpara>
-      The word to remove from the session.
+      The word to exclude from the session.
      </simpara>
     </listitem>
    </varlistentry>

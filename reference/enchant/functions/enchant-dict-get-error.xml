@@ -12,7 +12,9 @@
    <methodparam><type>EnchantDictionary</type><parameter>dictionary</parameter></methodparam>
   </methodsynopsis>
   <simpara>
-   Returns the last error of the current spelling-session
+   Returns the error of the last operation on the dictionary.
+   The next operation can clear the message, so it has to be read right after
+   the call that failed.
   </simpara>
 
  </refsect1>
@@ -25,7 +27,7 @@
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
   <simpara>
-   Returns the error message as string or &false; if no error occurred.
+   Returns the error message as string or &false; if there is none.
   </simpara>
  </refsect1>
 

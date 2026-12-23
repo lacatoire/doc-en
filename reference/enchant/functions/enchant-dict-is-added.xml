@@ -3,7 +3,7 @@
 <refentry xmlns="http://docbook.org/ns/docbook" xml:id="function.enchant-dict-is-added">
  <refnamediv>
   <refname>enchant_dict_is_added</refname>
-  <refpurpose>Whether or not 'word' exists in this spelling-session</refpurpose>
+  <refpurpose>Whether or not a word was added to the session or to the personal word list</refpurpose>
  </refnamediv>
  <refsect1 role="description">
   &reftitle.description;
@@ -13,7 +13,9 @@
    <methodparam><type>string</type><parameter>word</parameter></methodparam>
   </methodsynopsis>
  <simpara>
-  Tells whether or not a word already exists in the current session.
+  Tells whether or not a word was added to the current session with
+  <function>enchant_dict_add_to_session</function>, or to the personal word list
+  with <function>enchant_dict_add</function>, even by an earlier script.
  </simpara>
  </refsect1>
  <refsect1 role="parameters">
@@ -33,7 +35,7 @@
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
   <simpara>
-   Returns &true; if the word exists or &false;
+   Returns &true; if the word was added, &false; otherwise.
   </simpara>
  </refsect1>
 

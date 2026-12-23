@@ -35,7 +35,8 @@
     <listitem>
      <simpara>
       If the word is not correctly spelled, this variable will
-      contain an array of suggestions.
+      contain an array of suggestions. It is set to an empty array if the
+      word is correctly spelled or has no suggestion.
      </simpara>
     </listitem>
    </varlistentry>

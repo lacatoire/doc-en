@@ -20,6 +20,11 @@
    be used as a language tag to declare a default ordering for any
    language that does not explicitly declare an ordering.
   </simpara>
+  <simpara>
+   The <filename>enchant.ordering</filename> files of the Enchant library
+   count as such a declaration: the "*" tag has no effect on a language
+   listed there.
+  </simpara>
 
  </refsect1>
  <refsect1 role="parameters">
@@ -40,7 +45,8 @@
     <term><parameter>ordering</parameter></term>
     <listitem>
      <simpara>
-      Comma delimited list of provider names
+      Comma delimited list of provider names. An unknown name is accepted
+      without any diagnostic.
      </simpara>
     </listitem>
    </varlistentry>
@@ -49,7 +55,7 @@
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
   <simpara>
-   &return.success;
+   &return.true.always;
   </simpara>
  </refsect1>
 
