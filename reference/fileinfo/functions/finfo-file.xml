@@ -53,6 +53,8 @@
      <simpara>
       One or disjunction of more <link linkend="fileinfo.constants">Fileinfo
       constants</link>.
+      <constant>FILEINFO_NONE</constant> keeps the flags of
+      <parameter>finfo</parameter>, any other value replaces them for this call.
      </simpara>
     </listitem>
    </varlistentry>
