@@ -138,8 +138,8 @@ $handle = fopen("c:\\folder\\resource.txt", "r");
           <row>
            <entry><literal>'a+'</literal></entry>
            <entry>
-            Open for reading and writing; place the file pointer at
-            the end of the file. If the file does not exist, attempt to
+            Open for reading and writing; reading starts at the beginning
+            of the file. If the file does not exist, attempt to
             create it. In this mode, <function>fseek</function> only affects
             the reading position, writes are always appended.
            </entry>
