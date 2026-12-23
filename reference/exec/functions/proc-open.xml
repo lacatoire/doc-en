@@ -107,17 +107,17 @@
         </member>
         <member>
          An array whose first element is <literal>socket</literal>, to pass one
-         end of a socket pair to the process (available as of PHP 8.0.0).
+         end of a socket pair to the process.
         </member>
         <member>
          An array whose first element is <literal>redirect</literal> and whose
          second element is the number of another descriptor, to redirect this
          descriptor to the same target as that one, for example
-         <literal>[2 =&gt; ['redirect', 1]]</literal> (available as of PHP 7.4.0).
+         <literal>[2 =&gt; ['redirect', 1]]</literal>.
         </member>
         <member>
          An array containing only <literal>null</literal>, to discard the data
-         written by the process on this descriptor (available as of PHP 7.4.0).
+         written by the process on this descriptor.
         </member>
         <member>
          A stream resource representing a real file descriptor (e.g. opened file,
