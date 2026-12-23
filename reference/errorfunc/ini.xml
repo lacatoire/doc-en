@@ -219,6 +219,7 @@
       <constant>E_USER_ERROR</constant>,
       <constant>E_RECOVERABLE_ERROR</constant>, and
       <constant>E_PARSE</constant>.
+      Parse errors are reported without a backtrace.
      </simpara>
     </listitem>
    </varlistentry>
@@ -538,10 +539,13 @@
      <type>int</type>
     </term>
     <listitem>
-     <para>
+     <simpara>
       File mode for the file described set in
       <link linkend="ini.error-log">error_log</link>.
-     </para>
+      The value is octal and needs a leading zero, as in <literal>0600</literal>.
+      Without it, the value is read as a decimal number, and a value greater than
+      <literal>0777</literal> is replaced by <literal>0644</literal>.
+     </simpara>
     </listitem>
    </varlistentry>
 

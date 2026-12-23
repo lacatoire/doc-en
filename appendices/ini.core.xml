@@ -327,9 +327,11 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
        <type>bool</type>
       </term>
       <listitem>
-       <para>
-        Excludes arguments from stack traces generated from exceptions.
-       </para>
+       <simpara>
+        Excludes arguments from stack traces generated from exceptions and, as of
+        PHP 8.5.0, from the
+        <link linkend="ini.fatal-error-backtraces">backtraces of fatal errors</link>.
+       </simpara>
       </listitem>
      </varlistentry>
 
