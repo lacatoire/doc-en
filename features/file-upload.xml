@@ -205,8 +205,10 @@ print "</pre>";
    </simpara>
    <simpara>
     If no file is selected for upload in your form, PHP will return
-    <varname>$_FILES['userfile']['size']</varname> as 0, and
-    <varname>$_FILES['userfile']['tmp_name']</varname> as none.
+    <varname>$_FILES['userfile']['size']</varname> as 0,
+    <varname>$_FILES['userfile']['tmp_name']</varname> as an empty string, and
+    <varname>$_FILES['userfile']['error']</varname> as
+    <constant>UPLOAD_ERR_NO_FILE</constant>.
    </simpara>
    <simpara>
     The file will be deleted from the temporary directory at the end
