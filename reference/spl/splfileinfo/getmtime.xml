@@ -24,9 +24,17 @@
 
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <para>
-   Returns the last modified time for the file, in a Unix timestamp on success, or &false; on failure.
-  </para>
+  <simpara>
+   Returns the last modified time for the file, in a Unix timestamp on success, or &false; if the filename is empty.
+  </simpara>
+ </refsect1>
+
+ <refsect1 role="errors">
+  &reftitle.errors;
+  <simpara>
+   Throws a <exceptionname>RuntimeException</exceptionname> if the file does not
+   exist or its status cannot be read.
+  </simpara>
  </refsect1>
 
  <refsect1 role="examples">
