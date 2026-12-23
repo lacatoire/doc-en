@@ -16,23 +16,23 @@
    <methodparam choice="opt"><type>int</type><parameter>offset</parameter><initializer>0</initializer></methodparam>
    <methodparam choice="opt"><type class="union"><type>int</type><type>null</type></type><parameter>length</parameter><initializer>&null;</initializer></methodparam>
   </methodsynopsis>
-  <para> 
+  <simpara>
    This function is similar to <function>file</function>, except that
    <function>file_get_contents</function> returns the file in a 
    <type>string</type>, starting at the specified <parameter>offset</parameter> 
-   up to <parameter>length</parameter> bytes. On failure, 
+   up to <parameter>length</parameter> bytes. If the file cannot be opened,
    <function>file_get_contents</function> will return &false;.
-  </para>
-  <para>
+  </simpara>
+  <simpara>
    <function>file_get_contents</function> is the preferred way to read the
-   contents of a file into a string.  It will use memory mapping techniques if
-   supported by your OS to enhance performance.
-  </para>
+   contents of a file into a string.
+  </simpara>
   <note>
-   <para>
+   <simpara>
     If you're opening a URI with special characters, such as spaces, you
-    need to encode the URI with <function>urlencode</function>.
-   </para>
+    need to encode each path segment with <function>rawurlencode</function> and
+    each query string value with <function>urlencode</function>, not the whole URI.
+   </simpara>
   </note>
  </refsect1>
 
@@ -104,9 +104,14 @@
 
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <para>
-   The function returns the read data &return.falseforfailure;.
-  </para>
+  <simpara>
+   The function returns the read data, or &false; if the file cannot be opened or
+   if seeking to <parameter>offset</parameter> fails.
+  </simpara>
+  <simpara>
+   If reading fails after the file was opened, the data read so far is returned,
+   which can be an empty string.
+  </simpara>
   &return.falseproblem;
  </refsect1>
 
@@ -121,11 +126,13 @@
    <parameter>filename</parameter> cannot be found, or if seeking to the
    specified <parameter>offset</parameter> in the stream fails.
   </simpara>
-  <para>
+  <simpara>
    When <function>file_get_contents</function> is called on a directory,
-   an <constant>E_WARNING</constant> level error is generated on Windows,
-   and as of PHP 7.4 on other operating systems as well.
-  </para>
+   an <constant>E_WARNING</constant> level error is generated on Windows.
+   On other operating systems, the directory can be opened but not read:
+   an <constant>E_NOTICE</constant> level error is generated and an empty string
+   is returned.
+  </simpara>
  </refsect1>
 
  <refsect1 role="changelog">
@@ -186,9 +193,9 @@ echo $homepage;
 <![CDATA[
 <?php
 // If strict types are enabled i.e. declare(strict_types=1);
-$file = file_get_contents('./people.txt', true);
+$file = file_get_contents('people.txt', true);
 // Otherwise
-$file = file_get_contents('./people.txt', FILE_USE_INCLUDE_PATH);
+$file = file_get_contents('people.txt', FILE_USE_INCLUDE_PATH);
 ?>
 ]]>
     </programlisting>
@@ -198,8 +205,8 @@ $file = file_get_contents('./people.txt', FILE_USE_INCLUDE_PATH);
     <programlisting role="php">
 <![CDATA[
 <?php
-// Read 14 characters starting from the 21st character
-$section = file_get_contents('./people.txt', FALSE, NULL, 20, 14);
+// Read 12 bytes starting from the 21st byte
+$section = file_get_contents('./people.txt', FALSE, NULL, 20, 12);
 var_dump($section);
 ?>
 ]]>
@@ -207,7 +214,7 @@ var_dump($section);
     &example.outputs.similar;
     <screen>
 <![CDATA[
-string(14) "lle Bjori Ro" 
+string(12) "lle Bjori Ro"
 ]]>
     </screen>
    </example>

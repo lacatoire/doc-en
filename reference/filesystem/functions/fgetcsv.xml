@@ -64,17 +64,21 @@
     <varlistentry>
      <term><parameter>length</parameter></term>
      <listitem>
-      <para>
-       Must be greater than the longest line (in characters) to be found in
+      <simpara>
+       Must be greater than the longest line (in bytes) to be found in
        the CSV file (allowing for trailing line-end characters). Otherwise the
-       line is split in chunks of <parameter>length</parameter> characters,
+       line is split in chunks of <parameter>length</parameter> bytes,
        unless the split would occur inside an enclosure.
-      </para>
+      </simpara>
       <para>
        Omitting this parameter (or setting it to 0,
        or &null; in PHP 8.0.0 or later) the maximum line length is not limited,
        which is slightly slower.
       </para>
+      <simpara>
+       A <exceptionname>ValueError</exceptionname> is thrown if this parameter is
+       negative.
+      </simpara>
      </listitem>
     </varlistentry>
     <varlistentry>

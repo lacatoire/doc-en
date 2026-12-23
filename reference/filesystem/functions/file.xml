@@ -102,11 +102,15 @@
 
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <para>
+  <simpara>
    Returns the file in an array. Each element of the array corresponds to a
-   line in the file, with the newline still attached. Upon failure,
-   <function>file</function> returns &false;.
-  </para>
+   line in the file, with the newline still attached. If the file cannot be
+   opened, <function>file</function> returns &false;.
+  </simpara>
+  <simpara>
+   If reading fails after the file was opened, the lines read so far are
+   returned, which can be an empty array.
+  </simpara>
   <note>
    <para>
     Each line in the resulting array will include the line ending, unless
@@ -127,6 +131,10 @@
    Emits an <constant>E_WARNING</constant> level error if the file
    does not exist.
   </para>
+  <simpara>
+   Emits an <constant>E_NOTICE</constant> if reading fails, for example on a
+   directory.
+  </simpara>
  </refsect1>
 
  <refsect1 role="changelog">

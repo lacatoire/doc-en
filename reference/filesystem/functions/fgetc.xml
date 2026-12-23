@@ -33,10 +33,11 @@
 
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <para>
+  <simpara>
    Returns a string containing a single character read from the file pointed
-   to by <parameter>stream</parameter>. Returns &false; on EOF.
-  </para>
+   to by <parameter>stream</parameter>. Returns &false; on EOF, or if a socket
+   times out or a non-blocking stream has no data available.
+  </simpara>
   &return.falseproblem;
  </refsect1>
 
@@ -50,7 +51,7 @@
 <?php
 $fp = fopen('somefile.txt', 'r');
 if (!$fp) {
-    echo 'Could not open file somefile.txt';
+    exit('Could not open file somefile.txt');
 }
 while (false !== ($char = fgetc($fp))) {
     echo "$char\n";
