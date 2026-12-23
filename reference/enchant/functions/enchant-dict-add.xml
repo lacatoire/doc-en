@@ -15,6 +15,13 @@
   <simpara>
    Add a word to personal word list of the given dictionary.
   </simpara>
+  <simpara>
+   With a dictionary returned by <function>enchant_broker_request_dict</function>,
+   the word is saved in a file of the system user running PHP, and is accepted
+   by all later scripts of that user.
+   Use <function>enchant_dict_add_to_session</function> for a word that must not
+   be saved.
+  </simpara>
  </refsect1>
  <refsect1 role="parameters">
   &reftitle.parameters;

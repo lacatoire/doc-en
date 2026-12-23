@@ -19,6 +19,10 @@
     that future occurrences of <parameter>misspelled</parameter> will be replaced with <parameter>correct</parameter>. So it might
     bump <parameter>correct</parameter> up in the suggestion list.
   </simpara>
+  <simpara>
+   This function only had an effect with the Aspell provider, and does nothing
+   with libenchant 2.5.0 or later.
+  </simpara>
  </refsect1>
  <refsect1 role="parameters">
   &reftitle.parameters;

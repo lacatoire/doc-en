@@ -16,6 +16,12 @@
    any individual provider library. Everything should "just work"
    for any and every definition of "just working."
   </simpara>
+  <note>
+   <simpara>
+    All words must be encoded in UTF-8, whatever the encoding of the dictionary.
+    A correct word in another encoding is reported as misspelled.
+   </simpara>
+  </note>
   <para>
    Enchant supports the following backends:
    <itemizedlist>
