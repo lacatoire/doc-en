@@ -52,11 +52,14 @@
        remaining buffer of that stream will be copied to the specified file.
        This is similar with using <function>stream_copy_to_stream</function>.
       </para>
-      <para>
+      <simpara>
        You can also specify the <parameter>data</parameter> parameter as a single
        dimension array. This is equivalent to
-       <literal>file_put_contents($filename, implode('', $array))</literal>.
-      </para>
+       <literal>file_put_contents($filename, implode('', $array))</literal>,
+       except that each element is written separately. When several processes
+       append to the same file, use <constant>LOCK_EX</constant> or pass a single
+       string to keep the elements together.
+      </simpara>
      </listitem>
     </varlistentry>
     <varlistentry>

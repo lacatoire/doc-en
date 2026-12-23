@@ -14,14 +14,21 @@
    <methodparam><type>string</type><parameter>to</parameter></methodparam>
    <methodparam choice="opt"><type class="union"><type>resource</type><type>null</type></type><parameter>context</parameter><initializer>&null;</initializer></methodparam>
   </methodsynopsis>
-  <para>
+  <simpara>
    Attempts to rename <parameter>from</parameter> to
    <parameter>to</parameter>, moving it between directories if necessary.
    If renaming a file and <parameter>to</parameter> exists,
    it will be overwritten. If renaming a directory and
    <parameter>to</parameter> exists,
-   this function will emit a warning.
-  </para>
+   this function will emit a warning, unless <parameter>to</parameter> is an
+   empty directory, which is replaced on POSIX systems.
+  </simpara>
+  <simpara>
+   To another filesystem, the file is copied, then the original is deleted: the
+   operation is not atomic, and a symbolic link is replaced by a copy of its
+   target. A directory cannot be moved this way, &false; is returned and an
+   <constant>E_WARNING</constant> is emitted.
+  </simpara>
  </refsect1>
 
  <refsect1 role="parameters">
