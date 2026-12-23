@@ -73,8 +73,8 @@
 
     <note>
      <simpara>
-      String values are trimmed using <function>trim</function>
-      before validation.
+      Spaces, tabs, vertical tabs, newlines and carriage returns around the
+      value are removed before validation.
      </simpara>
     </note>
 
@@ -149,8 +149,8 @@
 
     <note>
      <simpara>
-      String values are trimmed using <function>trim</function>
-      before validation.
+      Spaces, tabs, vertical tabs, newlines and carriage returns around the
+      value are removed before validation.
      </simpara>
     </note>
 
@@ -190,6 +190,18 @@
        </simpara>
       </listitem>
      </varlistentry>
+     <varlistentry>
+      <term><literal>thousand</literal></term>
+      <listitem>
+       <simpara>
+        The characters accepted as thousand separators when the
+        <constant>FILTER_FLAG_ALLOW_THOUSAND</constant> flag is used, instead of the
+        default ones. Each byte is a separator of its own, so a multibyte
+        character cannot be used. A <exceptionname>ValueError</exceptionname> is
+        thrown if this option is an empty string.
+       </simpara>
+      </listitem>
+     </varlistentry>
     </variablelist>
     <variablelist xml:id="filter.constants.validation.float.flags">
      <title>Optional Flags</title>
@@ -200,8 +212,9 @@
       </term>
       <listitem>
        <simpara>
-        Accept commas (<literal>,</literal>),
-        which usually represent the thousand separator.
+        Accept thousand separators: commas (<literal>,</literal>), apostrophes
+        (<literal>'</literal>), and dots (<literal>.</literal>) if the
+        <literal>decimal</literal> option is another character.
        </simpara>
       </listitem>
      </varlistentry>
@@ -258,6 +271,19 @@
       <listitem>
        <simpara>
         Value to return in case the filter fails.
+       </simpara>
+      </listitem>
+     </varlistentry>
+     <varlistentry>
+      <term><literal>uri_parser_class</literal></term>
+      <listitem>
+       <simpara>
+        The class used to parse the <acronym>URL</acronym>:
+        <classname>Uri\Rfc3986\Uri</classname> or
+        <classname>Uri\WhatWg\Url</classname>.
+        The syntax of the domain name is then not checked by the filter.
+        A <exceptionname>ValueError</exceptionname> is thrown for any other class.
+        Available as of PHP 8.5.0.
        </simpara>
       </listitem>
      </varlistentry>
@@ -397,8 +423,8 @@ string(18) "gopher://127.0.0.1"
      <link xlink:href="&url.rfc;952">RFC 952</link>,
      <link xlink:href="&url.rfc;1034">RFC 1034</link>,
      <link xlink:href="&url.rfc;1035">RFC 1035</link>,
-     <link xlink:href="&url.rfc;1034">RFC 1123</link>,
-     <link xlink:href="&url.rfc;1034">RFC 2732</link>,
+     <link xlink:href="&url.rfc;1123">RFC 1123</link>,
+     <link xlink:href="&url.rfc;2732">RFC 2732</link>,
      and
      <link xlink:href="&url.rfc;2181">RFC 2181</link>.
     </simpara>
@@ -437,7 +463,7 @@ string(18) "gopher://127.0.0.1"
       by a <literal>.</literal>) is at most 63 characters. Unless
       <constant>FILTER_FLAG_HOSTNAME</constant> is used to ensure that the
       domain is also a valid host name, whitespace, metacharacters, control
-      bytes, and even NUL bytes are accepted by the filter.
+      bytes, and even NUL bytes are accepted by the filter, as is the empty string.
      </simpara>
      <informalexample>
       <programlisting role="php">
@@ -655,6 +681,16 @@ string(52) "space:> <, tab:>	<, newline: >
       <listitem>
        <simpara>
         Value to return in case the filter fails.
+       </simpara>
+      </listitem>
+     </varlistentry>
+     <varlistentry>
+      <term><literal>separator</literal></term>
+      <listitem>
+       <simpara>
+        The only separator accepted: <literal>-</literal>, <literal>:</literal> or
+        <literal>.</literal>. It must be exactly one character long, otherwise a
+        <exceptionname>ValueError</exceptionname> is thrown.
        </simpara>
       </listitem>
      </varlistentry>
