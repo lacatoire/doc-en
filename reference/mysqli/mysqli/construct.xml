@@ -253,9 +253,9 @@ $db = new FooMysqli('localhost', 'my_user', 'my_password', 'my_db', 3306, null, 
 <![CDATA[
 <?php
 
-error_reporting(0);
 mysqli_report(MYSQLI_REPORT_OFF);
-$mysqli = new mysqli('localhost', 'my_user', 'my_password', 'my_db');
+/* @ is used to suppress warnings */
+$mysqli = @new mysqli('localhost', 'my_user', 'my_password', 'my_db');
 if ($mysqli->connect_errno) {
     throw new RuntimeException('mysqli connection error: ' . $mysqli->connect_error);
 }
@@ -272,9 +272,9 @@ if ($mysqli->errno) {
 <![CDATA[
 <?php
 
-error_reporting(0);
 mysqli_report(MYSQLI_REPORT_OFF);
-$mysqli = mysqli_connect('localhost', 'my_user', 'my_password', 'my_db');
+/* @ is used to suppress warnings */
+$mysqli = @mysqli_connect('localhost', 'my_user', 'my_password', 'my_db');
 if (mysqli_connect_errno()) {
     throw new RuntimeException('mysqli connection error: ' . mysqli_connect_error());
 }
