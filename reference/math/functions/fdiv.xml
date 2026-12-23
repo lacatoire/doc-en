@@ -18,10 +18,10 @@
    If the <parameter>num2</parameter> is zero, then one of <constant>INF</constant>,
    -<constant>INF</constant>, or <constant>NAN</constant> will be returned.
   </para>
-  <para>
-   Note that in comparisons, <constant>NAN</constant> will never be equal (<code>==</code>) or identical (<code>===</code>) to
-   any value, including itself.
-  </para>
+  <simpara>
+   Note that in comparisons, <constant>NAN</constant> will never be identical (<code>===</code>) to any value, including itself,
+   nor equal (<code>==</code>) to any value except &true;.
+  </simpara>
  </refsect1>
  <refsect1 role="parameters">
   &reftitle.parameters;
