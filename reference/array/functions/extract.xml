@@ -244,17 +244,15 @@ blue, large, sphere, medium
  <refsect1 role="notes">
   &reftitle.notes;
   <warning>
-   <para>
+   <simpara>
     Do not use <function>extract</function> on untrusted data, like
     user input
     (i.e. <varname>$_GET</varname>, <varname>$_FILES</varname>, etc.).
     If you do, make sure you use one of the non-overwriting
     <parameter>flags</parameter> values such as
-    <constant>EXTR_SKIP</constant> and be aware that you should extract
-    in the same order that's defined in
-    <link linkend="ini.variables-order">variables_order</link> within the
-    <link linkend="ini">&php.ini;</link>.
-   </para>
+    <constant>EXTR_SKIP</constant> and be aware that the first extracted value
+    is then the one that is kept.
+   </simpara>
   </warning>
  </refsect1>
  <refsect1 role="seealso">
