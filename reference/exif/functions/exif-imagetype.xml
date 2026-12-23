@@ -14,7 +14,8 @@
    </methodsynopsis>
    <simpara>
     <function>exif_imagetype</function> reads the first bytes of an image and
-    checks its signature.
+    checks its signature. A file that matches no signature is read to the end,
+    which can be slow for a large file.
    </simpara>
    <simpara>
     <function>exif_imagetype</function> can be used to avoid calls to other
@@ -143,6 +144,10 @@
      </tgroup>
     </table>
    </para>
+   <simpara>
+    As of PHP 8.5.0, <constant>IMAGETYPE_SVG</constant> is also returned for an SVG
+    image with a width and a height, if the libxml extension is loaded.
+   </simpara>
 
    <note>
     <simpara>
@@ -181,7 +186,7 @@
       <row>
        <entry>8.5.0</entry>
        <entry>
-        Added HEIF support.
+        Added HEIF support, and SVG support if the libxml extension is loaded.
        </entry>
       </row>
      </tbody>

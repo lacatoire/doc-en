@@ -45,7 +45,8 @@
     <term><parameter>width</parameter></term>
     <listitem>
      <simpara>
-      The return width of the returned thumbnail.
+      The width of the returned thumbnail, as given by the tags of the file if
+      present. It is <literal>0</literal> if the size cannot be determined.
      </simpara>
     </listitem>
    </varlistentry>
@@ -53,7 +54,8 @@
     <term><parameter>height</parameter></term>
     <listitem>
      <simpara>
-      The returned height of the returned thumbnail.
+      The height of the returned thumbnail, as given by the tags of the file if
+      present. It is <literal>0</literal> if the size cannot be determined.
      </simpara>
     </listitem>
    </varlistentry>
@@ -61,8 +63,9 @@
     <term><parameter>image_type</parameter></term>
     <listitem>
      <simpara>
-      The returned image type of the returned thumbnail.  This is either
-      <acronym>TIFF</acronym> or <acronym>JPEG</acronym>.
+      The returned image type of the returned thumbnail.  This is
+      <constant>IMAGETYPE_JPEG</constant>, <constant>IMAGETYPE_TIFF_II</constant>
+      or <constant>IMAGETYPE_TIFF_MM</constant>.
      </simpara>
     </listitem>
    </varlistentry>
@@ -87,6 +90,25 @@
      </row>
     </thead>
     <tbody>
+     <row>
+      <entry>8.6.0</entry>
+      <entry>
+       Added WebP support.
+      </entry>
+     </row>
+     <row>
+      <entry>8.5.0</entry>
+      <entry>
+       Added HEIF support.
+      </entry>
+     </row>
+     <row>
+      <entry>8.5.0</entry>
+      <entry>
+       <parameter>width</parameter> is now set when <parameter>height</parameter>
+       is not passed.
+      </entry>
+     </row>
      <row>
       <entry>7.2.0</entry>
       <entry>
