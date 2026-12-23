@@ -130,16 +130,6 @@
        </entry>
       </row>
       <row>
-       <entry>8.0.0</entry>
-       <entry>
-        A <exceptionname>ValueError</exceptionname> is now thrown if
-        <parameter>offset</parameter> is outside of <parameter>string</parameter>,
-        if <parameter>format</parameter> contains an unknown format code, or if a
-        64-bit format code is used on a 32-bit version of PHP; previously, an
-        <constant>E_WARNING</constant> was emitted and &false; was returned.
-       </entry>
-      </row>
-      <row>
        <entry>7.2.0</entry>
        <entry>
         <type>float</type> and <type>double</type> types supports both Big Endian and Little Endian.
