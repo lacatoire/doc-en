@@ -95,14 +95,6 @@
        </entry>
       </row>
       <row>
-       <entry>8.0.0</entry>
-       <entry>
-        Now throws an <exceptionname>Error</exceptionname> if the arrays to merge
-        contain a reference cycle (recursion); previously, an error of
-        level <constant>E_WARNING</constant> was raised instead.
-       </entry>
-      </row>
-      <row>
        <entry>7.4.0</entry>
        <entry>
         This function can now be called without any parameter.
