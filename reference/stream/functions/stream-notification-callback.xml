@@ -225,6 +225,7 @@ function stream_notification_callback($notification_code, $severity, $message, $
 
     case STREAM_NOTIFY_REDIRECTED:
         echo "Being redirected to: ", $message, "\n";
+        $filesize = null;
         break;
 
     case STREAM_NOTIFY_CONNECT:
