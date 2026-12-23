@@ -76,6 +76,12 @@ in order for it to continue running in the background, the output of the
 program must be redirected to a file or another output stream. Failing to do so
 will cause PHP to hang until the execution of the program ends.</simpara></note>'>
 
+<!ENTITY note.exec-sigpipe '<note xmlns="http://docbook.org/ns/docbook"><simpara>PHP ignores the
+<literal>SIGPIPE</literal> signal, and so do the commands it starts. In a pipeline such as
+<literal>cat /dev/urandom | tr -dc a-z | fold -w 32 | head -n 1</literal>, a program that relies on this signal to stop
+may never end, and PHP waits for it. Limit the amount of data at the start of the pipeline
+instead.</simpara></note>'>
+
 <!ENTITY note.exec-bypass-shell '<note xmlns="http://docbook.org/ns/docbook"><simpara>On Windows <function>exec</function>
 will first start cmd.exe to launch the command. If you want to start an external program without starting cmd.exe
 use <function>proc_open</function> with the <parameter>bypass_shell</parameter> option set.</simpara></note>'>

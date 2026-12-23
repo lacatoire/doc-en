@@ -149,6 +149,7 @@ Array
   &reftitle.notes;
   &warn.escapeshell;
   &note.exec-bg;
+  &note.exec-sigpipe;
   &note.exec-bypass-shell;
  </refsect1>
 

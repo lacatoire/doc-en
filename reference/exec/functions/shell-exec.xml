@@ -110,6 +110,11 @@ echo "<pre>$output</pre>";
   </para>
  </refsect1>
 
+ <refsect1 role="notes">
+  &reftitle.notes;
+  &note.exec-sigpipe;
+ </refsect1>
+
  <refsect1 role="seealso">
   &reftitle.seealso;
   <para>

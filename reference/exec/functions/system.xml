@@ -132,6 +132,7 @@ echo '
   &reftitle.notes;
   &warn.escapeshell;
   &note.exec-bg;
+  &note.exec-sigpipe;
  </refsect1>
 
  <refsect1 role="seealso">
