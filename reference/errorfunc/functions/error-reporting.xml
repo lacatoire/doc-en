@@ -21,6 +21,13 @@
    not set, <function>error_reporting</function> will just return
    the current error reporting level.
   </para>
+  <note>
+   <simpara>
+    Unlike <function>ini_set</function>, this function also changes a level set
+    with <link linkend="configuration.changes.apache">php_admin_value</link>,
+    until the end of the request.
+   </simpara>
+  </note>
  </refsect1>
 
  <refsect1 role="parameters">

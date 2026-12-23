@@ -22,6 +22,8 @@
    <link linkend="configuration.file.per-user">.user.ini</link> files
    or at runtime, like those set with
    <link linkend="configuration.changes.apache">php_admin_value</link>.
+   The only exception is <link linkend="ini.error-reporting">error_reporting</link>,
+   which <function>error_reporting</function> can still change at runtime.
   </simpara>
   <simpara>
    Regardless of their order in &php.ini;,

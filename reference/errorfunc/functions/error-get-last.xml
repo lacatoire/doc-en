@@ -30,10 +30,17 @@
    Returns &null; if there hasn't been an error yet.
   </para>
   <simpara>
+   An error handled by a function set with <function>set_error_handler</function>
+   is not recorded, unless that function returns &false;: the result is then
+   &null; or an older error.
+  </simpara>
+  <simpara>
    As of PHP 8.5.0, for fatal errors with
    <link linkend="ini.fatal-error-backtraces">fatal_error_backtraces</link>
    enabled, the array also contains a <literal>"trace"</literal> key
-   with the backtrace as an <type>array</type>.
+   with the backtrace as an <type>array</type>, including the arguments
+   unless <link linkend="ini.zend.exception-ignore-args">zend.exception_ignore_args</link>
+   is enabled.
    Fatal errors caused by uncaught exceptions do not include this key.
   </simpara>
  </refsect1>
