@@ -39,6 +39,10 @@
   <para>
    Returns the value of the last element or &false; for empty array.
   </para>
+  <simpara>
+   &false; is also returned if the last element is &false;. To tell both cases
+   apart, check that <function>key</function> is not &null; after the call.
+  </simpara>
  </refsect1>
 
  <refsect1 role="changelog">
