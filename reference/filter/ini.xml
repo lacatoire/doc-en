@@ -57,12 +57,12 @@
      <simpara>
       Be careful about the default flags for the default filters.
       They should be set explicitly.
-      For example, to configure the default filter to behave exactly like
-      <function>htmlspecialchars</function> the default flags must be set to
+      For example, to configure the default filter to encode HTML special
+      characters including quotes, the default flags must be set to
       <literal>0</literal>, as shown in the example below.
      </simpara>
      <example>
-      <title>Configuring the default filter to act like htmlspecialchars</title>
+      <title>Configuring the default filter to encode HTML special characters</title>
       <programlisting role="php">
 <![CDATA[
 filter.default = full_special_chars

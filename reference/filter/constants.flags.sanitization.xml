@@ -22,7 +22,7 @@
    </term>
    <listitem>
     <simpara>
-     Strip characters with ASCII value greater than 127.
+     Strip characters with ASCII value greater than or equal to 127.
     </simpara>
    </listitem>
   </varlistentry>
@@ -55,7 +55,9 @@
    </term>
    <listitem>
     <simpara>
-     Encode characters with ASCII value greater than 127.
+     Encode characters with ASCII value greater than or equal to 127.
+     Each byte is encoded separately, so the result is wrong for multibyte
+     encodings such as UTF-8.
     </simpara>
    </listitem>
   </varlistentry>
@@ -89,9 +91,10 @@
    </term>
    <listitem>
     <simpara>
-     <!-- TODO Document/check which filters accept this flag (FILTER_UNSAFE_RAW and FILTER_SANITIZE_STRING only) -->
      If sanitizing a string results in an empty string,
-     convert the value to &null;
+     convert the value to &null;.
+     Only <constant>FILTER_UNSAFE_RAW</constant> and
+     <constant>FILTER_SANITIZE_STRING</constant> use this flag.
     </simpara>
    </listitem>
   </varlistentry>
