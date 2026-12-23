@@ -40,15 +40,20 @@
       <type>array</type> or <type>string</type>
      </term>
      <listitem>
-      <para>
+      <simpara>
        Additional headers to be sent during request. Values
        in this option will override other values (such as
        <literal>User-agent:</literal>, <literal>Host:</literal>,
-       and <literal>Authentication:</literal>),
+       and <literal>Authorization:</literal>),
        even when following <literal>Location:</literal> redirects.
        Thus it is not recommended to set a <literal>Host:</literal> header,
        if <parameter>follow_location</parameter> is enabled.
-      </para>
+      </simpara>
+      <simpara>
+       The <literal>Authorization:</literal>, <literal>Cookie:</literal> and
+       <literal>Proxy-Authorization:</literal> headers are not sent when a redirect
+       leads to another scheme, host or port.
+      </simpara>
       <para>
        String value should be <literal>Key: value</literal> pairs delimited by
        <literal>\r\n</literal>, e.g.
@@ -195,6 +200,10 @@
       <para>
        Fetch the content even on failure status codes.
       </para>
+      <simpara>
+       A response with a failure status code and a <literal>Location</literal>
+       header is not treated as a failure: its content is always fetched.
+      </simpara>
       <para>
        Defaults to &false;.
       </para>
@@ -243,6 +252,15 @@
      </row>
     </thead>
     <tbody>
+     <row>
+      <entry>8.5.11, 8.4.26</entry>
+      <entry>
+       The <literal>Authorization:</literal>, <literal>Cookie:</literal> and
+       <literal>Proxy-Authorization:</literal> headers of the
+       <parameter>header</parameter> option are no longer sent when a redirect
+       leads to another scheme, host or port.
+      </entry>
+     </row>
      <row>
       <entry>8.5.0</entry>
       <entry>
