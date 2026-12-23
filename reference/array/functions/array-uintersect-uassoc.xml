@@ -52,6 +52,7 @@
        Key comparison callback function. It is also used to sort the keys
        of each input array, so it may receive two keys from the same array.
       </simpara>
+      &sort.callback.description;
      </listitem>
     </varlistentry>
    </variablelist>
