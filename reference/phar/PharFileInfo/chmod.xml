@@ -12,17 +12,18 @@
    <methodparam><type>int</type><parameter>perms</parameter></methodparam>
   </methodsynopsis>
 
-  <para>
+  <simpara>
    <function>PharFileInfo::chmod</function> allows setting of the executable
-   file permissions bit, as well as read-only bits.  Writeable bits are
-   ignored, and set at runtime based on the
-   <link linkend="ini.phar.readonly">phar.readonly</link> INI variable.
+   file permissions bit, as well as read and write bits.  The write bits are
+   stored, and applied by <methodname>Phar::extractTo</methodname>, but they are
+   masked when read if the
+   <link linkend="ini.phar.readonly">phar.readonly</link> INI variable is enabled.
    As with all functionality that modifies the contents of
    a phar, the <link linkend="ini.phar.readonly">phar.readonly</link> INI variable
    must be off in order to succeed if the file is within a <classname>Phar</classname>
    archive.  Files within <classname>PharData</classname> archives do not have
    this restriction.
-  </para>
+  </simpara>
 
  </refsect1>
 
