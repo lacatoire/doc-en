@@ -53,6 +53,8 @@
      <simpara>
       One or disjunction of more <link linkend="fileinfo.constants">Fileinfo
       constants</link>.
+      <constant>FILEINFO_NONE</constant> keeps the flags of
+      <parameter>finfo</parameter>, any other value replaces them for this call.
      </simpara>
     </listitem>
    </varlistentry>
@@ -118,7 +120,7 @@ echo $finfo->buffer($_POST["script"]) . "\n";
    &example.outputs.similar;
    <screen>
 <![CDATA[
-application/x-sh; charset=us-ascii
+text/x-shellscript; charset=us-ascii
 ]]>
    </screen>
   </example>

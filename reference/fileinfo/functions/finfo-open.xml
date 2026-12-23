@@ -43,10 +43,15 @@
     <listitem>
      <simpara>
       Name of a magic database file, usually something like
-      <filename>/path/to/magic.mime</filename>. If not specified, the
+      <filename>/path/to/magic</filename>. If not specified, the
       <literal>MAGIC</literal> environment variable is used. If the
       environment variable isn't set, then PHP's bundled magic database will
       be used.
+     </simpara>
+     <simpara>
+      If the path contains <literal>.mime</literal>, all the
+      <parameter>flags</parameter> except <constant>FILEINFO_MIME_TYPE</constant>
+      are ignored.
      </simpara>
      <simpara>
       Passing &null; or an empty string will be equivalent to the default
@@ -101,7 +106,7 @@
    <programlisting role="php">
 <![CDATA[
 <?php
-$finfo = new finfo(FILEINFO_MIME, "/usr/share/misc/magic"); // return mime type ala mimetype extension
+$finfo = new finfo(FILEINFO_MIME); // return mime type and encoding
 
 /* get mime-type for a specific file */
 $filename = "/usr/local/something.txt";
@@ -116,7 +121,7 @@ echo $finfo->file($filename);
    <programlisting role="php">
 <![CDATA[
 <?php
-$finfo = finfo_open(FILEINFO_MIME, "/usr/share/misc/magic"); // return mime type ala mimetype extension
+$finfo = finfo_open(FILEINFO_MIME); // return mime type and encoding
 
 if (!$finfo) {
     echo "Opening fileinfo database failed";

@@ -23,7 +23,7 @@
    </term>
    <listitem>
     <simpara>
-     Follow symlinks.
+     Follow symlinks. This flag has no effect: symlinks are always followed.
     </simpara>
    </listitem>
   </varlistentry>
@@ -82,6 +82,7 @@
    <listitem>
     <simpara>
      Look at the contents of blocks or character special devices.
+     This flag has no effect: devices are always read.
     </simpara>
    </listitem>
   </varlistentry>
@@ -103,7 +104,8 @@
    </term>
    <listitem>
     <simpara>
-     If possible preserve the original access time.
+     Preserve the original access time.
+     This flag has no effect: the access time is never preserved.
     </simpara>
    </listitem>
   </varlistentry>
@@ -133,7 +135,7 @@
      For types that commonly have multiple file extensions, such as <literal>JPEG</literal>
      images, then the return value is multiple extensions separated by a forward slash e.g.:
      <literal>"jpeg/jpg/jpe/jfif"</literal>. For unknown types not available in the
-     <filename>magic.mime</filename> database, then return value is <literal>"???"</literal>.
+     magic database, then return value is <literal>"???"</literal>.
     </simpara>
     <simpara>
      Available since PHP 7.2.0.
