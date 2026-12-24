@@ -50,6 +50,14 @@
   </para>
  </refsect1>
 
+ <refsect1 role="errors">
+  &reftitle.errors;
+  <simpara>
+   Throws a <exceptionname>ValueError</exceptionname> if
+   <parameter>length</parameter> is less than <literal>1</literal>.
+  </simpara>
+ </refsect1>
+
  <refsect1 role="changelog">
   &reftitle.changelog;
   <informaltable>
@@ -98,7 +106,6 @@ gzclose($zd);
     <member><function>gzwrite</function></member>
     <member><function>gzopen</function></member>
     <member><function>gzgets</function></member>
-    <member><function>gzgetss</function></member>
     <member><function>gzfile</function></member>
     <member><function>gzpassthru</function></member>
    </simplelist>
