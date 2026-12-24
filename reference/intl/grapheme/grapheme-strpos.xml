@@ -57,8 +57,7 @@
      <listitem>
       <simpara>
        Locale to use. The locale affects how grapheme clusters are defined and
-       how strings are compared. An empty string or &null; uses the default
-       locale.
+       how strings are compared. An empty string uses the default locale.
       </simpara>
       <simpara>
        The locale identifier may include Unicode locale extension keys to
