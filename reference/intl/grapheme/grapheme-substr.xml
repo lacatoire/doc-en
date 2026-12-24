@@ -62,6 +62,10 @@
      <term><parameter>locale</parameter></term>
      <listitem>
       &intl.param.grapheme.locale;
+      <simpara>
+       This parameter has no effect: the boundaries of grapheme units do not
+       depend on the locale in this function.
+      </simpara>
      </listitem>
     </varlistentry>
    </variablelist>
