@@ -34,10 +34,12 @@
 
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <para>
-   Returns an array with all the functions, or &false; if 
-   <parameter>extension</parameter> is not a valid extension.
-  </para>
+  <simpara>
+   Returns an array with all the functions, or &false; if
+   <parameter>extension</parameter> is not a loaded extension, or if it does
+   not define any function, as is the case for
+   <literal>Reflection</literal>.
+  </simpara>
  </refsect1>
 
  <refsect1 role="examples">
