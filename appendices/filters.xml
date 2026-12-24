@@ -300,7 +300,8 @@ fclose($fp);
     <parameter>window</parameter> is the base-2 log of the compression loopback window size.
     Higher values (up to 15 -- 32768 bytes) yield better compression at a cost of memory,
     while lower values (down to 9 -- 512 bytes) yield worse compression in a smaller memory footprint.
-    Default <parameter>window</parameter> size is currently <literal>15</literal>.
+    Default <parameter>window</parameter> size is currently <literal>-15</literal>, which
+    produces raw <literal>DEFLATE</literal> data. <literal>zlib.inflate</literal> has the same default.
 
     The <literal>zlib.deflate</literal> filter implements the compression
     methods <literal>DEFLATE</literal>, <literal>ZLIB</literal> and
@@ -440,7 +441,7 @@ fclose($fp);
     <programlisting role="php">
 <![CDATA[
 <?php
-$params = array('level' => 6, 'window' => 15, 'memory' => 9);
+$params = array('level' => 6, 'window' => -15, 'memory' => 9);
 
 $original_text = "This is a test.\nThis is only a test.\nThis is not an important string.\n";
 echo "The original text is " . strlen($original_text) . " characters long.\n";
@@ -458,7 +459,7 @@ readfile('php://filter/zlib.inflate/resource=test.deflated');
 /* Generates output:
 
 The original text is 70 characters long.
-The compressed file is 56 bytes long.
+The compressed file is 50 bytes long.
 The original text was:
 This is a test.
 This is only a test.
@@ -491,7 +492,7 @@ echo "The compressed file is " . filesize('test.deflated') . " bytes long.\n";
 /* Generates output:
 
 The original text is 70 characters long.
-The compressed file is 56 bytes long.
+The compressed file is 50 bytes long.
 
  */
 ?>
