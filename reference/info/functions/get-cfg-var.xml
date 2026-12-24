@@ -47,10 +47,12 @@
 
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <para>
-   Returns the current value of the PHP configuration variable specified by
-   <parameter>option</parameter>, or &false; if an error occurs.
-  </para>
+  <simpara>
+   Returns the value given to <parameter>option</parameter> in the
+   configuration file or on the command line, or &false; if it is not set
+   there. An <type>array</type> is returned if the option was set with
+   the <literal>option[]</literal> syntax.
+  </simpara>
  </refsect1>
 
  <refsect1 role="seealso">
