@@ -27,6 +27,7 @@
    Returns an array of the names of the declared classes in the current
    script.
   </para>
+  &ext.classobj.aliases-lowercased;
   <note>
    <para>
     Note that depending on what extensions you have compiled or
