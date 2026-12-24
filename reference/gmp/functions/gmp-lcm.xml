@@ -13,10 +13,11 @@
    <methodparam><type class="union"><type>GMP</type><type>int</type><type>string</type></type><parameter>num1</parameter></methodparam>
    <methodparam><type class="union"><type>GMP</type><type>int</type><type>string</type></type><parameter>num2</parameter></methodparam>
   </methodsynopsis>
-  <para>
+  <simpara>
    This function computes the least common multiple (lcm) of
    <parameter>num1</parameter> and <parameter>num2</parameter>.
-  </para>
+   The result is never negative, even if one or both operands are.
+  </simpara>
  </refsect1>
 
  <refsect1 role="parameters">
