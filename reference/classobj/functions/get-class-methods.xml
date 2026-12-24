@@ -32,10 +32,13 @@
  </refsect1>
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <para>
+  <simpara>
    Returns an array of method names defined for the class specified by
    <parameter>object_or_class</parameter>.
-  </para>
+   Only the methods visible from the current scope are returned: private and
+   protected methods are omitted when the function is called from outside of
+   the class.
+  </simpara>
  </refsect1>
 
  <refsect1 role="changelog">
@@ -49,6 +52,13 @@
      </row>
     </thead>
     <tbody>
+     <row>
+      <entry>8.6.0</entry>
+      <entry>
+       The result for <classname>Closure</classname> now includes
+       <literal>__invoke</literal>.
+      </entry>
+     </row>
      <row>
       <entry>8.0.0</entry>
       <entry>
