@@ -16,6 +16,7 @@
   <para>
    Calculates bitwise AND of two GMP numbers.
   </para>
+  &ext.gmp.bitwise-negative;
  </refsect1>
 
  <refsect1 role="parameters">
