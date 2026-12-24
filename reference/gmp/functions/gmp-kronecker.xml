@@ -13,10 +13,11 @@
    <methodparam><type class="union"><type>GMP</type><type>int</type><type>string</type></type><parameter>num1</parameter></methodparam>
    <methodparam><type class="union"><type>GMP</type><type>int</type><type>string</type></type><parameter>num2</parameter></methodparam>
   </methodsynopsis>
-  <para>
+  <simpara>
    This function computes the Kronecker symbol of <parameter>num1</parameter> and
-   <parameter>num2</parameter>.
-  </para>
+   <parameter>num2</parameter>. Unlike with <function>gmp_jacobi</function>,
+   <parameter>num2</parameter> can be even, negative or zero.
+  </simpara>
  </refsect1>
 
  <refsect1 role="parameters">
@@ -39,10 +40,11 @@
 
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <para>
+  <simpara>
    Returns the Kronecker symbol of <parameter>num1</parameter> and
-   <parameter>num2</parameter>
-  </para>
+   <parameter>num2</parameter>: <literal>1</literal>, <literal>-1</literal>,
+   or <literal>0</literal>.
+  </simpara>
  </refsect1>
 
  <refsect1 role="seealso">

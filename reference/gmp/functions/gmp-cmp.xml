@@ -40,11 +40,36 @@
 
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <para>
-   Returns a positive value if <literal>a &gt; b</literal>, zero if
-   <literal>a = b</literal> and a negative value if <literal>a &lt;
-   b</literal>.
-  </para>
+  <simpara>
+   Returns <literal>1</literal> if <parameter>num1</parameter> is greater than
+   <parameter>num2</parameter>, <literal>0</literal> if they are equal, and
+   <literal>-1</literal> if <parameter>num1</parameter> is less than
+   <parameter>num2</parameter>.
+  </simpara>
+ </refsect1>
+
+ <refsect1 role="changelog">
+  &reftitle.changelog;
+  <informaltable>
+   <tgroup cols="2">
+    <thead>
+     <row>
+      <entry>&Version;</entry>
+      <entry>&Description;</entry>
+     </row>
+    </thead>
+    <tbody>
+     <row>
+      <entry>8.5.0</entry>
+      <entry>
+       The result is now always <literal>1</literal>, <literal>0</literal>, or
+       <literal>-1</literal>. Previously, any positive or negative value could
+       be returned.
+      </entry>
+     </row>
+    </tbody>
+   </tgroup>
+  </informaltable>
  </refsect1>
  
  <refsect1 role="examples">
