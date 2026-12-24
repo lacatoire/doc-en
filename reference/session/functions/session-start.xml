@@ -99,10 +99,8 @@
    <parameter>options</parameter> has any non-string key.
   </simpara>
   <simpara>
-   As of PHP 8.0.0, throws a <exceptionname>TypeError</exceptionname> if the
-   value of any option is not of type <type>string</type>, <type>int</type> or
-   <type>bool</type>. Previously, an <constant>E_WARNING</constant> was raised
-   and the option was ignored.
+   Throws a <exceptionname>TypeError</exceptionname> if the value of any option
+   is not of type <type>string</type>, <type>int</type> or <type>bool</type>.
   </simpara>
   <simpara>
    As of PHP 8.5.0, throws a <exceptionname>TypeError</exceptionname> if the
@@ -135,18 +133,11 @@
        </entry>
       </row>
       <row>
-       <entry>8.0.0</entry>
-       <entry>
-        Now throws a <exceptionname>TypeError</exceptionname> if the value of
-        an option is not of type <type>string</type>, <type>int</type> or
-        <type>bool</type>, instead of raising an <constant>E_WARNING</constant>.
-       </entry>
-      </row>
-      <row>
        <entry>7.1.0</entry>
        <entry>
-        <function>session_start</function> now returns &false; instead of
-        &true; when it failed to start the session.
+        <function>session_start</function> now returns &false; and no longer
+        initializes <varname>$_SESSION</varname> when it failed to start the
+        session.
        </entry>
       </row>
      </tbody>
