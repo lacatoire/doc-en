@@ -44,6 +44,11 @@
 
  <refsect1 role="errors">
   &reftitle.errors;
+  <simpara>
+   An <constant>E_WARNING</constant> is emitted if the connection fails, for
+   example if it is refused or if <parameter>hostname</parameter> cannot be
+   resolved.
+  </simpara>
   &ext.network.sockopen-timeout-valueerror;
  </refsect1>
 
