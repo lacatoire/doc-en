@@ -58,6 +58,13 @@
       <link linkend="session.configuration">session configuration directives</link>.
       The keys should not include the <literal>session.</literal> prefix.
      </para>
+     <simpara>
+      The options are not restored when the session ends, and remain set for
+      the rest of the request. If a directive cannot be changed, an
+      <constant>E_WARNING</constant> is raised and the previous value is kept,
+      but the session is still started. If a session is already active, the
+      options are ignored.
+     </simpara>
      <para>
       In addition to the normal set of configuration directives, a
       <literal>read_and_close</literal> option may also be provided. If set to
@@ -65,6 +72,12 @@
       being read, thereby avoiding unnecessary locking if the session data
       won't be changed.
      </para>
+     <simpara>
+      After a session started with <literal>read_and_close</literal>,
+      <varname>$_SESSION</varname> can still be read, but changes are not saved
+      and <function>session_status</function> returns
+      <constant>PHP_SESSION_NONE</constant>.
+     </simpara>
     </listitem>
    </varlistentry>
   </variablelist>
@@ -72,10 +85,11 @@
 
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <para>
+  <simpara>
    This function returns &true; if a session was successfully started,
-   otherwise &false;.
-  </para>
+   otherwise &false;. It also returns &true;, with an
+   <constant>E_NOTICE</constant>, if a session is already active.
+  </simpara>
  </refsect1>
 
  <refsect1 role="errors">
@@ -85,9 +99,12 @@
    <parameter>options</parameter> has any non-string key.
   </simpara>
   <simpara>
+   Throws a <exceptionname>TypeError</exceptionname> if the value of any option
+   is not of type <type>string</type>, <type>int</type> or <type>bool</type>.
+  </simpara>
+  <simpara>
    As of PHP 8.5.0, throws a <exceptionname>TypeError</exceptionname> if the
-   <literal>read_and_close</literal> option is not of type <type>string</type>,
-   <type>int</type> or <type>bool</type>, or if its value cannot be interpreted
+   value of the <literal>read_and_close</literal> option cannot be interpreted
    as an <type>int</type>.
   </simpara>
  </refsect1>
@@ -111,7 +128,8 @@
         <parameter>options</parameter> array has non-string keys, and a
         <exceptionname>TypeError</exceptionname> if the
         <literal>read_and_close</literal> value is not compatible with
-        <type>int</type>.
+        <type>int</type>. A negative <literal>read_and_close</literal> value no
+        longer closes the session.
        </entry>
       </row>
       <row>
