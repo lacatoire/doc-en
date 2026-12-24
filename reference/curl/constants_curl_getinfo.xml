@@ -159,7 +159,9 @@
   <listitem>
    <simpara>
     <literal>Content-Type</literal> of the requested document.
-    NULL indicates server did not send valid <literal>Content-Type</literal> header
+    If the server did not send a valid <literal>Content-Type</literal> header,
+    <function>curl_getinfo</function> returns &false; when this constant is passed,
+    and the <literal>content_type</literal> element of the returned array is &null;.
    </simpara>
   </listitem>
  </varlistentry>
