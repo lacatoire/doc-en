@@ -27,6 +27,7 @@
    Returns an array of the names of the declared interfaces in the current
    script.
   </para>
+  &ext.classobj.aliases-lowercased;
  </refsect1>
  <refsect1 role="examples">
   &reftitle.examples;

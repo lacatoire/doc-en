@@ -29,6 +29,7 @@
   <para>
    Returns an array with names of all declared traits in values.
   </para>
+  &ext.classobj.aliases-lowercased;
  </refsect1>
 
  <refsect1 role="seealso">
