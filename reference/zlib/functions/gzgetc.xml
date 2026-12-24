@@ -37,6 +37,7 @@
   <para>
    The uncompressed character or &false; on <acronym>EOF</acronym> (unlike <function>gzeof</function>).
   </para>
+  &return.falseproblem;
  </refsect1>
  <refsect1 role="examples">
   &reftitle.examples;
