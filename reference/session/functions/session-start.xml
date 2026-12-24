@@ -14,10 +14,10 @@
   </methodsynopsis>
   <simpara>
    <function>session_start</function> creates a session or resumes the
-   current one based on a session identifier passed via a GET or POST
-   request, or passed via a cookie. A GET or POST identifier is only used when
-   <link linkend="ini.session.use-only-cookies">session.use_only_cookies</link>
-   is disabled; it is enabled by default.
+   current one based on a session identifier passed via a cookie.
+   If <link linkend="ini.session.use-only-cookies">session.use_only_cookies</link>
+   is disabled, the identifier may also be passed via a GET or POST parameter;
+   see <link linkend="session.idpassing">Passing the Session ID</link>.
   </simpara>
   <para>
    When <function>session_start</function> is called or when a session auto starts,
