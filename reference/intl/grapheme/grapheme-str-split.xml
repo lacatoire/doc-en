@@ -65,6 +65,7 @@
   <simplelist>
    <member><function>str_split</function></member>
    <member><function>mb_str_split</function></member>
+   <member><function>grapheme_strrev</function></member>
    <member>
     <link xlink:href="&uri.unicode.graphemes;">
      Unicode Text Segmentation: Grapheme Cluster Boundaries
