@@ -38,6 +38,11 @@
    The resulting array elements are in the form of 
    <literal>varname =&gt; value</literal>.
   </simpara>
+  <simpara>
+   A typed property without a default value is returned with the value &null;,
+   whereas <function>get_object_vars</function> omits it as long as it is
+   uninitialized.
+  </simpara>
  </refsect1>
 
  <refsect1 role="errors">
