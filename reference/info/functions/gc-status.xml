@@ -90,6 +90,11 @@
     </listitem>
    </itemizedlist> 
   </para>
+  <simpara>
+   <literal>"application_time"</literal>, <literal>"collector_time"</literal>,
+   <literal>"destructor_time"</literal>, and <literal>"free_time"</literal>
+   are <type>float</type>s, expressed in seconds.
+  </simpara>
  </refsect1>
 
  <refsect1 role="changelog">
