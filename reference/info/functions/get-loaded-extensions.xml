@@ -25,10 +25,12 @@
     <varlistentry>
      <term><parameter>zend_extensions</parameter></term>
      <listitem>
-      <para>
-       Only return Zend extensions, if not then regular extensions, like 
+      <simpara>
+       Only return Zend extensions, if not then regular extensions, like
        mysqli are listed. Defaults to &false; (return regular extensions).
-      </para>
+       An extension that is both, such as <literal>Zend OPcache</literal>, is
+       listed in both cases.
+      </simpara>
      </listitem>
     </varlistentry>
    </variablelist>
