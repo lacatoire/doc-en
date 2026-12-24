@@ -47,6 +47,15 @@
    <parameter>interface</parameter> has been defined, &false; otherwise.
   </para>
  </refsect1>
+ <refsect1 role="errors">
+  &reftitle.errors;
+  <simpara>
+   If <parameter>autoload</parameter> is &true; and the autoloaded interface
+   declaration needs a parent interface that cannot be
+   found, even after autoloading, an <exceptionname>Error</exceptionname>
+   is thrown instead of returning &false;.
+  </simpara>
+ </refsect1>
  <refsect1 role="examples">
   &reftitle.examples;
   <para>
