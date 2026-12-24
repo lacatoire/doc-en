@@ -39,7 +39,8 @@
   &reftitle.errors;
   <simpara>
    Throws an <exceptionname>Error</exceptionname> if called from outside of a
-   user-defined function.
+   user-defined function, or if called dynamically, for example through a
+   variable holding its name.
   </simpara>
  </refsect1>
 
