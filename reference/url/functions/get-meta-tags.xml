@@ -18,6 +18,11 @@
    &lt;meta&gt; tags in the file. The parsing stops at
    <literal>&lt;/head&gt;</literal>.
   </para>
+  <simpara>
+   This is not a full HTML parser: comments and scripts are not recognized, so
+   the tags they contain, including <literal>&lt;/head&gt;</literal>, are
+   treated like any other.
+  </simpara>
  </refsect1>
 
  <refsect1 role="parameters">
