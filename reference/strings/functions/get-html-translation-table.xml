@@ -106,10 +106,7 @@
     <varlistentry>
      <term><parameter>encoding</parameter></term>
      <listitem>
-      <para>
-       Encoding to use.
-       If omitted, the default value for this argument is UTF-8.
-      </para>
+      &strings.parameter.encoding;
       &reference.strings.charsets;
      </listitem>
     </varlistentry>
