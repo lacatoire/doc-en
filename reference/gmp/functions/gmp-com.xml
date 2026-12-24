@@ -33,9 +33,10 @@
 
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <para>
+  <simpara>
    Returns the one's complement of <parameter>num</parameter>, as a GMP number.
-  </para>
+   It is equal to <literal>-num - 1</literal>.
+  </simpara>
  </refsect1>
 
  <refsect1 role="examples">
