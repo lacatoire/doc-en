@@ -94,7 +94,7 @@ Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.7) Gecko/20040803 Firefox/0
 
 Array
 (
-    [browser_name_regex] => ^mozilla/5\.0 (windows; .; windows nt 5\.1; .*rv:.*) gecko/.* firefox/0\.9.*$
+    [browser_name_regex] => ~^mozilla/5\.0 \(windows; .; windows nt 5\.1; .*rv:.*\) gecko/.* firefox/0\.9.*$~
     [browser_name_pattern] => Mozilla/5.0 (Windows; ?; Windows NT 5.1; *rv:*) Gecko/* Firefox/0.9*
     [parent] => Firefox 0.9
     [platform] => WinXP
