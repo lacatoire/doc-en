@@ -46,9 +46,8 @@
 
  <refsect1 role="errors">
   &reftitle.errors;
-  <para>
-   Upon failure, an <constant>E_WARNING</constant> is emitted.
-  </para>
+  &fs.emits.warning.on.failure;
+  &fs.no.warning.if.empty;
   &ext.filesystem.errors.filename-null-bytes;
  </refsect1>
 
