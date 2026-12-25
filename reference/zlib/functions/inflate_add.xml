@@ -45,18 +45,18 @@
    <varlistentry>
     <term><parameter>flush_mode</parameter></term>
     <listitem>
-     <para>
+     <simpara>
       One of <constant>ZLIB_BLOCK</constant>,
       <constant>ZLIB_NO_FLUSH</constant>,
       <constant>ZLIB_PARTIAL_FLUSH</constant>,
       <constant>ZLIB_SYNC_FLUSH</constant> (default),
       <constant>ZLIB_FULL_FLUSH</constant>, <constant>ZLIB_FINISH</constant>.
-      Normally you will want to set <constant>ZLIB_NO_FLUSH</constant> to
-      maximize compression, and <constant>ZLIB_FINISH</constant> to terminate
-      with the last chunk of data. See the <link
+      Normally the default value can be kept, and
+      <constant>ZLIB_FINISH</constant> can be used with the last chunk of data.
+      See the <link
       xlink:href="&url.zlib.manual;">zlib manual</link> for a
       detailed description of these constants.
-     </para>
+     </simpara>
     </listitem>
    </varlistentry>
   </variablelist>
@@ -71,12 +71,15 @@
 
  <refsect1 role="errors"><!-- {{{ -->
   &reftitle.errors;
-  <para>
-   If invalid parameters are given, inflating the data requires a preset
-   dictionary, but none is specified, the compressed stream is corrupt or has an
-   invalid checksum, an error of level <constant>E_WARNING</constant> is
-   generated.
-  </para>
+  <simpara>
+   If inflating the data requires a preset dictionary, but none is specified,
+   or if the compressed stream is corrupt or has an invalid checksum, an
+   <constant>E_WARNING</constant> is emitted.
+  </simpara>
+  <simpara>
+   Throws a <exceptionname>ValueError</exceptionname> if
+   <parameter>flush_mode</parameter> is not one of the constants listed above.
+  </simpara>
  </refsect1><!-- }}} -->
 
  <refsect1 role="changelog">
