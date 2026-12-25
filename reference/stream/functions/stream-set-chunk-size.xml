@@ -15,6 +15,7 @@
   </methodsynopsis>
   <simpara>
    Sets the size of the chunks PHP uses to fill its built-in read buffer.
+   The chunk size is set per stream and defaults to <literal>8192</literal> bytes.
    Some stream wrappers do not use this buffer.
    For user-space stream wrappers, writes are also split into chunks of this size.
   </simpara>
@@ -35,7 +36,8 @@
     <term><parameter>size</parameter></term>
     <listitem>
      <simpara>
-      The new chunk size, in bytes.
+      The new chunk size, in bytes. It must be between <literal>1</literal>
+      and <literal>2147483647</literal>.
      </simpara>
     </listitem>
    </varlistentry>
@@ -51,10 +53,10 @@
 
  <refsect1 role="errors">
   &reftitle.errors;
-  <para>
-   A <classname>ValueError</classname> is thrown if <parameter>size</parameter>
-   is less than 1 or greater than <constant>PHP_INT_MAX</constant>.
-  </para>
+  <simpara>
+   A <exceptionname>ValueError</exceptionname> is thrown if <parameter>size</parameter>
+   is less than 1 or greater than <literal>2147483647</literal>.
+  </simpara>
  </refsect1>
 
  <refsect1 role="changelog"><!-- {{{ -->
@@ -72,9 +74,9 @@
       <row>
        <entry>8.0.0</entry>
        <entry>
-        A <classname>ValueError</classname> is now thrown if
+        A <exceptionname>ValueError</exceptionname> is now thrown if
         <parameter>size</parameter> is less than 1 or greater than
-        <constant>PHP_INT_MAX</constant>. Previously, an
+        <literal>2147483647</literal>. Previously, an
         <constant>E_WARNING</constant> level error was emitted and &false; was
         returned.
        </entry>
@@ -120,6 +122,9 @@ int(7)
   &reftitle.seealso;
   <simplelist>
    <member><function>stream_set_read_buffer</function></member>
+   <member><function>stream_set_write_buffer</function></member>
+   <member><function>fread</function></member>
+   <member><function>stream_get_contents</function></member>
   </simplelist>
  </refsect1>
 
