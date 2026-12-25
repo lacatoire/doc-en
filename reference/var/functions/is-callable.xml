@@ -188,7 +188,10 @@ bool(true)
     and that method is visible in the current scope.
    </member>
    <member>
-    A class name is callable if it implements <link linkend="object.callstatic">__callStatic()</link>.
+    If a class implements <link linkend="object.callstatic">__callStatic()</link>, then this function will
+    return &true; for any static method of that class, such as <literal>'ClassName::method'</literal> or
+    <literal>['ClassName', 'method']</literal>, even if the method is not defined.
+    The class name alone is not callable.
    </member>
    <member>
     If an object implements <link linkend="object.call">__call()</link>, then this function will
