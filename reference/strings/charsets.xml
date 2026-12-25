@@ -116,10 +116,11 @@
      <entry><literal>''</literal></entry>
      <entry></entry>
      <entry>
-      An empty string activates detection from script encoding (Zend multibyte),
-      <link linkend="ini.default-charset">default_charset</link> and current
-      locale (see <function>nl_langinfo</function> and
-      <function>setlocale</function>), in this order. Not recommended.
+      An empty string selects the value of
+      <link linkend="ini.internal-encoding">internal_encoding</link> if it is
+      set, otherwise the value of
+      <link linkend="ini.default-charset">default_charset</link>, or UTF-8 if
+      both are empty. Not recommended.
      </entry>
     </row>
    </tbody>
