@@ -36,8 +36,8 @@
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
   <simpara>
-   Returns &true; if the filename exists and is executable, or &false; on
-   error. On POSIX systems, a file is executable if the current user is allowed
+   Returns &true; if the filename exists and is executable, &false;
+   otherwise. On POSIX systems, a file is executable if the current user is allowed
    to execute it: the executable bit must be set for this user, and the
    filesystem must not be mounted with <literal>noexec</literal>.
    For Windows, see the note below.
