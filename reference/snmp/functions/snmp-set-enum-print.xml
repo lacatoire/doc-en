@@ -77,8 +77,8 @@ echo snmpget('localhost', 'public', 'IF-MIB::ifOperStatus.3') . "\n";
   &example.outputs;
   <screen>
 <![CDATA[
-INTEGER: 1
 INTEGER: up(1)
+INTEGER: 1
 ]]>
   </screen>
  </example>
