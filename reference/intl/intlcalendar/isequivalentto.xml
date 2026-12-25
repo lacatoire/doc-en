@@ -74,8 +74,8 @@
     <programlisting role="php">
 <![CDATA[
 <?php
-$cal1 = IntlCalendar::createInstance('Europe/Lisbon', 'pt_PT');
-$cal2 = IntlCalendar::createInstance('Europe/Lisbon', 'es_ES');
+$cal1 = IntlCalendar::createInstance('Europe/Lisbon', 'es_ES');
+$cal2 = IntlCalendar::createInstance('Europe/Lisbon', 'fr_FR');
 $cal2->clear();
 
 var_dump($cal1->isEquivalentTo($cal2)); // true

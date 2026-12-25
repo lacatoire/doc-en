@@ -27,13 +27,11 @@
    Returns the number of milliseconds after midnight at which the weekend
    begins or ends.
   </para>
-  <para>
-   This is only applicable for days of the week for which
-   <function>IntlCalendar::getDayOfWeekType</function> returns either
-   <constant>IntlCalendar::DOW_TYPE_WEEKEND_OFFSET</constant> or
-   <constant>IntlCalendar::DOW_TYPE_WEEKEND_CEASE</constant>. Calling this
-   function for other days of the week is an error condition.
-  </para>
+  <simpara>
+   This is only applicable for the days of the week on which the weekend begins
+   or ends, for example Saturday and Sunday. Calling this function for other days
+   of the week is an error condition.
+  </simpara>
   <para>
    This function requires ICU 4.4 or later.
   </para>

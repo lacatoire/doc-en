@@ -29,13 +29,13 @@
    <classname>DateTime</classname> object or from a string from which a
    <classname>DateTime</classname> object can be built.
   </para>
-  <para>
+  <simpara>
    The new calendar will represent not only the same instant as the
-   given <classname>DateTime</classname> (subject to precision loss for dates
-   very far into the past or future), but also the same timezone (subject to
-   the caveat that different timezone databases will be used, and therefore
-   the results may differ).
-  </para>
+   given <classname>DateTime</classname> (without the fraction of a second, and
+   subject to precision loss for dates very far into the past or future), but
+   also the same timezone (subject to the caveat that different timezone
+   databases will be used, and therefore the results may differ).
+  </simpara>
  </refsect1>
 
  <refsect1 role="parameters">

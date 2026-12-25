@@ -50,10 +50,10 @@
 
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <para>
+  <simpara>
    Returns &true; if this objectʼs current time is after that of the
-   <parameter>calendar</parameter> argumentʼs time. Returns &false; otherwise.
-  </para>
+   <parameter>other</parameter> argumentʼs time. Returns &false; otherwise.
+  </simpara>
   &intl.error.intl-calendar;
  </refsect1>
 
