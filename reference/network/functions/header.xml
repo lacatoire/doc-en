@@ -152,6 +152,12 @@ header('WWW-Authenticate: NTLM', false);
    On failure to schedule the header to be sent, <function>header</function>
    issues an <constant>E_WARNING</constant> level error.
   </para>
+  <simpara>
+   Only one header can be sent per call, which protects against header injection:
+   if <parameter>header</parameter> contains a NUL byte, or a line break that is
+   not at its end, an <constant>E_WARNING</constant> is emitted and the header is
+   not sent.
+  </simpara>
  </refsect1>
 
  <refsect1 role="examples">
