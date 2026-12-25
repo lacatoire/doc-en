@@ -23,6 +23,12 @@
    to return the translation table used dependent upon the provided
    <parameter>flags</parameter> constants.
   </para>
+  <simpara>
+   If <parameter>encoding</parameter> is a multibyte encoding other than UTF-8,
+   such as <literal>Shift_JIS</literal> or <literal>BIG5</literal>, only the
+   characters converted by <function>htmlspecialchars</function> are converted,
+   and an <constant>E_NOTICE</constant> is emitted.
+  </simpara>
   <para>
    If you want to decode instead (the reverse) you can use
    <function>html_entity_decode</function>.
