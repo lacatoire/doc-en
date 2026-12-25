@@ -46,6 +46,10 @@
       following ways:
       &reference.intl.inctimezoneparam;
      </para>
+     <simpara>
+      For this method, however, &null; does not select the default timezone:
+      the timezone of the calendar is left unchanged and &true; is returned.
+     </simpara>
     </listitem>
    </varlistentry>
   </variablelist>
