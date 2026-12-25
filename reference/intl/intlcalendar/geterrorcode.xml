@@ -71,7 +71,6 @@
     <programlisting role="php">
 <![CDATA[
 <?php
-ini_set("intl.error_level", E_WARNING);
 ini_set("intl.default_locale", "nl");
 
 $intlcal = IntlGregorianCalendar::createFromDate(2012, 1, 29);
@@ -88,15 +87,13 @@ var_dump(
 
 ]]>
     </programlisting>
-    &example.outputs;
+    &example.outputs.85.similar;
     <screen>
 <![CDATA[
 int(0)
 string(12) "U_ZERO_ERROR"
-
-Warning: IntlCalendar::fieldDifference(): intlcal_field_difference: Call to ICU method has failed in /home/glopes/php/ws/example.php on line 10
 int(1)
-string(81) "intlcal_field_difference: Call to ICU method has failed: U_ILLEGAL_ARGUMENT_ERROR"
+string(88) "IntlCalendar::fieldDifference(): Call to ICU method has failed: U_ILLEGAL_ARGUMENT_ERROR"
 ]]>
     </screen>
    </example>

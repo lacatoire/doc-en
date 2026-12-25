@@ -78,7 +78,7 @@ $cal = new IntlGregorianCalendar(NULL, 'en_US');
 $cal->setDate(2013, 6 /* July */, 7); // a Sunday
 
 var_dump($cal->isWeekend()); // true
-var_dump($cal->isWeekend(strtotime('2013-07-01 00:00:00'))); // false, Monday
+var_dump($cal->isWeekend(strtotime('2013-07-01 00:00:00') * 1000)); // false, Monday
 
 $cal = new IntlGregorianCalendar(NULL, 'ar_SA');
 $cal->setDate(2013, 6 /* July */, 7); // a Sunday

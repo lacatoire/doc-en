@@ -34,9 +34,10 @@
 
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <para>
-   Returns <classname>IntlTimeZone</classname> or &null; on failure.
-  </para>
+  <simpara>
+   Returns the <classname>IntlTimeZone</classname> whose identifier is
+   <literal>Etc/Unknown</literal>.
+  </simpara>
  </refsect1>
 
 </refentry>

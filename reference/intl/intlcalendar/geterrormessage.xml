@@ -68,11 +68,11 @@ var_dump($cal->getErrorMessage());
 
 ]]>
     </programlisting>
-    &example.outputs;
+    &example.outputs.85.similar;
     <screen>
 <![CDATA[
 string(12) "U_ZERO_ERROR"
-string(82) "intlcal_get_weekend_transition: Error calling ICU method: U_ILLEGAL_ARGUMENT_ERROR"
+string(88) "IntlCalendar::getWeekendTransition(): Error calling ICU method: U_ILLEGAL_ARGUMENT_ERROR"
 ]]>
     </screen>
    </example>

@@ -23,15 +23,15 @@
    <methodparam><type>IntlCalendar</type><parameter>calendar</parameter></methodparam>
    <methodparam><type>int</type><parameter>field</parameter></methodparam>
   </methodsynopsis>
-  <para>
+  <simpara>
    Gets the global minimum for a field, in this specific calendar. This value
    is smaller or equal to that returned by
    <function>IntlCalendar::getActualMinimum</function>, which is in its turn
    smaller or equal to that returned by
    <function>IntlCalendar::getGreatestMinimum</function>. For the Gregorian
-   calendar, these three functions always return the same value (for each
-   field).
-  </para>
+   calendar, these three functions return the same value for each field, except for
+   <constant>IntlCalendar::FIELD_ZONE_OFFSET</constant>.
+  </simpara>
  </refsect1>
 
  <refsect1 role="parameters">
