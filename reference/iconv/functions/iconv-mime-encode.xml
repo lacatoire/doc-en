@@ -89,12 +89,14 @@ Subject: =?ISO-8859-1?Q?Pr=FCfung_f=FCr?= Entwerfen von einer MIME kopfzeile
             <parameter>field_name</parameter> and the second parameter
             <parameter>field_value</parameter> are presented. If not given,
             <function>iconv_mime_encode</function> assumes those parameters
-            are presented to it in the
-            <link linkend="iconv.configuration">iconv.internal_encoding</link>
-            ini setting.
+            are presented to it in
+            <link linkend="ini.default-charset">default_charset</link>, unless the
+            deprecated
+            <link linkend="ini.iconv.internal-encoding">iconv.internal_encoding</link>
+            or <link linkend="ini.internal-encoding">internal_encoding</link> is set.
            </entry>
            <entry>
-            <link linkend="iconv.configuration">iconv.internal_encoding</link>
+            <link linkend="ini.default-charset">default_charset</link>
            </entry>
            <entry>ISO-8859-1</entry>
           </row>
@@ -106,7 +108,7 @@ Subject: =?ISO-8859-1?Q?Pr=FCfung_f=FCr?= Entwerfen von einer MIME kopfzeile
             <literal>MIME</literal> header.
            </entry>
            <entry>
-            <link linkend="iconv.configuration">iconv.internal_encoding</link>
+            <link linkend="ini.default-charset">default_charset</link>
            </entry>
            <entry>UTF-8</entry>
           </row>
