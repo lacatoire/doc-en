@@ -42,6 +42,7 @@
   <para>
    Returns the binary representation of the given data &return.falseforfailure;.
   </para>
+  &return.falseproblem;
  </refsect1>
 
  <refsect1 role="errors">
