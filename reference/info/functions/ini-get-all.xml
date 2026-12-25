@@ -120,9 +120,17 @@ Array
 (
     [pcre.backtrack_limit] => Array
         (
-            [global_value] => 100000
-            [local_value] => 100000
-            [builtin_default_value] => 100000
+            [global_value] => 1000000
+            [local_value] => 1000000
+            [builtin_default_value] => 1000000
+            [access] => 7
+        )
+
+    [pcre.jit] => Array
+        (
+            [global_value] => 1
+            [local_value] => 1
+            [builtin_default_value] => 1
             [access] => 7
         )
 
@@ -137,19 +145,19 @@ Array
 )
 Array
 (
-    [allow_call_time_pass_reference] => Array
-        (
-            [global_value] => 0
-            [local_value] => 0
-            [builtin_default_value] => 0
-            [access] => 6
-        )
-
     [allow_url_fopen] => Array
         (
             [global_value] => 1
             [local_value] => 1
             [builtin_default_value] => 1
+            [access] => 4
+        )
+
+    [allow_url_include] => Array
+        (
+            [global_value] => 0
+            [local_value] => 0
+            [builtin_default_value] => 0
             [access] => 4
         )
 
@@ -164,8 +172,8 @@ Array
     <programlisting role="php">
 <![CDATA[
 <?php
-print_r(ini_get_all("pcre", false)); // Added in PHP 5.3.0
-print_r(ini_get_all(null, false)); // Added in PHP 5.3.0
+print_r(ini_get_all("pcre", false));
+print_r(ini_get_all(null, false));
 ?>
 ]]>
     </programlisting>
@@ -174,13 +182,14 @@ print_r(ini_get_all(null, false)); // Added in PHP 5.3.0
 <![CDATA[
 Array
 (
-    [pcre.backtrack_limit] => 100000
+    [pcre.backtrack_limit] => 1000000
+    [pcre.jit] => 1
     [pcre.recursion_limit] => 100000
 )
 Array
 (
-    [allow_call_time_pass_reference] => 0
     [allow_url_fopen] => 1
+    [allow_url_include] => 0
     ...
 )
 ]]>
