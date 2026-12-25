@@ -35,15 +35,25 @@
  
  <refsect1 role="parameters">
   &reftitle.parameters;
-  &no.function.parameters;
+  <variablelist>
+   <varlistentry>
+    <term><parameter>formatter</parameter></term>
+    <listitem>
+     <simpara>
+      The <classname>IntlDateFormatter</classname> object, on the procedural
+      style interface.
+     </simpara>
+    </listitem>
+   </varlistentry>
+  </variablelist>
  </refsect1>
  
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <para>
+  <simpara>
    A copy of the internal calendar object used by this formatter,
-   or &null; if none has been set, &return.falseforfailure;.
-  </para>
+   &return.falseforfailure;.
+  </simpara>
  </refsect1>
  
  

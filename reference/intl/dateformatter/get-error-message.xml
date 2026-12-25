@@ -34,9 +34,9 @@
     <varlistentry>
      <term><parameter>formatter</parameter></term>
      <listitem>
-      <para>
-       The formatter resource.
-      </para>
+      <simpara>
+       The <classname>IntlDateFormatter</classname> object.
+      </simpara>
      </listitem>
     </varlistentry>
    </variablelist>

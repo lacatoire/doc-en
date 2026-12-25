@@ -35,9 +35,9 @@
     <varlistentry>
      <term><parameter>formatter</parameter></term>
      <listitem>
-      <para>
-       The formatter resource.
-      </para>
+      <simpara>
+       The <classname>IntlDateFormatter</classname> object.
+      </simpara>
      </listitem>
     </varlistentry>
     <varlistentry>
@@ -60,6 +60,17 @@
       <classname>IntlCalendar</classname> object is not passed, otherwise the
       new timezone will be that of the passed object.
      </para>
+     <simpara>
+      An <classname>IntlCalendar</classname> object also provides the first day of
+      the week and the minimal number of days in the first week, on which the week
+      numbers depend.
+     </simpara>
+     <simpara>
+      The leniency comes with the new calendar, so
+      <methodname>IntlDateFormatter::setLenient</methodname> must be called again
+      afterwards. The pattern does not change: with date and time styles, it
+      remains that of the calendar of the locale of the formatter.
+     </simpara>
      </listitem>
     </varlistentry>
    </variablelist>
@@ -113,9 +124,9 @@ $fmt = datefmt_create(
     'America/Los_Angeles',
     IntlDateFormatter::GREGORIAN
 );
-echo 'calendar of the formatter is : ' . datefmt_get_calendar($fmt);
+echo 'calendar of the formatter is : ' . datefmt_get_calendar($fmt) . "\n";
 datefmt_set_calendar($fmt, IntlDateFormatter::TRADITIONAL);
-echo 'Now calendar of the formatter is : ' . datefmt_get_calendar($fmt);
+echo 'Now calendar of the formatter is : ' . datefmt_get_calendar($fmt) . "\n";
 ?>
 ]]>
     </programlisting>
@@ -132,9 +143,9 @@ $fmt = new IntlDateFormatter(
     'America/Los_Angeles',
     IntlDateFormatter::GREGORIAN  
 );
-echo 'calendar of the formatter is : ' . $fmt->getCalendar();
+echo 'calendar of the formatter is : ' . $fmt->getCalendar() . "\n";
 $fmt->setCalendar(IntlDateFormatter::TRADITIONAL);
-echo 'Now calendar of the formatter is : ' . $fmt->getCalendar();
+echo 'Now calendar of the formatter is : ' . $fmt->getCalendar() . "\n";
 ?>
 ]]>
     </programlisting>
@@ -157,7 +168,7 @@ $formatter = IntlDateFormatter::create("en_US", IntlDateFormatter::FULL, IntlDat
 
 echo "before: ", $formatter->format($time), "\n";
 
-/* note that the calendar's locale is not used! */
+/* the language of the output is still that of the formatter's locale */
 $formatter->setCalendar(IntlCalendar::createInstance(
                "America/New_York", "pt_PT@calendar=islamic"));
 

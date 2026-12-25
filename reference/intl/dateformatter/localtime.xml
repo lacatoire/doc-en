@@ -30,6 +30,17 @@
    of various fields), starting at <parameter>offset</parameter> and consuming
    as much of the input string as possible.
   </simpara>
+  <simpara>
+   Fields missing from <parameter>string</parameter> are taken from the calendar
+   of the formatter, which by default holds the time at which the formatter was
+   created, whereas <methodname>IntlDateFormatter::parse</methodname> takes them
+   from January 1st, 1970 at midnight.
+  </simpara>
+  <simpara>
+   If the pattern reads a time zone, the formatter takes the time zone found in
+   <parameter>string</parameter>, and later calls, such as
+   <methodname>IntlDateFormatter::format</methodname>, use it.
+  </simpara>
  </refsect1>
 
  <refsect1 role="parameters">
@@ -56,7 +67,7 @@
      <term><parameter>offset</parameter></term>
      <listitem>
       <simpara>
-       Position at which to start the parsing in <parameter>string</parameter>
+       Position, in bytes, at which to start the parsing in <parameter>string</parameter>
        (zero-based).
        On return, <parameter>offset</parameter> holds the position at which
        parsing ended, whether or not the parse succeeded.
@@ -77,8 +88,36 @@
    <function>localtime</function>, with the hour given on a 24-hour clock in
    <literal>tm_hour</literal>&return.falseforfailure;.
    Note that <literal>tm_yday</literal> is 1-based here, whereas
-   <function>localtime</function> returns it 0-based.
+   <function>localtime</function> returns it 0-based. The fields are those of
+   the calendar of the formatter: if it is not Gregorian,
+   <literal>tm_year</literal> is the year of this calendar minus 1900, without
+   its era, and <literal>tm_mon</literal> can be <literal>12</literal>, for
+   example with the Hebrew calendar.
   </simpara>
+ </refsect1>
+
+ <refsect1 role="changelog">
+  &reftitle.changelog;
+  <informaltable>
+   <tgroup cols="2">
+    <thead>
+     <row>
+      <entry>&Version;</entry>
+      <entry>&Description;</entry>
+     </row>
+    </thead>
+    <tbody>
+     <row>
+      <entry>8.5.12, 8.4.27</entry>
+      <entry>
+       <parameter>offset</parameter> is now a number of bytes; previously, it was
+       a number of UTF-16 code units, which gave wrong results with non-ASCII
+       characters.
+      </entry>
+     </row>
+    </tbody>
+   </tgroup>
+  </informaltable>
  </refsect1>
 
  <refsect1 role="examples">

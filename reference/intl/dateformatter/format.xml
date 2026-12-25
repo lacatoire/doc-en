@@ -35,21 +35,23 @@
     <varlistentry>
      <term><parameter>formatter</parameter></term>
      <listitem>
-      <para>
-       The date formatter resource.
-      </para>
+      <simpara>
+       The <classname>IntlDateFormatter</classname> object.
+      </simpara>
      </listitem>
     </varlistentry>
     <varlistentry>
      <term><parameter>datetime</parameter></term>
      <listitem>
-      <para>
+      <simpara>
        Value to format. This may be a <classname>DateTimeInterface</classname> object, an
        <classname>IntlCalendar</classname> object, a <type>numeric</type> type
        representing a (possibly fractional) number of seconds since epoch or an
        <type>array</type> in the format output by
-       <function>localtime</function>.
-      </para>
+       <function>localtime</function> with its <parameter>associative</parameter>
+       parameter set to &true;. Such an array is read in the time zone and in the
+       calendar of the formatter.
+      </simpara>
       <para>
        If a <classname>DateTime</classname> or an
        <classname>IntlCalendar</classname> object is passed, its timezone is not
@@ -120,7 +122,7 @@ $fmt = datefmt_create(
     'America/Los_Angeles',
     IntlDateFormatter::GREGORIAN
 );
-echo 'First Formatted output is ' . datefmt_format($fmt, 0);
+echo 'First Formatted output is ' . datefmt_format($fmt, 0) . "\n";
 
 $fmt = datefmt_create(
     'de-DE',
@@ -129,7 +131,7 @@ $fmt = datefmt_create(
     'America/Los_Angeles',
     IntlDateFormatter::GREGORIAN
 );
-echo 'Second Formatted output is ' . datefmt_format($fmt, 0);
+echo 'Second Formatted output is ' . datefmt_format($fmt, 0) . "\n";
 
 $fmt = datefmt_create(
     'en_US',
@@ -139,7 +141,7 @@ $fmt = datefmt_create(
     IntlDateFormatter::GREGORIAN,
     'MM/dd/yyyy'
 );
-echo 'First Formatted output with pattern is ' . datefmt_format($fmt, 0);
+echo 'First Formatted output with pattern is ' . datefmt_format($fmt, 0) . "\n";
 
 $fmt = datefmt_create(
     'de-DE',
@@ -149,7 +151,7 @@ $fmt = datefmt_create(
     IntlDateFormatter::GREGORIAN,
     'MM/dd/yyyy'
 );
-echo "Second Formatted output with pattern is " . datefmt_format($fmt, 0);
+echo "Second Formatted output with pattern is " . datefmt_format($fmt, 0) . "\n";
 ?>
 ]]>
     </programlisting>
@@ -166,7 +168,7 @@ $fmt = new IntlDateFormatter(
     'America/Los_Angeles',
     IntlDateFormatter::GREGORIAN
 );
-echo 'First Formatted output is ' . $fmt->format(0);
+echo 'First Formatted output is ' . $fmt->format(0) . "\n";
 
 $fmt = new IntlDateFormatter(
     'de-DE',
@@ -175,7 +177,7 @@ $fmt = new IntlDateFormatter(
     'America/Los_Angeles',
     IntlDateFormatter::GREGORIAN
 );
-echo 'Second Formatted output is ' . $fmt->format(0);
+echo 'Second Formatted output is ' . $fmt->format(0) . "\n";
 
 $fmt = new IntlDateFormatter(
     'en_US',
@@ -185,7 +187,7 @@ $fmt = new IntlDateFormatter(
     IntlDateFormatter::GREGORIAN,
     'MM/dd/yyyy'
 );
-echo 'First Formatted output with pattern is ' . $fmt->format(0);
+echo 'First Formatted output with pattern is ' . $fmt->format(0) . "\n";
 
 $fmt = new IntlDateFormatter(
     'de-DE',
@@ -195,16 +197,16 @@ $fmt = new IntlDateFormatter(
     IntlDateFormatter::GREGORIAN,
     'MM/dd/yyyy'
 );
-echo 'Second Formatted output with pattern is ' . $fmt->format(0);
+echo 'Second Formatted output with pattern is ' . $fmt->format(0) . "\n";
 ?>
 ]]>
     </programlisting>
    </example>
-     &example.outputs;
+     &example.outputs.similar;
      <screen>
          <![CDATA[
-First Formatted output is Wednesday, December 31, 1969 4:00:00 PM PT
-Second Formatted output is Mittwoch, 31. Dezember 1969 16:00 Uhr GMT-08:00
+First Formatted output is Wednesday, December 31, 1969 at 4:00:00 PM Pacific Standard Time
+Second Formatted output is Mittwoch, 31. Dezember 1969 um 16:00:00 Nordamerikanische Westküsten-Normalzeit
 First Formatted output with pattern is 12/31/1969
 Second Formatted output with pattern is 12/31/1969
 ]]>
@@ -226,14 +228,15 @@ $formatter = IntlDateFormatter::create(
 );
 
 $cal = IntlCalendar::createInstance($tz, '@calendar=islamic-civil');
+$cal->set(IntlCalendar::FIELD_YEAR, 1434);
 $cal->set(IntlCalendar::FIELD_MONTH, 8); //9th month, Ramadan
 $cal->set(IntlCalendar::FIELD_DAY_OF_MONTH, 1); //1st day
-$cal->clear(IntlCalendar::FIELD_HOUR_OF_DAY);
+$cal->set(IntlCalendar::FIELD_HOUR_OF_DAY, 0);
 $cal->clear(IntlCalendar::FIELD_MINUTE);
 $cal->clear(IntlCalendar::FIELD_SECOND);
 $cal->clear(IntlCalendar::FIELD_MILLISECOND);
 
-echo "In this islamic year, Ramadan started/will start on:\n\t",
+echo "In the islamic year 1434, Ramadan started on:\n\t",
         $formatter->format($cal), "\n";
 
 //Itʼs the formatterʼs timezone that is used:
@@ -243,13 +246,13 @@ echo "After changing timezone:\n\t",
 
 ]]>
     </programlisting>
-    &example.outputs;
+    &example.outputs.similar;
     <screen>
 <![CDATA[
-In this islamic year, Ramadan started/will start on:
-    mardi 9 juillet 2013 19:00:00 heure avancée d’Europe centrale
+In the islamic year 1434, Ramadan started on:
+    mardi 9 juillet 2013 à 00:00:00 heure d’été d’Europe centrale
 After changing timezone:
-    mercredi 10 juillet 2013 02:00:00 heure normale du Japon
+    mardi 9 juillet 2013 à 07:00:00 heure normale du Japon
 
 ]]>
     </screen>

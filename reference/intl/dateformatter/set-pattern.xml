@@ -35,19 +35,28 @@
     <varlistentry>
      <term><parameter>formatter</parameter></term>
      <listitem>
-      <para>
-     The formatter resource.
-      </para>
+      <simpara>
+       The <classname>IntlDateFormatter</classname> object.
+      </simpara>
      </listitem>
     </varlistentry>
     <varlistentry>
      <term><parameter>pattern</parameter></term>
      <listitem>
-      <para>
+      <simpara>
        New pattern string to use.
        Possible patterns are documented at <link
        xlink:href="&url.icu.datepattern;">&url.icu.datepattern;</link>.
-      </para>
+       The letters are those of ICU, not those of <function>date</function>: for
+       example, <literal>m</literal> stands for the minutes and
+       <literal>Y</literal> for the week-based year.
+      </simpara>
+      <simpara>
+       The pattern is ignored if the date type of the formatter is one of the
+       <link linkend="intldateformatter.constants.relative-full">relative
+       styles</link>, unless its time type is
+       <constant>IntlDateFormatter::PATTERN</constant>.
+      </simpara>
      </listitem>
     </varlistentry>
    </variablelist>
@@ -57,10 +66,11 @@
  
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
-  <para>
+  <simpara>
    &return.success;
-   Bad formatstrings are usually the cause of the failure.
-  </para>
+   The syntax of the pattern is not checked: &false; is returned if
+   <parameter>pattern</parameter> is not valid UTF-8.
+  </simpara>
  </refsect1>
  
  <refsect1 role="examples">

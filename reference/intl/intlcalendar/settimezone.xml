@@ -46,6 +46,10 @@
       following ways:
       &reference.intl.inctimezoneparam;
      </para>
+     <simpara>
+      For this method, however, &null; does not select the default timezone:
+      the timezone of the calendar is left unchanged and &true; is returned.
+     </simpara>
     </listitem>
    </varlistentry>
   </variablelist>
@@ -56,6 +60,40 @@
   <para>
    Returns &true; on success and &false; on failure.
   </para>
+ </refsect1>
+
+ <refsect1 role="errors">
+  &reftitle.errors;
+  <simpara>
+   Throws an <exceptionname>IntlException</exceptionname> if
+   <parameter>timezone</parameter> is a <type>string</type> that is not a valid
+   time zone identifier.
+  </simpara>
+ </refsect1>
+
+ <refsect1 role="changelog">
+  &reftitle.changelog;
+  <informaltable>
+   <tgroup cols="2">
+    <thead>
+     <row>
+      <entry>&Version;</entry>
+      <entry>&Description;</entry>
+     </row>
+    </thead>
+    <tbody>
+     <row>
+      <entry>8.5.0</entry>
+      <entry>
+       An <exceptionname>IntlException</exceptionname> is now thrown, regardless of
+       <link linkend="ini.intl.use-exceptions">intl.use_exceptions</link>, when
+       <parameter>timezone</parameter> is not a valid time zone identifier;
+       previously &false; was returned unless exceptions were enabled.
+      </entry>
+     </row>
+    </tbody>
+   </tgroup>
+  </informaltable>
  </refsect1>
 
 

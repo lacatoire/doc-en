@@ -20,6 +20,12 @@
    that the time zone of the formatter is updated according to the time zone information
    contained in the parsed <parameter>string</parameter>.
   </simpara>
+  <simpara>
+   Fields missing from <parameter>string</parameter> are taken from the calendar
+   of the formatter, which by default holds the time at which the formatter was
+   created, whereas <methodname>IntlDateFormatter::parse</methodname> takes them
+   from January 1st, 1970 at midnight.
+  </simpara>
  </refsect1>
 
  <refsect1 role="parameters">
@@ -37,7 +43,7 @@
     <term><parameter>offset</parameter></term>
     <listitem>
      <simpara>
-      Position at which to start the parsing in <parameter>string</parameter>
+      Position, in bytes, at which to start the parsing in <parameter>string</parameter>
       (zero-based).
       On return, <parameter>offset</parameter> holds the position at which
       parsing ended, whether or not the parse succeeded.
@@ -55,6 +61,30 @@
   <simpara>
    Timestamp of parsed value, or &false; if value cannot be parsed.
   </simpara>
+ </refsect1>
+
+ <refsect1 role="changelog">
+  &reftitle.changelog;
+  <informaltable>
+   <tgroup cols="2">
+    <thead>
+     <row>
+      <entry>&Version;</entry>
+      <entry>&Description;</entry>
+     </row>
+    </thead>
+    <tbody>
+     <row>
+      <entry>8.5.12, 8.4.27</entry>
+      <entry>
+       <parameter>offset</parameter> is now a number of bytes; previously, it was
+       a number of UTF-16 code units, which gave wrong results with non-ASCII
+       characters.
+      </entry>
+     </row>
+    </tbody>
+   </tgroup>
+  </informaltable>
  </refsect1>
 
  <refsect1 role="examples">

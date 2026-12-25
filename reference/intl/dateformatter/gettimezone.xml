@@ -38,7 +38,17 @@
  
  <refsect1 role="parameters">
   &reftitle.parameters;
-  &no.function.parameters;
+  <variablelist>
+   <varlistentry>
+    <term><parameter>formatter</parameter></term>
+    <listitem>
+     <simpara>
+      The <classname>IntlDateFormatter</classname> object, on the procedural
+      style interface.
+     </simpara>
+    </listitem>
+   </varlistentry>
+  </variablelist>
  </refsect1>
  
  <refsect1 role="returnvalues">
