@@ -18,6 +18,8 @@
    numbers only, without the symbolic label from the <acronym>MIB</acronym>.
    For instance, <literal>INTEGER: up(1)</literal> is returned as
    <literal>INTEGER: 1</literal>.
+   It has no effect when <constant>SNMP_VALUE_PLAIN</constant> is set with
+   <function>snmp_set_valueretrieval</function>.
   </simpara>
  </refsect1>
 
