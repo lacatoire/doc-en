@@ -2,18 +2,15 @@
 <!-- $Revision$ -->
 <appendix xml:id="aliases" xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink">
  <title>List of Function Aliases</title>
- <para>
+ <simpara>
   There are quite a few functions in PHP which you can call with more
-  than one name. In some cases there is no preferred name among the
-  multiple ones, <function>is_int</function> and
-  <function>is_integer</function> are equally good for example.
-  However there are functions which changed names because of an API
+  than one name. Some of them changed names because of an API
   cleanup or some other reason and the old names are only kept as
   aliases for backward compatibility. It is usually a bad idea to use
   these kind of aliases, as they may be bound to obsolescence or
   renaming, which will lead to unportable script. This list is provided
   to help those who want to upgrade their old scripts to newer syntax.
- </para>
+ </simpara>
  <para>
   <table>
    <title>Aliases</title>
