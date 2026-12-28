@@ -83,13 +83,6 @@
     </thead>
     <tbody>
      &return.type.true.83;
-     <row>
-      <entry>8.0.0</entry>
-      <entry>
-       Throws a <exceptionname>ValueError</exceptionname> if <parameter>method</parameter> is invalid,
-       instead of emitting an <constant>E_WARNING</constant> and returning &false;.
-      </entry>
-     </row>
     </tbody>
    </tgroup>
   </informaltable>
