@@ -15,12 +15,14 @@
   <para>
    Create an array containing a range of elements.
   </para>
-  <para>
+  <simpara>
    If both <parameter>start</parameter> and <parameter>end</parameter> are
-   <type>string</type>s, and <parameter>step</parameter> is <type>int</type>
+   <type>string</type>s, neither of them is a
+   <link linkend="language.types.numeric-strings">numeric string</link>
+   longer than one byte, and <parameter>step</parameter> is <type>int</type>
    the produced array will be a sequence of bytes.
    Otherwise, the produced array will be a sequence of numbers.
-  </para>
+  </simpara>
   <para>
    The sequence is increasing if <parameter>start</parameter> is less than
    equal to <parameter>end</parameter>.
@@ -81,17 +83,20 @@
    or the previous element of the sequence,
    depending on the value of <parameter>step</parameter>.
   </para>
-  <para>
+  <simpara>
    If both <parameter>start</parameter> and <parameter>end</parameter> are
-   <type>string</type>s, and <parameter>step</parameter> is <type>int</type>
+   <type>string</type>s, neither of them is a
+   <link linkend="language.types.numeric-strings">numeric string</link>
+   longer than one byte, and <parameter>step</parameter> is <type>int</type>
    the produced array will be a sequence of bytes,
    generally latin <abbrev>ASCII</abbrev> characters.
-  </para>
-  <para>
+  </simpara>
+  <simpara>
    If at least one of <parameter>start</parameter>, <parameter>end</parameter>,
    or <parameter>step</parameter> is <type>float</type>
+   or a float numeric string such as <literal>"1.5"</literal>
    the produced array will be a sequence of <type>float</type>.
-  </para>
+  </simpara>
   <para>
    Otherwise, the produced array will be a sequence of <type>int</type>.
   </para>
