@@ -844,14 +844,16 @@ Cannot use "::class" on value of type string
   </sect2>
  <sect2 xml:id="language.oop5.basic.nullsafe">
   <title>Nullsafe methods and properties</title>
-  <para>
+  <simpara>
    As of PHP 8.0.0, properties and methods may also be accessed with the
    "nullsafe" operator instead: <literal>?-></literal>. The nullsafe operator
    works the same as property or method access as above, except that if the
    object being dereferenced is &null; then &null;
-   will be returned rather than an exception thrown. If the dereference is part of a
+   will be returned, without the <constant>E_WARNING</constant> emitted when
+   reading a property or the <exceptionname>Error</exceptionname> thrown when calling
+   a method. If the dereference is part of a
    chain, the rest of the chain is skipped.
-  </para>
+  </simpara>
   <para>
    The effect is similar to wrapping each access in an <function>is_null</function>
    check first, but more compact.
