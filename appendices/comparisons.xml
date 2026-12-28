@@ -27,12 +27,12 @@
   </para>
  </note>
  <note>
-  <para>
+  <simpara>
    Simply doing <literal>if ($x)</literal> while <varname>$x</varname> is
-   undefined will generate an error of level <constant>E_NOTICE</constant>.
+   undefined will generate an error of level <constant>E_WARNING</constant>.
    Instead, consider using <function>empty</function> or
    <function>isset</function> and/or initialize your variables.
-  </para>
+  </simpara>
  </note>
  <note>
   <para>
@@ -110,7 +110,7 @@
      </row>
      <row>
       <entry><literal>$x = false;</literal></entry>
-      <entry><type>bool</type></entry>
+      <entry><literal>boolean</literal></entry>
       <entry>&true;</entry>
       <entry>&false;</entry>
       <entry>&true;</entry>
@@ -118,7 +118,7 @@
      </row>
      <row>
       <entry><literal>$x = true;</literal></entry>
-      <entry><type>bool</type></entry>
+      <entry><literal>boolean</literal></entry>
       <entry>&false;</entry>
       <entry>&false;</entry>
       <entry>&true;</entry>
@@ -126,7 +126,7 @@
      </row>
      <row>
       <entry><literal>$x = 1;</literal></entry>
-      <entry><type>int</type></entry>
+      <entry><literal>integer</literal></entry>
       <entry>&false;</entry>
       <entry>&false;</entry>
       <entry>&true;</entry>
@@ -134,7 +134,7 @@
      </row>
      <row>
       <entry><literal>$x = 42;</literal></entry>
-      <entry><type>int</type></entry>
+      <entry><literal>integer</literal></entry>
       <entry>&false;</entry>
       <entry>&false;</entry>
       <entry>&true;</entry>
@@ -142,7 +142,7 @@
      </row>
      <row>
       <entry><literal>$x = 0;</literal></entry>
-      <entry><type>int</type></entry>
+      <entry><literal>integer</literal></entry>
       <entry>&true;</entry>
       <entry>&false;</entry>
       <entry>&true;</entry>
@@ -150,7 +150,7 @@
      </row>
      <row>
       <entry><literal>$x = -1;</literal></entry>
-      <entry><type>int</type></entry>
+      <entry><literal>integer</literal></entry>
       <entry>&false;</entry>
       <entry>&false;</entry>
       <entry>&true;</entry>

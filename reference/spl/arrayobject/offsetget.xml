@@ -38,10 +38,10 @@
 
  <refsect1 role="errors">
   &reftitle.errors;
-  <para>
-   Produces an <constant>E_NOTICE</constant> error message when the specified
+  <simpara>
+   An <constant>E_WARNING</constant> is emitted when the specified
    index does not exist.
-  </para>
+  </simpara>
  </refsect1>
 
  <refsect1 role="examples">
@@ -69,6 +69,14 @@ bool(false)
     </screen>
    </example>
   </para>
+ </refsect1>
+
+ <refsect1 role="seealso">
+  &reftitle.seealso;
+  <simplelist>
+   <member><methodname>ArrayObject::offsetExists</methodname></member>
+   <member><methodname>ArrayObject::offsetSet</methodname></member>
+  </simplelist>
  </refsect1>
 
 </refentry>
