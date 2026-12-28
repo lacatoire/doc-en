@@ -37,6 +37,11 @@
     Be careful when passing arguments of different types because
     <function>min</function> can produce unpredictable results.
    </simpara>
+   <simpara>
+    If one of the values is <constant>NAN</constant>, the result depends on the
+    order of the values and should not be relied upon. Use
+    <function>is_nan</function> to filter such values out first.
+   </simpara>
   </caution>
  </refsect1>
  <refsect1 role="parameters">
