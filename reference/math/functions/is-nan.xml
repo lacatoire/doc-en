@@ -15,14 +15,15 @@
   <para>
    Returns whether the given <parameter>num</parameter> is <constant>NAN</constant> (<quote>Not A Number</quote>).
   </para>
-  <para>
+  <simpara>
    <constant>NAN</constant> is returned from mathematical operations that are undefined,
    for example when passing parameters outside of function’s input domain. The square root
-   (<function>sqrt</function>) is only defined for positive numbers, passing a negative number
+   (<function>sqrt</function>) is only defined for non-negative numbers, passing a negative number
    will result in <constant>NAN</constant>. Other examples of operations returning <constant>NAN</constant>
-   are dividing <constant>INF</constant> by <constant>INF</constant> and any operation involving an
-   existing <constant>NAN</constant> value.
-  </para>
+   are dividing <constant>INF</constant> by <constant>INF</constant> and most operations involving an
+   existing <constant>NAN</constant> value. Some operations return another value,
+   for example <code>NAN ** 0</code> is <literal>1.0</literal>.
+  </simpara>
   <note>
    <para>
     Despite its name of <quote>Not A Number</quote>, <constant>NAN</constant> is a valid value of type &float;.
