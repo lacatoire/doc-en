@@ -148,12 +148,14 @@ var_dump(isset($expected_array_got_string['0 Mostel']));
 ?>
 ]]>
    </programlisting>
-   &example.outputs;
+   &example.outputs.similar;
    <screen>
 <![CDATA[
 bool(false)
 bool(true)
 bool(true)
+
+Deprecated: Implicit conversion from float 0.5 to int loses precision in script.php on line 6
 bool(true)
 bool(false)
 bool(false)
@@ -165,12 +167,13 @@ bool(false)
  <refsect1 role="notes">
   &reftitle.notes;
   <warning>
-   <para>
-    <function>isset</function> only works with variables as passing anything
-    else will result in a parse error.  For checking if 
+   <simpara>
+    <function>isset</function> only works with variables, array elements and
+    object properties as passing the result of any other expression is a fatal
+    error at compile time.  For checking if
     <link linkend="language.constants">constants</link> are set use the 
     <function>defined</function> function.
-   </para>
+   </simpara>
   </warning>
   &note.language-construct;
   <note>
