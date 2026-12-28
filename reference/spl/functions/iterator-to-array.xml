@@ -36,15 +36,17 @@
       <para>
        Whether to use the iterator element keys as index.
       </para>
-      <para>
-       If a key is an <type>array</type> or
-       <type>object</type>, a warning will be generated. &null; keys will be
-       converted to an empty string, <type>float</type> keys will be
-       truncated to their <type>int</type> counterpart,
-       <type>resource</type> keys will generate a warning and be converted to
-       their resource ID, and <type>bool</type> keys will be converted to
-       integers.
-      </para>
+      <simpara>
+       Keys are converted in the same way as
+       <link linkend="language.types.array.key-casts">array keys</link>:
+       &null; keys will be converted to an empty string and emit an
+       <constant>E_DEPRECATED</constant>, <type>float</type> keys will be
+       truncated to their <type>int</type> counterpart and emit an
+       <constant>E_DEPRECATED</constant> if they have a fractional part,
+       <type>resource</type> keys will emit an <constant>E_WARNING</constant>
+       and be converted to their resource ID, and <type>bool</type> keys will
+       be converted to integers.
+      </simpara>
       <note>
        <para>
         If this parameter is not set or set to &true;, duplicate keys will be
@@ -66,6 +68,15 @@
   </para>
  </refsect1>
 
+ <refsect1 role="errors">
+  &reftitle.errors;
+  <simpara>
+   Throws a <exceptionname>TypeError</exceptionname> if
+   <parameter>preserve_keys</parameter> is &true; and a key is an
+   <type>array</type> or an <type>object</type>.
+  </simpara>
+ </refsect1>
+
  <refsect1 role="changelog">
   &reftitle.changelog;
   <informaltable>
@@ -77,6 +88,13 @@
      </row>
     </thead>
     <tbody>
+     <row>
+      <entry>8.5.0</entry>
+      <entry>
+       Using &null; as a key when <parameter>preserve_keys</parameter> is &true;
+       is now deprecated.
+      </entry>
+     </row>
      <row>
       <entry>8.2.0</entry>
       <entry>
@@ -131,6 +149,14 @@ array(4) {
     </screen>
    </example>
   </para>
+ </refsect1>
+
+ <refsect1 role="seealso">
+  &reftitle.seealso;
+  <simplelist>
+   <member><function>iterator_apply</function></member>
+   <member><function>iterator_count</function></member>
+  </simplelist>
  </refsect1>
 
 </refentry>
