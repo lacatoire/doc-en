@@ -67,14 +67,6 @@
    &reftitle.notes;
    <note>
     <simpara>
-     Internal (built-in) classes that implement this interface can be used in
-     a &foreach; construct and do not need to implement
-     <interfacename>IteratorAggregate</interfacename> or
-     <interfacename>Iterator</interfacename>.
-    </simpara>
-   </note>
-   <note>
-    <simpara>
      Prior to PHP 8.0.0, this internal engine interface couldn't be directly implemented
      in PHP scripts — not even by abstract classes. Either <interfacename>IteratorAggregate</interfacename>
      or <interfacename>Iterator</interfacename> must be used instead.
