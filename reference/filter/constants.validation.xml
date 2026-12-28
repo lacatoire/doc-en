@@ -117,6 +117,8 @@
         <!-- TODO: Check that explicit octal prefix 0o and 0O are allowed -->
         Allow integers in octal notation
         (<literal>0[0-7]+</literal>).
+        Values above <constant>PHP_INT_MAX</constant>, up to the largest unsigned
+        integer, are accepted and wrap around to a negative <type>int</type>.
        </simpara>
       </listitem>
      </varlistentry>
@@ -129,6 +131,8 @@
        <simpara>
         Allow integers in hexadecimal notation
         (<literal>0x[0-9a-fA-F]+</literal>).
+        Values above <constant>PHP_INT_MAX</constant>, up to the largest unsigned
+        integer, are accepted and wrap around to a negative <type>int</type>.
        </simpara>
       </listitem>
      </varlistentry>
