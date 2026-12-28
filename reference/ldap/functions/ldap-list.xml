@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- $Revision$ -->
-<refentry xml:id="function.ldap-list" xmlns="http://docbook.org/ns/docbook">
+<refentry xml:id="function.ldap-list" xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink">
  <refnamediv>
   <refname>ldap_list</refname>
   <refpurpose>Single-level search</refpurpose>
@@ -57,8 +57,12 @@
     <varlistentry>
      <term><parameter>filter</parameter></term>
      <listitem>
-      <para>
-      </para>
+      <simpara>
+       The search filter can be simple or advanced, using boolean operators in
+       the format described in the LDAP documentation (see the <link xlink:href="&url.ldap.filters;">Netscape Directory SDK</link> or
+       <link xlink:href="&url.rfc;4515">RFC4515</link> for full
+       information on filters).
+      </simpara>
      </listitem>
     </varlistentry>
     <varlistentry>
