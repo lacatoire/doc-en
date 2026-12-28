@@ -33,7 +33,7 @@
  <function name="ltrim" from="PHP 4, PHP 5, PHP 7, PHP 8"/>
  <function name="md5" from="PHP 4, PHP 5, PHP 7, PHP 8"/>
  <function name="md5_file" from="PHP 4 &gt;= 4.2.0, PHP 5, PHP 7, PHP 8"/>
- <function name="metaphone" from="PHP 4, PHP 5, PHP 7, PHP 8"/>
+ <function name="metaphone" from="PHP 4, PHP 5, PHP 7, PHP 8" deprecated="PHP 8.6.0"/>
  <function name="money_format" from="PHP 4 &gt;= 4.3.0, PHP 5, PHP 7" deprecated="PHP 7.4.0" removed="PHP 8"/>
  <function name="nl2br" from="PHP 4, PHP 5, PHP 7, PHP 8"/>
  <function name="nl_langinfo" from="PHP 4 &gt;= 4.1.0, PHP 5, PHP 7, PHP 8"/>
@@ -70,7 +70,7 @@
  <function name="strcasecmp" from="PHP 4, PHP 5, PHP 7, PHP 8"/>
  <function name="strchr" from="PHP 4, PHP 5, PHP 7, PHP 8"/>
  <function name="strcmp" from="PHP 4, PHP 5, PHP 7, PHP 8"/>
- <function name="strcoll" from="PHP 4 &gt;= 4.0.5, PHP 5, PHP 7, PHP 8"/>
+ <function name="strcoll" from="PHP 4 &gt;= 4.0.5, PHP 5, PHP 7, PHP 8" deprecated="PHP 8.6.0"/>
  <function name="strcspn" from="PHP 4, PHP 5, PHP 7, PHP 8"/>
  <function name="strip_tags" from="PHP 4, PHP 5, PHP 7, PHP 8"/>
  <function name="stripcslashes" from="PHP 4, PHP 5, PHP 7, PHP 8"/>

@@ -15,8 +15,8 @@
  <function name="spl_autoload_functions" from="PHP 5 &gt;= 5.1.0, PHP 7, PHP 8"/>
  <function name="spl_autoload_register" from="PHP 5 &gt;= 5.1.0, PHP 7, PHP 8"/>
  <function name="spl_autoload_unregister" from="PHP 5 &gt;= 5.1.0, PHP 7, PHP 8"/>
- <function name="spl_classes" from="PHP 5, PHP 7, PHP 8"/>
- <function name="spl_object_hash" from="PHP 5 &gt;= 5.2.0, PHP 7, PHP 8"/>
+ <function name="spl_classes" from="PHP 5, PHP 7, PHP 8" deprecated="PHP 8.6.0"/>
+ <function name="spl_object_hash" from="PHP 5 &gt;= 5.2.0, PHP 7, PHP 8" deprecated="PHP 8.6.0"/>
  <function name="spl_object_id" from="PHP 7 &gt;= 7.2.0, PHP 8"/>
 
  <!-- Methods -->
@@ -445,16 +445,16 @@
  <function name="arrayiterator::next" from="PHP 5, PHP 7, PHP 8"/>
  <function name="arrayiterator::valid" from="PHP 5, PHP 7, PHP 8"/>
  <function name="arrayiterator::seek" from="PHP 5, PHP 7, PHP 8"/>
- <function name="arrayiterator::getflags" from="PHP 5 &gt;= 5.1.0, PHP 7, PHP 8"/>
- <function name="arrayiterator::setflags" from="PHP 5 &gt;= 5.1.0, PHP 7, PHP 8"/>
- <function name="arrayiterator::asort" from="PHP 5 &gt;= 5.2.0, PHP 7, PHP 8"/>
- <function name="arrayiterator::ksort" from="PHP 5 &gt;= 5.2.0, PHP 7, PHP 8"/>
- <function name="arrayiterator::uasort" from="PHP 5 &gt;= 5.2.0, PHP 7, PHP 8"/>
- <function name="arrayiterator::uksort" from="PHP 5 &gt;= 5.2.0, PHP 7, PHP 8"/>
- <function name="arrayiterator::natsort" from="PHP 5 &gt;= 5.2.0, PHP 7, PHP 8"/>
- <function name="arrayiterator::natcasesort" from="PHP 5 &gt;= 5.2.0, PHP 7, PHP 8"/>
- <function name="arrayiterator::unserialize" from="PHP 5 &gt;= 5.3.0, PHP 7, PHP 8"/>
- <function name="arrayiterator::serialize" from="PHP 5 &gt;= 5.3.0, PHP 7, PHP 8"/>
+ <function name="arrayiterator::getflags" from="PHP 5 &gt;= 5.1.0, PHP 7, PHP 8" deprecated="PHP 8.6.0"/>
+ <function name="arrayiterator::setflags" from="PHP 5 &gt;= 5.1.0, PHP 7, PHP 8" deprecated="PHP 8.6.0"/>
+ <function name="arrayiterator::asort" from="PHP 5 &gt;= 5.2.0, PHP 7, PHP 8" deprecated="PHP 8.6.0"/>
+ <function name="arrayiterator::ksort" from="PHP 5 &gt;= 5.2.0, PHP 7, PHP 8" deprecated="PHP 8.6.0"/>
+ <function name="arrayiterator::uasort" from="PHP 5 &gt;= 5.2.0, PHP 7, PHP 8" deprecated="PHP 8.6.0"/>
+ <function name="arrayiterator::uksort" from="PHP 5 &gt;= 5.2.0, PHP 7, PHP 8" deprecated="PHP 8.6.0"/>
+ <function name="arrayiterator::natsort" from="PHP 5 &gt;= 5.2.0, PHP 7, PHP 8" deprecated="PHP 8.6.0"/>
+ <function name="arrayiterator::natcasesort" from="PHP 5 &gt;= 5.2.0, PHP 7, PHP 8" deprecated="PHP 8.6.0"/>
+ <function name="arrayiterator::unserialize" from="PHP 5 &gt;= 5.3.0, PHP 7, PHP 8" deprecated="PHP 8.6.0"/>
+ <function name="arrayiterator::serialize" from="PHP 5 &gt;= 5.3.0, PHP 7, PHP 8" deprecated="PHP 8.6.0"/>
 
  <function name="recursivearrayiterator" from="PHP 5 &gt;= 5.1.0, PHP 7, PHP 8"/>
  <function name="recursivearrayiterator::haschildren" from="PHP 5 &gt;= 5.1.0, PHP 7, PHP 8"/>
@@ -686,12 +686,12 @@
  <function name="splfileobject::eof" from="PHP 5 &gt;= 5.1.0, PHP 7, PHP 8"/>
  <function name="splfileobject::fflush" from="PHP 5 &gt;= 5.1.0, PHP 7, PHP 8"/>
  <function name="splfileobject::fgetc" from="PHP 5 &gt;= 5.1.0, PHP 7, PHP 8"/>
- <function name="splfileobject::fgetcsv" from="PHP 5 &gt;= 5.1.0, PHP 7, PHP 8"/>
+ <function name="splfileobject::fgetcsv" from="PHP 5 &gt;= 5.1.0, PHP 7, PHP 8" deprecated="PHP 8.6.0"/>
  <function name="splfileobject::fgets" from="PHP 5 &gt;= 5.1.0, PHP 7, PHP 8"/>
  <function name="splfileobject::fgetss" from="PHP 5 &gt;= 5.1.0, PHP 7"/>
  <function name="splfileobject::flock" from="PHP 5 &gt;= 5.1.0, PHP 7, PHP 8"/>
  <function name="splfileobject::fpassthru" from="PHP 5 &gt;= 5.1.0, PHP 7, PHP 8"/>
- <function name="splfileobject::fputcsv" from="PHP 5 &gt;= 5.4.0, PHP 7, PHP 8"/>
+ <function name="splfileobject::fputcsv" from="PHP 5 &gt;= 5.4.0, PHP 7, PHP 8" deprecated="PHP 8.6.0"/>
  <function name="splfileobject::fread" from="PHP 5 &gt;= 5.5.11, PHP 7, PHP 8"/>
  <function name="splfileobject::fscanf" from="PHP 5 &gt;= 5.1.0, PHP 7, PHP 8"/>
  <function name="splfileobject::fseek" from="PHP 5 &gt;= 5.1.0, PHP 7, PHP 8"/>
@@ -700,7 +700,7 @@
  <function name="splfileobject::ftruncate" from="PHP 5 &gt;= 5.1.0, PHP 7, PHP 8"/>
  <function name="splfileobject::fwrite" from="PHP 5 &gt;= 5.1.0, PHP 7, PHP 8"/>
  <function name="splfileobject::getchildren" from="PHP 5 &gt;= 5.1.0, PHP 7, PHP 8"/>
- <function name="splfileobject::getcsvcontrol" from="PHP 5 &gt;= 5.2.0, PHP 7, PHP 8"/>
+ <function name="splfileobject::getcsvcontrol" from="PHP 5 &gt;= 5.2.0, PHP 7, PHP 8" deprecated="PHP 8.6.0"/>
  <function name="splfileobject::getfilename" from="PHP 5 &gt;= 5.1.0, PHP 7, PHP 8"/>
  <function name="splfileobject::getflags" from="PHP 5 &gt;= 5.1.0, PHP 7, PHP 8"/>
  <function name="splfileobject::getmaxlinelen" from="PHP 5 &gt;= 5.1.0, PHP 7, PHP 8"/>
@@ -734,7 +734,7 @@
  <function name="splfileobject::openfile" from="PHP 5 &gt;= 5.1.2, PHP 7, PHP 8"/>
  <function name="splfileobject::rewind" from="PHP 5 &gt;= 5.1.0, PHP 7, PHP 8"/>
  <function name="splfileobject::seek" from="PHP 5 &gt;= 5.1.0, PHP 7, PHP 8"/>
- <function name="splfileobject::setcsvcontrol" from="PHP 5 &gt;= 5.2.0, PHP 7, PHP 8"/>
+ <function name="splfileobject::setcsvcontrol" from="PHP 5 &gt;= 5.2.0, PHP 7, PHP 8" deprecated="PHP 8.6.0"/>
  <function name="splfileobject::setfileclass" from="PHP 5 &gt;= 5.1.2, PHP 7, PHP 8"/>
  <function name="splfileobject::setflags" from="PHP 5 &gt;= 5.1.0, PHP 7, PHP 8"/>
  <function name="splfileobject::setinfoclass" from="PHP 5 &gt;= 5.1.2, PHP 7, PHP 8"/>

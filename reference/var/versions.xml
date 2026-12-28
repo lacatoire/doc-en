@@ -4,7 +4,7 @@
 <versions>
  <function name='boolval' from='PHP 5 &gt;= 5.5.0, PHP 7, PHP 8'/>
  <function name='debug_zval_dump' from='PHP 4 &gt;= 4.2.0, PHP 5, PHP 7, PHP 8'/>
- <function name='doubleval' from='PHP 4, PHP 5, PHP 7, PHP 8'/>
+ <function name='doubleval' from='PHP 4, PHP 5, PHP 7, PHP 8' deprecated='PHP 8.6.0'/>
  <function name='empty' from='PHP 4, PHP 5, PHP 7, PHP 8'/>
  <function name='floatval' from='PHP 4 &gt;= 4.2.0, PHP 5, PHP 7, PHP 8'/>
  <function name='get_defined_vars' from='PHP 4 &gt;= 4.0.4, PHP 5, PHP 7, PHP 8'/>
@@ -17,12 +17,12 @@
  <function name='is_bool' from='PHP 4, PHP 5, PHP 7, PHP 8'/>
  <function name='is_callable' from='PHP 4 &gt;= 4.0.6, PHP 5, PHP 7, PHP 8'/>
  <function name="is_countable" from='PHP 7 &gt;= 7.3.0, PHP 8'/>
- <function name='is_double' from='PHP 4, PHP 5, PHP 7, PHP 8'/>
+ <function name='is_double' from='PHP 4, PHP 5, PHP 7, PHP 8' deprecated='PHP 8.6.0'/>
  <function name='is_float' from='PHP 4, PHP 5, PHP 7, PHP 8'/>
  <function name='is_int' from='PHP 4, PHP 5, PHP 7, PHP 8'/>
- <function name='is_integer' from='PHP 4, PHP 5, PHP 7, PHP 8'/>
+ <function name='is_integer' from='PHP 4, PHP 5, PHP 7, PHP 8' deprecated='PHP 8.6.0'/>
  <function name="is_iterable" from='PHP 7 &gt;= 7.1.0, PHP 8' />
- <function name='is_long' from='PHP 4, PHP 5, PHP 7, PHP 8'/>
+ <function name='is_long' from='PHP 4, PHP 5, PHP 7, PHP 8' deprecated='PHP 8.6.0'/>
  <function name='is_null' from='PHP 4 &gt;= 4.0.4, PHP 5, PHP 7, PHP 8'/>
  <function name='is_numeric' from='PHP 4, PHP 5, PHP 7, PHP 8'/>
  <function name='is_object' from='PHP 4, PHP 5, PHP 7, PHP 8'/>
