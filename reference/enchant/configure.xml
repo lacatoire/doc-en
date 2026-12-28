@@ -6,7 +6,7 @@
   Provided the
   <link linkend="enchant.requirements">required libraries</link> are
   installed, users may enable enchant by adding the
-  <option role="configure">--with-enchant[=dir]</option> option when compiling
+  <option role="configure">--with-enchant</option> option when compiling
   PHP.
  </simpara>
  <simpara>
