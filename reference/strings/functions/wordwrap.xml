@@ -15,12 +15,13 @@
    <methodparam choice="opt"><type>string</type><parameter>break</parameter><initializer>"\n"</initializer></methodparam>
    <methodparam choice="opt"><type>bool</type><parameter>cut_long_words</parameter><initializer>&false;</initializer></methodparam>
   </methodsynopsis>
-  <para>
+  <simpara>
    Wraps a string to a given number of characters using a string break
    character.
-   Strings wrap after a space (U+0020) character unless <parameter>cut_long_words</parameter>
-   is set to &true;.
-  </para>
+   Strings wrap at space (U+0020) characters, which are replaced by
+   <parameter>break</parameter>. If <parameter>cut_long_words</parameter>
+   is &true;, words longer than <parameter>width</parameter> are also split.
+  </simpara>
  </refsect1>
 
  <refsect1 role="parameters">
@@ -80,6 +81,9 @@
   <simpara>
    If <parameter>break</parameter> is an empty string,
    a <classname>ValueError</classname> is thrown.
+   If <parameter>width</parameter> is <literal>0</literal> and
+   <parameter>cut_long_words</parameter> is &true;,
+   a <exceptionname>ValueError</exceptionname> is thrown.
   </simpara>
  </refsect1>
 
@@ -100,6 +104,8 @@
        If <parameter>break</parameter> is empty string,
        a <classname>ValueError</classname> is thrown;
        previously in this case it emitted an <constant>E_WARNING</constant> and returned &false;.
+       The same applies if <parameter>width</parameter> is <literal>0</literal>
+       and <parameter>cut_long_words</parameter> is &true;.
       </entry>
      </row>
     </tbody>
